@@ -6,7 +6,7 @@ approved it.
 ## How each commit is done
 
 1. Work on one commit only, with the tests that belong to it. Show what was replaced, by what, and what behaves differently.
-2. Run the gate, commit locally, and **stop**. The next commit starts only after the owner's go-ahead.
+2. Run the gate and **stop**, with the change uncommitted. Commit it only after the owner's approval, and only then start the next one.
 3. If a commit needs a second replacement to work, split it or change the order here first. Never include the second one silently.
 4. Moving a file and changing it are always separate commits.
 5. Unused code goes in the commit that makes it unused, unless it has its own line here.
@@ -18,7 +18,7 @@ The lists of part 1 come from the current code. Those of part 2 are checked agai
 
 ### 1. Useless UI tests
 
-- [ ] 1.1 Remove the nine navigation bar tests, which are the same test nine times
+- [x] 1.1 Remove the nine navigation bar tests, which are the same test nine times
 - [ ] 1.2 Remove `IndexTest`
 - [ ] 1.3 Remove `SwaggerUiTest` and `SwaggerLink`
 - [ ] 1.4 Remove `NewUiTest`, and its mention in `.claude/CLAUDE.md`

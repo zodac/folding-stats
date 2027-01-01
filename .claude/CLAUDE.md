@@ -36,8 +36,8 @@ other messages got no reply. Don't build a scraper that passes the challenge by 
 Agreed with the owner in January 2027, but not implemented yet. A large rewrite is acceptable. `docs/spec.md` is the approved
 specification, `docs/implementation-plan.md` has the steps, and `docs/implementation-commits.md` every commit, with the progress.
 
-- **One commit at a time**: replace or remove one thing (a class, not a group of them), then stop for the owner's review. Start the next one only
-  after their go-ahead, and tick it in `docs/implementation-commits.md`.
+- **One commit at a time**: replace or remove one thing (a class, not a group of them), then stop for the owner's review **before
+  committing**. After their approval, tick it in `docs/implementation-commits.md`, commit, and only then start the next one.
 - **Backend**: stay on Java and Spring Boot, with less custom code around it, in one Maven module with a package for each feature.
 - **Database access**: jOOQ through `spring-boot-starter-jooq`, and Flyway for migrations. Don't add Spring Data or JPA.
 - **New UI**: React, TypeScript and Vite, as static files served by Caddy. Development uses a container with Vite's server and the source mounted, for
