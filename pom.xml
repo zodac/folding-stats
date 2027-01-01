@@ -71,9 +71,23 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <!-- BOMs. parent-pom only sets their versions, and never imports them -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit-bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.seleniumhq.selenium</groupId>
+                <artifactId>selenium-bom</artifactId>
+                <version>${selenium.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
 
             <!-- Spring Dependencies -->
-            <!-- Must be imported here, or else the Quarkus BOM of parent-pom sets the versions of Spring Boot's own dependencies -->
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
