@@ -20,7 +20,7 @@ The lists of part 1 come from the current code. Those of part 2 are checked agai
 
 - [x] 1.1 Remove the nine navigation bar tests, which are the same test nine times
 - [x] 1.2 Remove `IndexTest`
-- [ ] 1.3 Remove `SwaggerUiTest` and `SwaggerLink`
+- [x] 1.3 Remove `SwaggerUiTest` and `SwaggerLink`
 - [ ] 1.4 Remove `NewUiTest`, and its mention in `.claude/CLAUDE.md`
 
 ### 2. One module
@@ -298,18 +298,22 @@ commit 19.12.
 
 ### 13. API documentation
 
+First, a test that the documentation is generated, as nothing checks that after 1.3:
+
+- [ ] 13.1 An integration test that the OpenAPI document is available and lists every endpoint
+
 `SwaggerConfiguration` stays. Each commit removes an interface with annotations, and keeps only those that add something:
 
-- [ ] 13.1 `HardwareEndpoint`
-- [ ] 13.2 `TeamEndpoint`
-- [ ] 13.3 `UserEndpoint`
-- [ ] 13.4 `UserChangeEndpoint`
-- [ ] 13.5 `TeamCompetitionStatsEndpoint`
-- [ ] 13.6 `HistoricStatsEndpoint`
-- [ ] 13.7 `MonthlyResultEndpoint`
-- [ ] 13.8 `LoginEndpoint`
-- [ ] 13.9 `DebugEndpoint`
-- [ ] 13.10 Remove the RAML, and its page and build step
+- [ ] 13.2 `HardwareEndpoint`
+- [ ] 13.3 `TeamEndpoint`
+- [ ] 13.4 `UserEndpoint`
+- [ ] 13.5 `UserChangeEndpoint`
+- [ ] 13.6 `TeamCompetitionStatsEndpoint`
+- [ ] 13.7 `HistoricStatsEndpoint`
+- [ ] 13.8 `MonthlyResultEndpoint`
+- [ ] 13.9 `LoginEndpoint`
+- [ ] 13.10 `DebugEndpoint`
+- [ ] 13.11 Remove the RAML, and its page and build step
 
 ## Part 2: new behaviour
 
