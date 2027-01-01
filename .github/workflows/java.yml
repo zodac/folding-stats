@@ -4,9 +4,13 @@ on:
   push:
     branches: [ master ]
     paths-ignore:
+      - '.claude/**'
       - '.github/workflows/license_update.yml'
       - '.github/workflows/lint.yml'
       - '.github/workflows/monthly_version_update.yml'
+      - '.run/**'
+      - 'ai-sandbox'
+      - 'ai-sandbox-configuration/**'
       - '**.md'
       - 'LICENSE'
   schedule:

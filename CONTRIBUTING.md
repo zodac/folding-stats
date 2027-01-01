@@ -24,6 +24,7 @@
         - [SpotBugs](#spotbugs)
     - [Running Linters](#running-linters)
 - [Updating Versions](#updating-versions)
+- [Claude Code Sandbox](#claude-code-sandbox)
 
 ## Java
 
@@ -130,3 +131,15 @@ This is done every month by the CI, but can also be run by hand. Run the checks 
 ```bash
 .github/scripts/update_dependency_versions.sh
 ```
+
+## Claude Code Sandbox
+
+To run Claude Code in a Docker sandbox with the project's tools, load the [ai-sandbox](https://github.com/zodac/ai-sandbox) submodule, then use the
+`Claude Sandbox` run configuration in IntelliJ, or:
+
+```bash
+git submodule update --init ai-sandbox
+ai-sandbox/sandbox.sh
+```
+
+Its settings are in `ai-sandbox-configuration`.

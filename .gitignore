@@ -20,3 +20,10 @@ docker/database/jooq/net/
 
 # Container content
 certs/
+
+# Per-user Claude Code state. Everything else under .claude/ is committed
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+
+# The sandbox's Claude Code state (login, transcripts, memory), which holds OAuth tokens
+.claude-history/

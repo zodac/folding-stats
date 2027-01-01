@@ -26,3 +26,9 @@ docker-compose.yml
 .github/
 code-quality-config/
 code-quality-config-overrides/
+
+# Claude Code and its sandbox, whose state holds OAuth tokens
+.claude/
+.run/
+ai-sandbox/
+ai-sandbox-configuration/
