@@ -23,6 +23,7 @@ import static net.zodac.folding.db.postgres.DummyDataGenerator.nextUserName;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.sql.Timestamp;
 import java.time.Month;
 import java.time.Year;
 import java.util.Collection;
@@ -48,6 +49,7 @@ import net.zodac.folding.api.util.DateTimeConverterUtils;
 import net.zodac.folding.api.util.DecodedLoginCredentials;
 import net.zodac.folding.rest.api.tc.TeamSummary;
 import net.zodac.folding.rest.api.tc.UserSummary;
+import net.zodac.folding.rest.api.tc.historic.HistoricStats;
 import net.zodac.folding.rest.api.tc.leaderboard.TeamLeaderboardEntry;
 import net.zodac.folding.rest.api.tc.leaderboard.UserCategoryLeaderboardEntry;
 import org.jooq.exception.DataAccessException;
@@ -410,6 +412,42 @@ class PostgresDbManagerTest {
             .isNotEmpty();
         assertThat(POSTGRES_DB_MANAGER.getHistoricStatsMonthly(userId, year))
             .isNotEmpty();
+    }
+
+    @Test
+    void testHistoricStatsHourly_firstHourOfDay() {
+        final int userId = createUser().id();
+        final Year year = Year.of(2020);
+
+        // A total from the previous month, which is not part of this month's running total
+        createHourlyTcStats(userId, year, Month.MARCH, 31, 23, 5_000L);
+        // The first update of the user is in the middle of a day
+        createHourlyTcStats(userId, year, Month.APRIL, 14, 13, 100L);
+        createHourlyTcStats(userId, year, Month.APRIL, 14, 14, 300L);
+        // No update in the last hour of the previous day, nor in the first hours of this one
+        createHourlyTcStats(userId, year, Month.APRIL, 15, 2, 1_000L);
+        createHourlyTcStats(userId, year, Month.APRIL, 15, 3, 1_500L);
+        // No update for a whole day, then one at midnight
+        createHourlyTcStats(userId, year, Month.APRIL, 17, 0, 1_700L);
+
+        assertThat(getHourlyPoints(userId, year, Month.APRIL, 14))
+            .containsExactly(100L, 200L);
+        assertThat(getHourlyPoints(userId, year, Month.APRIL, 15))
+            .containsExactly(700L, 500L);
+        assertThat(getHourlyPoints(userId, year, Month.APRIL, 17))
+            .containsExactly(200L);
+    }
+
+    private static void createHourlyTcStats(final int userId, final Year year, final Month month, final int day, final int hour, final long points) {
+        final Timestamp timestamp = DateTimeConverterUtils.toTimestamp(DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, hour, 55, 0));
+        POSTGRES_DB_MANAGER.createHourlyTcStats(UserTcStats.create(userId, timestamp, points, points * 10L, 1));
+    }
+
+    private static List<Long> getHourlyPoints(final int userId, final Year year, final Month month, final int day) {
+        return POSTGRES_DB_MANAGER.getHistoricStatsHourly(userId, year, month, day)
+            .stream()
+            .map(HistoricStats::points)
+            .toList();
     }
 
     @Test

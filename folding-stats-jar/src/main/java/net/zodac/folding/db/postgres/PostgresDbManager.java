@@ -582,6 +582,9 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
         final String selectSqlStatement = """
             SELECT
                 MAX(utc_timestamp) AS hourly_timestamp,
+                MAX(tc_points) AS total_points,
+                MAX(tc_points_multiplied) AS total_points_multiplied,
+                MAX(tc_units) AS total_units,
                 COALESCE(MAX(tc_points) - LAG(MAX(tc_points)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points,
                 COALESCE(MAX(tc_points_multiplied) - LAG(MAX(tc_points_multiplied)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points_multiplied,
                 COALESCE(MAX(tc_units) - LAG(MAX(tc_units)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_units
@@ -608,7 +611,14 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
                 // First entry will be zeroed, so we need to manually get the first hour's stats for the user
                 if (resultSet.next()) {
-                    final UserTcStats userTcStats = getTcStatsForFirstHourOfDay(userId, year, month, day);
+                    final UserTcStats totalTcStats = UserTcStats.create(
+                        userId,
+                        resultSet.getTimestamp("hourly_timestamp"),
+                        resultSet.getLong("total_points"),
+                        resultSet.getLong("total_points_multiplied"),
+                        resultSet.getInt("total_units")
+                    );
+                    final UserTcStats userTcStats = totalTcStats.subtract(getLastTcStatsBeforeDay(userId, year, month, day));
 
                     userStats.add(
                         HistoricStats.create(
@@ -642,26 +652,21 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
         }
     }
 
-    private UserTcStats getCurrentDayFirstHourTcStats(final int userId, final int day, final Month month, final Year year) {
-        SQL_LOGGER.debug("Getting current day's first hour TC stats for user {} on {}/{}/{}", userId, year.getValue(), month.getValue(), day);
+    // The stats are a running total for the month, so anything from an earlier month is not included
+    private UserTcStats getLastTcStatsBeforeDay(final int userId, final Year year, final Month month, final int day) {
+        SQL_LOGGER.debug("Getting last TC stats for user {} in the month before {}/{}/{}", userId, year.getValue(), month.getValue(), day);
 
         return executeQuery(queryContext -> {
-            final LocalDateTime start = DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, 0, 0, 0);
-            final LocalDateTime end = DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, 0, 59, 59);
+            final LocalDateTime startOfMonth = DateTimeConverterUtils.getLocalDateTimeOf(year, month);
+            final LocalDateTime startOfDay = DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, 0, 0, 0);
 
             final var query = queryContext
-                .select(
-                max(USER_TC_STATS_HOURLY.USER_ID).as(USER_TC_STATS_HOURLY.USER_ID),
-                max(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).as(USER_TC_STATS_HOURLY.UTC_TIMESTAMP),
-                max(USER_TC_STATS_HOURLY.TC_POINTS).as(USER_TC_STATS_HOURLY.TC_POINTS),
-                max(USER_TC_STATS_HOURLY.TC_POINTS_MULTIPLIED).as(USER_TC_STATS_HOURLY.TC_POINTS_MULTIPLIED),
-                max(USER_TC_STATS_HOURLY.TC_UNITS).as(USER_TC_STATS_HOURLY.TC_UNITS)
-            )
+                .select()
                 .from(USER_TC_STATS_HOURLY)
-                .where(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.between(start, end))
+                .where(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.greaterOrEqual(startOfMonth))
+                .and(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.lessThan(startOfDay))
                 .and(USER_TC_STATS_HOURLY.USER_ID.equal(userId))
-                .groupBy(hour(USER_TC_STATS_HOURLY.UTC_TIMESTAMP))
-                .orderBy(hour(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).asc())
+                .orderBy(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.desc())
                 .limit(SINGLE_RESULT);
             SQL_LOGGER.debug("Executing SQL: '{}'", query);
 
@@ -673,91 +678,6 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
                 .findAny()
                 .orElse(UserTcStats.empty(userId));
         });
-    }
-
-    private UserTcStats getPreviousDayLastHourTcStats(final int userId, final int day, final Month month, final Year year) {
-        SQL_LOGGER.debug("Getting previous day's last hour TC stats for user {} on {}/{}/{}", userId, year.getValue(), month.getValue(), day);
-
-        return executeQuery(queryContext -> {
-            final LocalDateTime start = DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, 23, 0, 0);
-            final LocalDateTime end = DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, 23, 59, 59);
-
-            final var query = queryContext
-                .select(
-                max(USER_TC_STATS_HOURLY.USER_ID).as(USER_TC_STATS_HOURLY.USER_ID),
-                max(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).as(USER_TC_STATS_HOURLY.UTC_TIMESTAMP),
-                max(USER_TC_STATS_HOURLY.TC_POINTS).as(USER_TC_STATS_HOURLY.TC_POINTS),
-                max(USER_TC_STATS_HOURLY.TC_POINTS_MULTIPLIED).as(USER_TC_STATS_HOURLY.TC_POINTS_MULTIPLIED),
-                max(USER_TC_STATS_HOURLY.TC_UNITS).as(USER_TC_STATS_HOURLY.TC_UNITS)
-            )
-                .from(USER_TC_STATS_HOURLY)
-                .where(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.between(start, end))
-                .and(USER_TC_STATS_HOURLY.USER_ID.equal(userId))
-                .groupBy(hour(USER_TC_STATS_HOURLY.UTC_TIMESTAMP))
-                .orderBy(hour(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).desc())
-                .limit(SINGLE_RESULT);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_TC_STATS_HOURLY)
-                .stream()
-                .map(RecordConverter::toUserTcStats)
-                .findAny()
-                .orElse(UserTcStats.empty(userId));
-        });
-    }
-
-    private UserTcStats getTcStatsForFirstHourOfDay(final int userId, final Year year, final Month month, final int day) {
-        final UserTcStats firstHourTcStatsCurrentDay = getCurrentDayFirstHourTcStats(userId, day, month, year);
-
-        final boolean isFirstDay = day == 1;
-        final int previousDay = day - 1;
-        final UserTcStats lastHourTcStatsPreviousDay =
-            isFirstDay ? UserTcStats.empty(userId) : getPreviousDayLastHourTcStats(userId, previousDay, month, year);
-
-        if (lastHourTcStatsPreviousDay.isEmpty()) {
-
-            if (firstHourTcStatsCurrentDay.isEmpty()) {
-                return UserTcStats.empty(userId);
-            }
-
-            // If no stats in previous day (meaning we are getting historic stats for the first day available),
-            // we need to remove the initial points from the current day's points
-            final UserStats initialStats = getInitialStats(userId).orElse(UserStats.empty());
-            SQL_LOGGER.debug("Removing initial stats from current day's first hour stats: {} - {}", firstHourTcStatsCurrentDay, initialStats);
-
-            // Since we didn't get any previous day's stats, we don't need to worry about the hardware multiplier having been changed
-            // As a result, we will get the user's current hardware and use that multiplier
-            final Optional<User> optionalUser = getUser(userId);
-
-            if (optionalUser.isEmpty()) {
-                SQL_LOGGER.warn("Could not find user with ID {}, returning empty stats for first hour of day", userId);
-                return UserTcStats.empty(userId);
-            }
-
-            final User user = optionalUser.get();
-            final Hardware hardware = user.hardware();
-            final double hardwareMultiplier = hardware.multiplier();
-
-            return UserTcStats.create(
-                firstHourTcStatsCurrentDay.userId(),
-                firstHourTcStatsCurrentDay.timestamp(),
-                Math.max(0L, firstHourTcStatsCurrentDay.points() - initialStats.points()),
-                Math.max(0L, firstHourTcStatsCurrentDay.multipliedPoints() - Math.round(hardwareMultiplier * initialStats.points())),
-                Math.max(0, firstHourTcStatsCurrentDay.units() - initialStats.units())
-            );
-        }
-
-        SQL_LOGGER.info("Removing previous day's last hour stats from current day's first hour stats: {} - {}", firstHourTcStatsCurrentDay,
-            lastHourTcStatsPreviousDay);
-        return UserTcStats.create(
-            firstHourTcStatsCurrentDay.userId(),
-            firstHourTcStatsCurrentDay.timestamp(),
-            Math.max(0L, firstHourTcStatsCurrentDay.points() - lastHourTcStatsPreviousDay.points()),
-            Math.max(0L, firstHourTcStatsCurrentDay.multipliedPoints() - lastHourTcStatsPreviousDay.multipliedPoints()),
-            Math.max(0, firstHourTcStatsCurrentDay.units() - lastHourTcStatsPreviousDay.units())
-        );
     }
 
     @Override
