@@ -60,21 +60,16 @@ public class Storage {
     private static final Logger LOGGER = LogManager.getLogger();
     private static final int ALL_TEAMS_SUMMARY_ID = 1; // We only ever have one entry
 
-    private static final long STANDARD_CACHE_SIZE = 25L;
+    private static final long STANDARD_CACHE_SIZE = 1_000L;
     private static final Duration STANDARD_CACHE_EXPIRATION_TIME = Duration.ofHours(1L);
 
-    // POJO caches
-    private final Cache<Integer, Hardware> hardwareCache = Caffeine.newBuilder()
-        .expireAfterWrite(Duration.ofDays(31L)) // Hardware cache has no max size, but expires after a month due to LARS DB update
-        .build();
-    private final Cache<Integer, Team> teamCache = Caffeine.newBuilder()
-        .maximumSize(STANDARD_CACHE_SIZE)
-        .build();
-    private final Cache<Integer, User> userCache = Caffeine.newBuilder()
-        .maximumSize(STANDARD_CACHE_SIZE)
-        .build();
+    // Caches that are also retrieved as a whole, so they can never be allowed to evict an entry
+    private final CompleteCache<Hardware> hardwareCache = new CompleteCache<>(Hardware::id);
+    private final CompleteCache<Team> teamCache = new CompleteCache<>(Team::id);
+    private final CompleteCache<User> userCache = new CompleteCache<>(User::id);
+    private final CompleteCache<RetiredUserTcStats> retiredTcStatsCache = new CompleteCache<>(RetiredUserTcStats::retiredUserId);
 
-    // Stat caches
+    // Stat caches, which are only retrieved by user ID, so an evicted entry is simply retrieved from the DB again
     private final Cache<Integer, AllTeamsSummary> allTeamsSummaryCache = Caffeine.newBuilder()
         .maximumSize(1L)
         .expireAfterWrite(STANDARD_CACHE_EXPIRATION_TIME)
@@ -84,10 +79,6 @@ public class Storage {
         .expireAfterWrite(STANDARD_CACHE_EXPIRATION_TIME)
         .build();
     private final Cache<Integer, OffsetTcStats> offsetTcStatsCache = Caffeine.newBuilder()
-        .maximumSize(STANDARD_CACHE_SIZE)
-        .expireAfterWrite(STANDARD_CACHE_EXPIRATION_TIME)
-        .build();
-    private final Cache<Integer, RetiredUserTcStats> retiredTcStatsCache = Caffeine.newBuilder()
         .maximumSize(STANDARD_CACHE_SIZE)
         .expireAfterWrite(STANDARD_CACHE_EXPIRATION_TIME)
         .build();
@@ -126,7 +117,7 @@ public class Storage {
     public Hardware createHardware(final Hardware hardware) {
         return dbManagerFunction(dbManager -> {
             final Hardware hardwareWithId = dbManager.createHardware(hardware);
-            hardwareCache.put(hardwareWithId.id(), hardwareWithId);
+            hardwareCache.put(hardwareWithId);
             return hardwareWithId;
         });
     }
@@ -142,22 +133,7 @@ public class Storage {
      */
     @Cached
     public Collection<Hardware> getAllHardware() {
-        final Collection<Hardware> fromCache = hardwareCache.asMap().values();
-
-        if (!fromCache.isEmpty()) {
-            return fromCache;
-        }
-
-        LOGGER.trace("Cache miss! Get all hardware");
-        return dbManagerFunction(dbManager -> {
-            final Collection<Hardware> fromDb = dbManager.getAllHardware();
-
-            for (final Hardware hardware : fromDb) {
-                hardwareCache.put(hardware.id(), hardware);
-            }
-
-            return fromDb;
-        });
+        return hardwareCache.getAll(() -> dbManagerFunction(DbManager::getAllHardware));
     }
 
     /**
@@ -172,16 +148,16 @@ public class Storage {
      */
     @Cached
     public Optional<Hardware> getHardware(final int hardwareId) {
-        final Hardware fromCache = hardwareCache.getIfPresent(hardwareId);
+        final Optional<Hardware> fromCache = hardwareCache.get(hardwareId);
 
-        if (fromCache != null) {
-            return Optional.of(fromCache);
+        if (fromCache.isPresent()) {
+            return fromCache;
         }
 
         LOGGER.trace("Cache miss! Get hardware");
         return dbManagerFunction(dbManager -> {
             final Optional<Hardware> fromDb = dbManager.getHardware(hardwareId);
-            fromDb.ifPresent(hardware -> hardwareCache.put(hardwareId, hardware));
+            fromDb.ifPresent(hardwareCache::put);
             return fromDb;
         });
     }
@@ -203,13 +179,13 @@ public class Storage {
     public Hardware updateHardware(final Hardware hardwareToUpdate) {
         return dbManagerFunction(dbManager -> {
             final Hardware updatedHardware = dbManager.updateHardware(hardwareToUpdate);
-            hardwareCache.put(updatedHardware.id(), updatedHardware);
+            hardwareCache.put(updatedHardware);
 
             getAllUsers()
                 .stream()
                 .filter(user -> user.hardware().id() == updatedHardware.id())
                 .map(user -> User.updateHardware(user, updatedHardware))
-                .forEach(updatedUser -> userCache.put(updatedUser.id(), updatedUser));
+                .forEach(userCache::put);
 
             return updatedHardware;
         });
@@ -228,7 +204,7 @@ public class Storage {
     public void deleteHardware(final int hardwareId) {
         dbManagerConsumer(dbManager -> {
             dbManager.deleteHardware(hardwareId);
-            hardwareCache.invalidate(hardwareId);
+            hardwareCache.remove(hardwareId);
         });
     }
 
@@ -246,7 +222,7 @@ public class Storage {
     public Team createTeam(final Team team) {
         return dbManagerFunction(dbManager -> {
             final Team teamWithId = dbManager.createTeam(team);
-            teamCache.put(teamWithId.id(), teamWithId);
+            teamCache.put(teamWithId);
             return teamWithId;
         });
     }
@@ -262,22 +238,7 @@ public class Storage {
      */
     @Cached
     public Collection<Team> getAllTeams() {
-        final Collection<Team> fromCache = teamCache.asMap().values();
-
-        if (!fromCache.isEmpty()) {
-            return fromCache;
-        }
-
-        LOGGER.trace("Cache miss! Get all teams");
-        return dbManagerFunction(dbManager -> {
-            final Collection<Team> fromDb = dbManager.getAllTeams();
-
-            for (final Team team : fromDb) {
-                teamCache.put(team.id(), team);
-            }
-
-            return fromDb;
-        });
+        return teamCache.getAll(() -> dbManagerFunction(DbManager::getAllTeams));
     }
 
     /**
@@ -292,16 +253,16 @@ public class Storage {
      */
     @Cached
     public Optional<Team> getTeam(final int teamId) {
-        final Team fromCache = teamCache.getIfPresent(teamId);
+        final Optional<Team> fromCache = teamCache.get(teamId);
 
-        if (fromCache != null) {
-            return Optional.of(fromCache);
+        if (fromCache.isPresent()) {
+            return fromCache;
         }
 
         LOGGER.trace("Cache miss! Get team");
         return dbManagerFunction(dbManager -> {
             final Optional<Team> fromDb = dbManager.getTeam(teamId);
-            fromDb.ifPresent(team -> teamCache.put(teamId, team));
+            fromDb.ifPresent(teamCache::put);
             return fromDb;
         });
     }
@@ -323,13 +284,13 @@ public class Storage {
     public Team updateTeam(final Team teamToUpdate) {
         return dbManagerFunction(dbManager -> {
             final Team updatedTeam = dbManager.updateTeam(teamToUpdate);
-            teamCache.put(updatedTeam.id(), updatedTeam);
+            teamCache.put(updatedTeam);
 
             getAllUsers()
                 .stream()
                 .filter(user -> user.team().id() == updatedTeam.id())
                 .map(user -> User.updateTeam(user, updatedTeam))
-                .forEach(updatedUser -> userCache.put(updatedUser.id(), updatedUser));
+                .forEach(userCache::put);
 
             return updatedTeam;
         });
@@ -348,7 +309,7 @@ public class Storage {
     public void deleteTeam(final int teamId) {
         dbManagerConsumer(dbManager -> {
             dbManager.deleteTeam(teamId);
-            teamCache.invalidate(teamId);
+            teamCache.remove(teamId);
         });
     }
 
@@ -366,7 +327,7 @@ public class Storage {
     public User createUser(final User user) {
         return dbManagerFunction(dbManager -> {
             final User userWithId = dbManager.createUser(user);
-            userCache.put(userWithId.id(), userWithId);
+            userCache.put(userWithId);
             return userWithId;
         });
     }
@@ -382,22 +343,7 @@ public class Storage {
      */
     @Cached
     public Collection<User> getAllUsers() {
-        final Collection<User> fromCache = userCache.asMap().values();
-
-        if (!fromCache.isEmpty()) {
-            return fromCache;
-        }
-
-        LOGGER.trace("Cache miss! Get all users");
-        return dbManagerFunction(dbManager -> {
-            final Collection<User> fromDb = dbManager.getAllUsers();
-
-            for (final User user : fromDb) {
-                userCache.put(user.id(), user);
-            }
-
-            return fromDb;
-        });
+        return userCache.getAll(() -> dbManagerFunction(DbManager::getAllUsers));
     }
 
     /**
@@ -412,16 +358,16 @@ public class Storage {
      */
     @Cached
     public Optional<User> getUser(final int userId) {
-        final User fromCache = userCache.getIfPresent(userId);
+        final Optional<User> fromCache = userCache.get(userId);
 
-        if (fromCache != null) {
-            return Optional.of(fromCache);
+        if (fromCache.isPresent()) {
+            return fromCache;
         }
 
         LOGGER.trace("Cache miss! Get user");
         return dbManagerFunction(dbManager -> {
             final Optional<User> fromDb = dbManager.getUser(userId);
-            fromDb.ifPresent(user -> userCache.put(userId, user));
+            fromDb.ifPresent(userCache::put);
             return fromDb;
         });
     }
@@ -440,7 +386,7 @@ public class Storage {
     public User updateUser(final User userToUpdate) {
         return dbManagerFunction(dbManager -> {
             final User updatedUser = dbManager.updateUser(userToUpdate);
-            userCache.put(updatedUser.id(), updatedUser);
+            userCache.put(updatedUser);
             return updatedUser;
         });
     }
@@ -467,7 +413,7 @@ public class Storage {
     public void deleteUser(final int userId) {
         dbManagerConsumer(dbManager -> {
             dbManager.deleteUser(userId);
-            userCache.invalidate(userId);
+            userCache.remove(userId);
 
             // Remove the user entry from all stats caches
             offsetTcStatsCache.invalidate(userId);
@@ -519,7 +465,7 @@ public class Storage {
     public RetiredUserTcStats createRetiredUserStats(final RetiredUserTcStats retiredUserTcStats) {
         return dbManagerFunction(dbManager -> {
             final RetiredUserTcStats createdRetiredUserTcStats = dbManager.createRetiredUserStats(retiredUserTcStats);
-            retiredTcStatsCache.put(createdRetiredUserTcStats.retiredUserId(), createdRetiredUserTcStats);
+            retiredTcStatsCache.put(createdRetiredUserTcStats);
             return createdRetiredUserTcStats;
         });
     }
@@ -535,22 +481,7 @@ public class Storage {
      */
     @Cached
     public Collection<RetiredUserTcStats> getAllRetiredUsers() {
-        final Collection<RetiredUserTcStats> fromCache = retiredTcStatsCache.asMap().values();
-
-        if (!fromCache.isEmpty()) {
-            return fromCache;
-        }
-
-        LOGGER.trace("Cache miss! Get all retired users");
-        return dbManagerFunction(dbManager -> {
-            final Collection<RetiredUserTcStats> fromDb = dbManager.getAllRetiredUserStats();
-
-            for (final RetiredUserTcStats retiredUserTcStats : fromDb) {
-                retiredTcStatsCache.put(retiredUserTcStats.retiredUserId(), retiredUserTcStats);
-            }
-
-            return fromDb;
-        });
+        return retiredTcStatsCache.getAll(() -> dbManagerFunction(DbManager::getAllRetiredUserStats));
     }
 
     /**
@@ -563,7 +494,7 @@ public class Storage {
     public void deleteAllRetiredUserTcStats() {
         dbManagerConsumer(dbManager -> {
             dbManager.deleteAllRetiredUserStats();
-            retiredTcStatsCache.invalidateAll();
+            retiredTcStatsCache.clear();
         });
     }
 
@@ -938,14 +869,14 @@ public class Storage {
     @Cached
     public void printCacheContents() {
         // POJOs
-        LOGGER.info("HardwareCache: {}", hardwareCache.asMap());
-        LOGGER.info("TeamCache: {}", teamCache.asMap());
-        LOGGER.info("UserCache: {}", userCache.asMap());
+        LOGGER.info("HardwareCache: {}", hardwareCache);
+        LOGGER.info("TeamCache: {}", teamCache);
+        LOGGER.info("UserCache: {}", userCache);
 
         // Stats
         LOGGER.info("InitialStatsCache: {}", initialStatsCache.asMap());
         LOGGER.info("OffsetStatsCache: {}", offsetTcStatsCache.asMap());
-        LOGGER.info("RetiredTcStatsCache: {}", retiredTcStatsCache.asMap());
+        LOGGER.info("RetiredTcStatsCache: {}", retiredTcStatsCache);
         LOGGER.info("TcStatsCache: {}", tcStatsCache.asMap());
         LOGGER.info("TotalStatsCache: {}", totalStatsCache.asMap());
 
