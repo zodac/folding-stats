@@ -31,12 +31,23 @@ When LARS isn't available, an admin can import the hardware from a file on the a
 hardware. No documented LARS API was found, and the undocumented `api-folding.lar.systems` is blocked too. The owner's contact there has left, and
 other messages got no reply. Don't build a scraper that passes the challenge by imitating a person.
 
+## Decisions
+
+Agreed with the owner in January 2027, but not implemented yet. A large rewrite is acceptable. `docs/spec.md` is the approved
+specification, and `docs/implementation-plan.md` has the steps.
+
+- **One step at a time**: replace one hand-rolled part, in its own commits, and then stop for the owner's review. Never mix two steps.
+- **Backend**: stay on Java and Spring Boot, with less custom code around it, in one Maven module with a package for each feature.
+- **Database access**: jOOQ through `spring-boot-starter-jooq`, and Flyway for migrations. Don't add Spring Data or JPA.
+- **New UI**: React, TypeScript and Vite, as static files served by Caddy. Development uses a container with Vite's server and the source mounted, for
+  live reload.
+- **Pagination**: none by default. Only add it to an endpoint that is shown to need it.
+
 ## Goals
 
 Modernise the project, then only maintain it. The new UI comes first. The rest is in no agreed order:
 
-1. **New UI.** The current one is a poor implementation, to be replaced rather than extended. The technology is undecided: propose options and ask
-   before starting. `NewUiTest` is a disabled reference for it.
+1. **New UI.** The current one is a poor implementation, to be replaced rather than extended. `NewUiTest` is a disabled reference for it.
 2. **Security, performance and best practices.** This includes:
     - OIDC login with roles for day-to-day administration, and one local superuser for "break glass" access. Today there are two local accounts, only
       created with a new database, and the UI keeps the Basic credentials in the browser's session storage.
