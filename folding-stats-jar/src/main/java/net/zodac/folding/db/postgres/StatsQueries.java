@@ -75,7 +75,12 @@ record StatsQueries(DataSource dataSource, DateTimeUtils dateTimeUtils) {
                 userTcStats.points(),
                 userTcStats.multipliedPoints(),
                 userTcStats.units()
-            );
+            )
+                .onConflict(USER_TC_STATS_HOURLY.USER_ID, USER_TC_STATS_HOURLY.UTC_TIMESTAMP)
+                .doUpdate()
+                .set(USER_TC_STATS_HOURLY.TC_POINTS, userTcStats.points())
+                .set(USER_TC_STATS_HOURLY.TC_POINTS_MULTIPLIED, userTcStats.multipliedPoints())
+                .set(USER_TC_STATS_HOURLY.TC_UNITS, userTcStats.units());
             SQL_LOGGER.debug("Executing SQL: '{}'", query);
 
             return query.execute();
@@ -138,7 +143,11 @@ record StatsQueries(DataSource dataSource, DateTimeUtils dateTimeUtils) {
                 userStats.userId(),
                 DateTimeConverterUtils.toUtcLocalDateTime(userStats.timestamp()),
                 userStats.points(),
-                userStats.units());
+                userStats.units())
+                .onConflict(USER_INITIAL_STATS.USER_ID, USER_INITIAL_STATS.UTC_TIMESTAMP)
+                .doUpdate()
+                .set(USER_INITIAL_STATS.INITIAL_POINTS, userStats.points())
+                .set(USER_INITIAL_STATS.INITIAL_UNITS, userStats.units());
             SQL_LOGGER.debug("Executing SQL: '{}'", query);
 
             return query.execute();
@@ -171,6 +180,35 @@ record StatsQueries(DataSource dataSource, DateTimeUtils dateTimeUtils) {
                 .stream()
                 .map(RecordConverter::toUserStats)
                 .findAny();
+        });
+    }
+
+    /**
+     * Deletes the initial {@link UserStats} for a {@link User} with the provided ID.
+     *
+     * @param userId the ID of the {@link User} whose initial {@link UserStats} are to be deleted
+     */
+    void deleteInitialStats(final int userId) {
+        executeQuery(dataSource, queryContext -> {
+            final var query = queryContext
+                .deleteFrom(USER_INITIAL_STATS)
+                .where(USER_INITIAL_STATS.USER_ID.equal(userId));
+            SQL_LOGGER.debug("Executing SQL: '{}'", query);
+
+            return query.execute();
+        });
+    }
+
+    /**
+     * Deletes the initial {@link UserStats} of all {@link User}s.
+     */
+    void deleteAllInitialStats() {
+        executeQuery(dataSource, queryContext -> {
+            final var query = queryContext
+                .deleteFrom(USER_INITIAL_STATS);
+            SQL_LOGGER.debug("Executing SQL: '{}'", query);
+
+            return query.execute();
         });
     }
 
@@ -361,14 +399,6 @@ record StatsQueries(DataSource dataSource, DateTimeUtils dateTimeUtils) {
                 retiredUserTcStats.multipliedPoints(),
                 retiredUserTcStats.units()
             )
-                .onConflict(RETIRED_USER_STATS.USER_ID)
-                .doUpdate()
-                .set(RETIRED_USER_STATS.TEAM_ID, retiredUserTcStats.teamId())
-                .set(RETIRED_USER_STATS.UTC_TIMESTAMP, currentUtcLocalDateTime)
-                .set(RETIRED_USER_STATS.DISPLAY_USERNAME, retiredUserTcStats.displayName())
-                .set(RETIRED_USER_STATS.FINAL_POINTS, retiredUserTcStats.points())
-                .set(RETIRED_USER_STATS.FINAL_MULTIPLIED_POINTS, retiredUserTcStats.multipliedPoints())
-                .set(RETIRED_USER_STATS.FINAL_UNITS, retiredUserTcStats.units())
                 .returning();
             SQL_LOGGER.debug("Executing SQL: '{}'", query);
 

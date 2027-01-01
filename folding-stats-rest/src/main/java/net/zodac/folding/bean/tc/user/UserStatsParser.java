@@ -31,6 +31,7 @@ import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
 import net.zodac.folding.state.ParsingStateManager;
+import net.zodac.folding.state.StatsLock;
 import net.zodac.folding.state.SystemStateManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -75,11 +76,16 @@ public class UserStatsParser {
     }
 
     /**
-     * Parses the latest TC stats for the given {@link User}s.
+     * Parses the latest TC stats for the given {@link User}s. If a {@link User} has no initial {@link UserStats}, their current total
+     * {@link UserStats} are used.
      *
      * @param users the {@link User}s whose TC stats are to be parsed
      */
     public void parseTcStatsForUsers(final Iterable<User> users) {
+        StatsLock.runExclusively(() -> parseAll(users));
+    }
+
+    private void parseAll(final Iterable<User> users) {
         ParsingStateManager.next(ParsingState.ENABLED_TEAM_COMPETITION);
         SystemStateManager.next(SystemState.UPDATING_STATS);
 
@@ -107,12 +113,6 @@ public class UserStatsParser {
             return;
         }
 
-        final Stats initialStats = statsRepository.getInitialStats(user);
-        if (initialStats.isEmpty()) {
-            LOGGER.warn("Retrieved empty initial stats for user: {}", user);
-            return;
-        }
-
         final OffsetTcStats offsetTcStats = statsRepository.getOffsetStats(user);
         if (offsetTcStats.isEmpty()) {
             LOGGER.trace("Retrieved empty stats offset for user: {}", () -> user);
@@ -128,7 +128,19 @@ public class UserStatsParser {
         }
 
         final UserStats createdTotalStats = statsRepository.createTotalStats(totalStats);
+        final Stats initialStats = getOrCreateInitialStats(user, createdTotalStats);
         userTcStatsCalculator.calculateAndPersist(user, initialStats, offsetTcStats, createdTotalStats);
+    }
+
+    // There are no initial stats after a reset, for a new user, or if Folding@Home was not available when they had to be changed
+    private Stats getOrCreateInitialStats(final User user, final UserStats totalStats) {
+        final UserStats initialStats = statsRepository.getInitialStats(user);
+        if (!initialStats.isEmpty()) {
+            return initialStats;
+        }
+
+        LOGGER.info("Setting initial stats for user '{}' (ID: {}) to: {}", user.displayName(), user.id(), totalStats);
+        return statsRepository.createInitialStats(totalStats);
     }
 
     private UserStats getTotalStatsForUserOrEmpty(final User user) {

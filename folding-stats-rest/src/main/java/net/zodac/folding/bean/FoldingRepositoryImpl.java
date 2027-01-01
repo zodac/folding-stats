@@ -177,15 +177,8 @@ public class FoldingRepositoryImpl implements FoldingRepository {
 
         final User createdUser = storage.createUser(user);
 
-        try {
-            // When adding a new user, we configure the initial stats DB/cache
-            final UserStats currentUserStats = foldingStatsRetriever.getTotalStats(createdUser);
-            final UserStats initialStats = statsRepository.createInitialStats(currentUserStats);
-            LOGGER.info("User '{}' (ID: {}) created with initial stats: {}", createdUser.displayName(), createdUser.id(), initialStats);
-            userStatsParser.parseTcStatsForUser(createdUser);
-        } catch (final ExternalConnectionException e) {
-            LOGGER.error("Error retrieving initial stats for user '{}' (ID: {})", createdUser.displayName(), createdUser.id(), e);
-        }
+        // Also sets the initial stats, as a new user has none. If Folding@Home is not available, the next stats update does both
+        userStatsParser.parseTcStatsForUser(createdUser);
 
         return createdUser;
     }
@@ -285,19 +278,26 @@ public class FoldingRepositoryImpl implements FoldingRepository {
             return;
         }
 
+        // Anything earned until now is no longer recalculated
+        final UserTcStats currentUserTcStats = statsRepository.getHourlyTcStats(userWithStateChange);
+        final OffsetTcStats createdOffsetStats = statsRepository.createOffsetStats(userWithStateChange, toOffsetTcStats(currentUserTcStats));
+        LOGGER.debug("Added offset stats of: {}", createdOffsetStats);
+
+        updateInitialStats(userWithStateChange);
+        LOGGER.info("Handled state change for user '{}' (ID: {})", userWithStateChange.displayName(), userWithStateChange.id());
+    }
+
+    private void updateInitialStats(final User user) {
         try {
-            final UserStats userTotalStats = foldingStatsRetriever.getTotalStats(userWithStateChange);
+            final UserStats userTotalStats = foldingStatsRetriever.getTotalStats(user);
             LOGGER.debug("Setting initial stats to: {}", userTotalStats);
             statsRepository.createInitialStats(userTotalStats);
-
-            final UserTcStats currentUserTcStats = statsRepository.getHourlyTcStats(userWithStateChange);
-            final OffsetTcStats offsetTcStats = toOffsetTcStats(currentUserTcStats);
-            final OffsetTcStats createdOffsetStats = statsRepository.createOffsetStats(userWithStateChange, offsetTcStats);
-            LOGGER.debug("Added offset stats of: {}", createdOffsetStats);
-
-            LOGGER.info("Handled state change for user '{}' (ID: {})", userWithStateChange.displayName(), userWithStateChange.id());
         } catch (final ExternalConnectionException e) {
-            LOGGER.error("Unable to update the state of user '{}' (ID: {})", userWithStateChange.displayName(), userWithStateChange.id(), e);
+            LOGGER.warn("Unable to connect to '{}', next update will set initial stats for user '{}'", e.getUrl(), user.displayName(), e);
+            statsRepository.deleteInitialStats(user);
+        } catch (final Exception e) {
+            LOGGER.warn("Unexpected error, next update will set initial stats for user '{}'", user.displayName(), e);
+            statsRepository.deleteInitialStats(user);
         }
     }
 
@@ -334,14 +334,26 @@ public class FoldingRepositoryImpl implements FoldingRepository {
         }
 
         // Reset user stats
-        final UserStats userTotalStats = statsRepository.getTotalStats(userWithTeamChange);
-        statsRepository.createInitialStats(userTotalStats);
+        resetStats(userWithTeamChange);
 
         // Pull stats to update teams
         final Collection<User> users = getAllUsersWithPasskeys();
         userStatsParser.parseTcStatsForUsers(users);
 
         LOGGER.info("Handled team change for user '{}' (ID: {})", userWithTeamChange.displayName(), userWithTeamChange.id());
+    }
+
+    private void resetStats(final User user) {
+        statsRepository.deleteOffsetStats(user);
+        statsRepository.createHourlyTcStats(UserTcStats.empty(user.id()));
+
+        // The retired stats are based on these total stats, so anything earned since then is for the new team
+        final UserStats totalStats = statsRepository.getTotalStats(user);
+        if (totalStats.isEmpty()) {
+            statsRepository.deleteInitialStats(user);
+        } else {
+            statsRepository.createInitialStats(UserStats.createNow(user.id(), totalStats.points(), totalStats.units()));
+        }
     }
 
     private boolean isUserCaptainAndCaptainExistsOnTeam(final User user) {
@@ -374,10 +386,11 @@ public class FoldingRepositoryImpl implements FoldingRepository {
         updateUser(userWithCaptaincyRemoved, existingCaptain);
     }
 
+    // The captain may be updated, so the passkey must not be hidden
     private Optional<User> getCaptainOfTeam(final Team team) {
-        return getUsersOnTeam(team)
+        return getAllUsersWithPasskeys()
             .stream()
-            .filter(user -> user.role().isCaptain())
+            .filter(user -> user.team().id() == team.id() && user.role().isCaptain())
             .findAny();
     }
 

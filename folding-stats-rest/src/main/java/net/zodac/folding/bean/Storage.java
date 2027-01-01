@@ -641,6 +641,36 @@ public class Storage {
     }
 
     /**
+     * Deletes the initial {@link UserStats} for a {@link User} with the provided ID.
+     *
+     * <p>
+     * Also evicts the {@link User} ID from the {@code initialStatsCache}.
+     *
+     * @param userId the ID of the {@link User} whose initial {@link UserStats} are to be deleted
+     */
+    @Cached
+    public void deleteInitialStats(final int userId) {
+        dbManagerConsumer(dbManager -> {
+            dbManager.deleteInitialStats(userId);
+            initialStatsCache.invalidate(userId);
+        });
+    }
+
+    /**
+     * Deletes the initial {@link UserStats} for all {@link User}s in the system.
+     *
+     * <p>
+     * Also evicts all {@link User}s from the {@code initialStatsCache}.
+     */
+    @Cached
+    public void deleteAllInitialStats() {
+        dbManagerConsumer(dbManager -> {
+            dbManager.deleteAllInitialStats();
+            initialStatsCache.invalidateAll();
+        });
+    }
+
+    /**
      * Deletes the {@link OffsetTcStats} for a {@link User} with the provided ID.
      *
      * <p>
@@ -792,14 +822,6 @@ public class Storage {
     @Cached
     public void evictTcStatsCache() {
         tcStatsCache.invalidateAll();
-    }
-
-    /**
-     * Evicts all {@link User}s from the {@code initialStatsCache}.
-     */
-    @Cached
-    public void evictInitialStatsCache() {
-        initialStatsCache.invalidateAll();
     }
 
     /**

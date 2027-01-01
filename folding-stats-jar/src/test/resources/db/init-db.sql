@@ -100,11 +100,12 @@ CREATE INDEX index_user_total_stats
     ON user_total_stats(user_id, utc_timestamp);
 
 
--- Table which is populated whenever a user is deleted, but we want to keep the stats for the team
+-- Table which is populated whenever a user is deleted or changes team, but we want to keep the stats for the team
+-- A user can change team more than once in a month, so can have multiple entries
 CREATE TABLE retired_user_stats (
     retired_user_id SERIAL PRIMARY KEY,
     team_id INT NOT NULL,
-    user_id INT UNIQUE NOT NULL,
+    user_id INT NOT NULL,
     display_username TEXT NOT NULL,
     utc_timestamp TIMESTAMP NOT NULL,
     final_points BIGINT NOT NULL,

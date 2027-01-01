@@ -287,6 +287,18 @@ public interface DbManager {
     Optional<OffsetTcStats> getOffsetStats(int userId);
 
     /**
+     * Deletes the initial {@link UserStats} for a {@link User} with the provided ID.
+     *
+     * @param userId the ID of the {@link User} whose initial {@link UserStats} are to be deleted
+     */
+    void deleteInitialStats(int userId);
+
+    /**
+     * Deletes the initial {@link UserStats} of all {@link User}s in the DB.
+     */
+    void deleteAllInitialStats();
+
+    /**
      * Deletes the {@link OffsetTcStats} for a {@link User} with the provided ID.
      *
      * @param userId the ID of the {@link User} to whose {@link OffsetTcStats} are to be deleted

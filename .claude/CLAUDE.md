@@ -12,8 +12,8 @@ that are normalised by hardware. It is a Spring Boot backend, a static frontend 
 As of January 2027. Update this section when something here changes.
 
 - **No competition is running.** The README still calls `etf.axihub.ca` live, but it isn't. The next launch will be on the current, Caddy-based setup.
-- **The data of the old competition must be kept.** The owner has it as a `backup.zip` export, which isn't in this repo: ask for it when it is needed,
-  and never commit it, as it has users' passkeys. Every schema change needs a migration path from that database.
+- **The points of the old competition must be kept**, but not its users: a redeployment starts with new users and passkeys. The owner has the data as
+  a `backup.zip` export, which isn't in this repo: ask for it when it is needed, and never commit it, as it has users' passkeys.
 - **The REST API and Java client may change incompatibly.** Only the UI and this repo's tests use them.
 - The owner develops, deploys and administers it, on a server that someone else manages.
 - Recently done: Caddy replaced Nginx, the shared gate and updater were adopted, and the historic stats pages were fixed.
@@ -79,8 +79,11 @@ without them.
 - **Stats**: `(total points - initial points) * hardware multiplier + offset`, in `UserTcStatsCalculator`. Changing a user's hardware, username or
   passkey, or a hardware's multiplier, resets the initial stats and moves the points so far to the offset, so that earned points aren't
   recalculated. Changing team, or deleting a user, leaves a "retired user" with the old team until the end of the month.
+- **Initial stats**: a user without any gets their current total at the next update that reaches Folding@Home. So to start counting again, delete them
+  (a reset, or when Folding@Home isn't available), and never set them from old totals.
 - **Schedule**, in UTC: stats are updated at xx:55 from the 3rd of the month. On the last day, at 23:57, the results are stored, the stats reset, the
-  hardware updated from LARS, and the deferred user changes applied. The stats are reset again on the 3rd, at 00:15.
+  hardware updated from LARS, and the deferred user changes applied. On the 3rd, at 00:15, the stats are reset again and the initial stats retrieved.
+  Jobs run on their own threads, so anything that updates, stores or resets all stats must use `StatsLock`.
 - **State**: `SystemStateManager` and `ParsingStateManager` are static, and `Storage` caches the database in memory. So only one backend can run, and
   after changing the database directly, restart it: cached users and teams never expire.
 - **Caches**: anything retrieved as a whole (hardware, teams, users, retired users) uses `CompleteCache`, which never evicts. Never give it a size

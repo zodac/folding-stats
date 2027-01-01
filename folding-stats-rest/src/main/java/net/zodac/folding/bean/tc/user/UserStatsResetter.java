@@ -22,6 +22,7 @@ import net.zodac.folding.api.tc.User;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
+import net.zodac.folding.state.StatsLock;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,15 +60,15 @@ public class UserStatsResetter {
      * Resets the {@code Team Competition} stats for all {@link User}s, at the end of a month.
      *
      * <p>
-     * Since it's the reset of the current month, we don't pull the latest stats due to rate-limiting from Folding@Home API. Technically means we
-     * could have some points drop in the two minutes between last update and reset, but I can live with that.
+     * The next month's competition does not start yet, so we don't pull the latest stats. The initial stats are set by
+     * {@link #resetTeamCompetitionStatsForStartOfMonth()}.
      *
      * @see StatsRepository#resetAllTeamCompetitionUserStats()
      */
     public void resetTeamCompetitionStatsForEndOfMonth() {
         try {
             LOGGER.info("Resetting Team Competition stats");
-            statsRepository.resetAllTeamCompetitionUserStats();
+            StatsLock.runExclusively(statsRepository::resetAllTeamCompetitionUserStats);
         } catch (final DatabaseConnectionException e) {
             LOGGER.warn("Error manually resetting TC stats", e);
         } catch (final Exception e) {
@@ -79,18 +80,21 @@ public class UserStatsResetter {
      * Resets the {@code Team Competition} stats for all {@link User}s, for the start of a new month.
      *
      * <p>
-     * When we're starting a new month, we'll also pull the latest stats for all {@link User}s for their initial stats for the month.
+     * When we're starting a new month, we'll also pull the latest stats for all {@link User}s for their initial stats for the month. If that
+     * fails for a {@link User}, the next successful stats update will set them.
      *
      * @see StatsRepository#resetAllTeamCompetitionUserStats()
      * @see UserStatsParser#parseTcStatsForUsers(Iterable)
      */
     public void resetTeamCompetitionStatsForStartOfMonth() {
         try {
-            final Collection<User> users = foldingRepository.getAllUsersWithPasskeys();
-            userStatsParser.parseTcStatsForUsers(users);
-
             LOGGER.info("Resetting Team Competition stats for start of a new month");
-            statsRepository.resetAllTeamCompetitionUserStats();
+            StatsLock.runExclusively(() -> {
+                statsRepository.resetAllTeamCompetitionUserStats();
+
+                final Collection<User> users = foldingRepository.getAllUsersWithPasskeys();
+                userStatsParser.parseTcStatsForUsers(users);
+            });
         } catch (final DatabaseConnectionException e) {
             LOGGER.warn("Error manually resetting TC stats for new month", e);
         } catch (final Exception e) {

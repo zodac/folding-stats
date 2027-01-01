@@ -184,11 +184,6 @@ public class RetiredUserStats extends TableImpl<RetiredUserStatsRecord> {
     }
 
     @Override
-    public List<UniqueKey<RetiredUserStatsRecord>> getUniqueKeys() {
-        return Arrays.asList(Keys.RETIRED_USER_STATS_USER_ID_KEY);
-    }
-
-    @Override
     public List<ForeignKey<RetiredUserStatsRecord, ?>> getReferences() {
         return Arrays.asList(Keys.RETIRED_USER_STATS__FK_TEAM_ID);
     }

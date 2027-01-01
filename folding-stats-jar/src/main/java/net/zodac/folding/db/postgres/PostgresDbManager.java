@@ -17,17 +17,13 @@
 
 package net.zodac.folding.db.postgres;
 
-import static net.zodac.folding.api.util.DateTimeConverterUtils.formatMonth;
 import static net.zodac.folding.db.postgres.QueryExecutor.executeQuery;
 import static net.zodac.folding.db.postgres.gen.Routines.crypt;
 import static net.zodac.folding.db.postgres.gen.tables.Hardware.HARDWARE;
-import static net.zodac.folding.db.postgres.gen.tables.MonthlyResults.MONTHLY_RESULTS;
 import static net.zodac.folding.db.postgres.gen.tables.SystemUsers.SYSTEM_USERS;
 import static net.zodac.folding.db.postgres.gen.tables.Teams.TEAMS;
 import static net.zodac.folding.db.postgres.gen.tables.Users.USERS;
 import static org.jooq.impl.DSL.field;
-import static org.jooq.impl.DSL.month;
-import static org.jooq.impl.DSL.year;
 
 import java.math.BigDecimal;
 import java.time.Month;
@@ -51,7 +47,6 @@ import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.api.util.DecodedLoginCredentials;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.rest.api.tc.historic.HistoricStats;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -67,7 +62,6 @@ import org.apache.logging.log4j.Logger;
 public record PostgresDbManager(DataSource dataSource, DateTimeUtils dateTimeUtils) implements DbManager {
 
     private static final Logger SQL_LOGGER = LogManager.getLogger(LoggerName.SQL.get());
-    private static final int SINGLE_RESULT = 1;
 
     /**
      * Creates an instance of {@link PostgresDbManager}.
@@ -468,6 +462,16 @@ public record PostgresDbManager(DataSource dataSource, DateTimeUtils dateTimeUti
     }
 
     @Override
+    public void deleteInitialStats(final int userId) {
+        new StatsQueries(dataSource, dateTimeUtils).deleteInitialStats(userId);
+    }
+
+    @Override
+    public void deleteAllInitialStats() {
+        new StatsQueries(dataSource, dateTimeUtils).deleteAllInitialStats();
+    }
+
+    @Override
     public void deleteOffsetStats(final int userId) {
         new StatsQueries(dataSource, dateTimeUtils).deleteOffsetStats(userId);
     }
@@ -494,48 +498,12 @@ public record PostgresDbManager(DataSource dataSource, DateTimeUtils dateTimeUti
 
     @Override
     public MonthlyResult createMonthlyResult(final MonthlyResult monthlyResult) {
-        SQL_LOGGER.debug("Persisting monthly result for {}/{}",
-            () -> monthlyResult.utcTimestamp().getYear(),
-            () -> formatMonth(monthlyResult.utcTimestamp().getMonth())
-        );
-
-        executeQuery(dataSource, queryContext -> {
-            final var query = queryContext
-                .insertInto(MONTHLY_RESULTS)
-                .columns(MONTHLY_RESULTS.UTC_TIMESTAMP, MONTHLY_RESULTS.JSON_RESULT)
-                .values(monthlyResult.utcTimestamp(), RestUtilConstants.JSON_MAPPER.writeValueAsString(monthlyResult));
-
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query.execute();
-        });
-
-        // The DB makes no change to this object, so we simply return the provided one
-        return monthlyResult;
+        return new MonthlyResultQueries(dataSource).createMonthlyResult(monthlyResult);
     }
 
     @Override
     public Optional<MonthlyResult> getMonthlyResult(final Month month, final Year year) {
-        SQL_LOGGER.debug("Retrieving monthly result for {}/{}", () -> year, () -> formatMonth(month));
-
-        return executeQuery(dataSource, queryContext -> {
-            final var query = queryContext
-                .select(MONTHLY_RESULTS.JSON_RESULT)
-                .from(MONTHLY_RESULTS)
-                .where(year(MONTHLY_RESULTS.UTC_TIMESTAMP).equal(year.getValue()))
-                .and(month(MONTHLY_RESULTS.UTC_TIMESTAMP).equal(month.getValue()))
-                .orderBy(MONTHLY_RESULTS.UTC_TIMESTAMP.desc())
-                .limit(SINGLE_RESULT);
-
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(MONTHLY_RESULTS)
-                .stream()
-                .map(RecordConverter::toMonthlyResult)
-                .findAny();
-        });
+        return new MonthlyResultQueries(dataSource).getMonthlyResult(month, year);
     }
 
     @Override

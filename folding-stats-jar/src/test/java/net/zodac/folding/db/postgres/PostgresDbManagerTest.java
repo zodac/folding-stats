@@ -59,7 +59,6 @@ import net.zodac.folding.rest.api.tc.UserSummary;
 import net.zodac.folding.rest.api.tc.historic.HistoricStats;
 import net.zodac.folding.rest.api.tc.leaderboard.TeamLeaderboardEntry;
 import net.zodac.folding.rest.api.tc.leaderboard.UserCategoryLeaderboardEntry;
-import org.jooq.exception.DataAccessException;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
@@ -84,7 +83,7 @@ class PostgresDbManagerTest {
 
         // Not explicitly handling this case, the validator should ensure no duplicate creates are attempted
         assertThatThrownBy(() -> POSTGRES_DB_MANAGER.createHardware(hardware))
-            .isInstanceOf(DataAccessException.class);
+            .isInstanceOf(DatabaseConnectionException.class);
 
         final Collection<Hardware> allHardware = POSTGRES_DB_MANAGER.getAllHardware();
         assertThat(allHardware)
@@ -135,7 +134,7 @@ class PostgresDbManagerTest {
 
         // Not explicitly handling this case, the validator should ensure no duplicate creates are attempted
         assertThatThrownBy(() -> POSTGRES_DB_MANAGER.createTeam(team))
-            .isInstanceOf(DataAccessException.class);
+            .isInstanceOf(DatabaseConnectionException.class);
 
         final Collection<Team> allTeams = POSTGRES_DB_MANAGER.getAllTeams();
         assertThat(allTeams)
@@ -183,7 +182,7 @@ class PostgresDbManagerTest {
 
         // Not explicitly handling this case, the validator should ensure no duplicate creates are attempted
         assertThatThrownBy(() -> POSTGRES_DB_MANAGER.createUser(user))
-            .isInstanceOf(DataAccessException.class);
+            .isInstanceOf(DatabaseConnectionException.class);
 
         final Collection<User> allUsers = POSTGRES_DB_MANAGER.getAllUsers();
         assertThat(allUsers)
@@ -478,6 +477,60 @@ class PostgresDbManagerTest {
             .as("Expected daily stats to be in UTC for time zone %s", timeZone)
             .extracting(HistoricStats::dateTime, HistoricStats::points)
             .containsExactly(tuple(LocalDateTime.of(2020, month, day, 0, 0), 600L));
+    }
+
+    @Test
+    void testHistoricStats_whenTotalDropsDueToTeamChange_thenStatsAreNeverNegative() {
+        final int userId = createUser().id();
+        final Year year = Year.of(2020);
+        final Month month = Month.MAY;
+
+        createHourlyTcStats(userId, year, month, 3, 10, 100L);
+        createHourlyTcStats(userId, year, month, 4, 10, 300L);
+        createHourlyTcStats(userId, year, month, 4, 12, 0L);
+        createHourlyTcStats(userId, year, month, 4, 13, 20L);
+        createHourlyTcStats(userId, year, month, 5, 10, 50L);
+
+        assertThat(POSTGRES_DB_MANAGER.getHistoricStatsDaily(userId, year, month))
+            .as("Expected each day to start from the last total of the previous day")
+            .extracting(HistoricStats::points)
+            .containsExactly(100L, 200L, 30L);
+        assertThat(POSTGRES_DB_MANAGER.getHistoricStatsHourly(userId, year, month, 4))
+            .extracting(HistoricStats::points)
+            .containsExactly(200L, 0L, 20L);
+    }
+
+    @Test
+    void testRetiredUserStats_whenUserIsRetiredTwice_thenBothAreKept() {
+        final Team firstTeam = createTeam();
+        final Team secondTeam = createTeam();
+        final UserTcStats userTcStats = UserTcStats.createNow(createUser().id(), 100L, 1_000L, 10);
+
+        POSTGRES_DB_MANAGER.createRetiredUserStats(RetiredUserTcStats.createWithoutId(firstTeam.id(), "user", userTcStats));
+        POSTGRES_DB_MANAGER.createRetiredUserStats(RetiredUserTcStats.createWithoutId(secondTeam.id(), "user", userTcStats));
+
+        assertThat(POSTGRES_DB_MANAGER.getAllRetiredUserStats())
+            .extracting(RetiredUserTcStats::teamId)
+            .containsExactly(firstTeam.id(), secondTeam.id());
+        POSTGRES_DB_MANAGER.deleteAllRetiredUserStats();
+    }
+
+    @Test
+    void testInitialStats_whenDeleted_thenNoneAreReturned() {
+        final int firstUserId = createUser().id();
+        final int secondUserId = createUser().id();
+        POSTGRES_DB_MANAGER.createInitialStats(UserStats.createNow(firstUserId, 100L, 1));
+        POSTGRES_DB_MANAGER.createInitialStats(UserStats.createNow(secondUserId, 200L, 2));
+
+        POSTGRES_DB_MANAGER.deleteInitialStats(firstUserId);
+        assertThat(POSTGRES_DB_MANAGER.getInitialStats(firstUserId))
+            .isEmpty();
+        assertThat(POSTGRES_DB_MANAGER.getInitialStats(secondUserId))
+            .isPresent();
+
+        POSTGRES_DB_MANAGER.deleteAllInitialStats();
+        assertThat(POSTGRES_DB_MANAGER.getInitialStats(secondUserId))
+            .isEmpty();
     }
 
     private static void createHourlyTcStats(final int userId, final Year year, final Month month, final int day, final int hour, final long points) {

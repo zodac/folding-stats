@@ -242,6 +242,25 @@ public class StatsRepository {
     }
 
     /**
+     * Deletes the initial {@link UserStats} for a {@link User}. They are set again by the next successful stats update, so this is for when they
+     * should be changed but the current {@link UserStats} are not available.
+     *
+     * @param user the {@link User} whose initial {@link UserStats} are to be deleted
+     */
+    public void deleteInitialStats(final User user) {
+        storage.deleteInitialStats(user.id());
+    }
+
+    /**
+     * Deletes the {@link OffsetTcStats} for a {@link User}.
+     *
+     * @param user the {@link User} whose {@link OffsetTcStats} are to be deleted
+     */
+    public void deleteOffsetStats(final User user) {
+        storage.deleteOffsetStats(user.id());
+    }
+
+    /**
      * Retrieves the initial {@link UserStats} for the provided {@link User}.
      *
      * @param user the {@link User} whose {@link UserStats} are to be retrieved
@@ -267,10 +286,10 @@ public class StatsRepository {
      *
      * <ul>
      *      <li>
-     *          Zeroes each {@link User}'s {@link UserTcStats} by setting their initial {@link UserStats} to their current total {@link UserStats}.
+     *          Zeroes each {@link User}'s {@link UserTcStats}, and deletes their initial {@link UserStats}.
      * <p>
-     *          <b>NOTE:</b> This does not retrieve the latest online {@link UserStats} for the {@link User}, it simply retrieves the latest total
-     *          {@link UserStats} available on the system.
+     *          <b>NOTE:</b> The next successful stats update of the {@link User} sets their initial {@link UserStats}. So anything that they earn
+     *          before that is not counted, and nor are the lifetime {@link UserStats} of a new username or passkey.
      *      </li>
      *      <li>
      *          Deletes any {@link OffsetTcStats} for the {@link User}s.
@@ -289,11 +308,11 @@ public class StatsRepository {
     public void resetAllTeamCompetitionUserStats() {
         for (final User user : storage.getAllUsers()) {
             LOGGER.info("Resetting TC stats for {}", user.displayName());
-            final UserStats totalStats = getTotalStats(user);
-            final UserStats totalStatsWithNewTime = UserStats.createNow(totalStats.userId(), totalStats.points(), totalStats.units());
-            createInitialStats(totalStatsWithNewTime);
-            createHourlyTcStats(UserTcStats.empty(totalStats.userId()));
+            createHourlyTcStats(UserTcStats.empty(user.id()));
         }
+
+        LOGGER.info("Deleting initial stats");
+        storage.deleteAllInitialStats();
 
         LOGGER.info("Deleting retired user TC stats");
         storage.deleteAllRetiredUserTcStats();
@@ -301,9 +320,8 @@ public class StatsRepository {
         LOGGER.info("Deleting offset TC stats");
         storage.deleteAllOffsetTcStats();
 
-        LOGGER.info("Evicting TC and initial stats caches, and all teams summary cache");
+        LOGGER.info("Evicting TC stats cache, and all teams summary cache");
         storage.evictTcStatsCache();
-        storage.evictInitialStatsCache();
         storage.evictAllTeamsSummaryCache();
         SystemStateManager.next(SystemState.WRITE_EXECUTED);
     }
@@ -330,7 +348,11 @@ public class StatsRepository {
         LOGGER.debug("Calculating latest TC result, system state: {}", SystemStateManager.current());
         final AllTeamsSummary allTeamsSummary = constructAllTeamsSummary();
         final AllTeamsSummary createdAllTeamsSummary = storage.createAllTeamsSummary(allTeamsSummary);
-        SystemStateManager.next(SystemState.AVAILABLE);
+
+        // If the stats are being updated, writes must be blocked until that is finished
+        if (SystemStateManager.current() == SystemState.WRITE_EXECUTED) {
+            SystemStateManager.next(SystemState.AVAILABLE);
+        }
 
         return createdAllTeamsSummary;
     }

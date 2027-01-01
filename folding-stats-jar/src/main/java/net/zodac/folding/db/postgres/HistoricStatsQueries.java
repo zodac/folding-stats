@@ -20,8 +20,6 @@ package net.zodac.folding.db.postgres;
 import static net.zodac.folding.api.util.DateTimeConverterUtils.formatMonth;
 import static net.zodac.folding.db.postgres.QueryExecutor.executeQuery;
 import static net.zodac.folding.db.postgres.gen.tables.UserTcStatsHourly.USER_TC_STATS_HOURLY;
-import static org.jooq.impl.DSL.day;
-import static org.jooq.impl.DSL.hour;
 import static org.jooq.impl.DSL.max;
 import static org.jooq.impl.DSL.month;
 import static org.jooq.impl.DSL.year;
@@ -55,6 +53,9 @@ record HistoricStatsQueries(DataSource dataSource) {
     private static final Logger SQL_LOGGER = LogManager.getLogger(LoggerName.SQL.get());
     private static final int SINGLE_RESULT = 1;
 
+    // The stats are a running total, which drops to zero when a user changes team. So the stats of an hour or day are its highest total, minus the
+    // last total (not the highest) of the previous one, and never negative
+
     /**
      * Retrieves the {@link HistoricStats} for a given {@link User} ID for a specific {@code day}/{@link Month}/{@link Year}.
      *
@@ -74,9 +75,18 @@ record HistoricStatsQueries(DataSource dataSource) {
                 MAX(tc_points) AS total_points,
                 MAX(tc_points_multiplied) AS total_points_multiplied,
                 MAX(tc_units) AS total_units,
-                COALESCE(MAX(tc_points) - LAG(MAX(tc_points)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points,
-                COALESCE(MAX(tc_points_multiplied) - LAG(MAX(tc_points_multiplied)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points_multiplied,
-                COALESCE(MAX(tc_units) - LAG(MAX(tc_units)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_units
+                GREATEST(
+                    MAX(tc_points)
+                        - LAG((ARRAY_AGG(tc_points ORDER BY utc_timestamp DESC))[1]) OVER (ORDER BY MIN(utc_timestamp)), 0
+                ) AS diff_points,
+                GREATEST(
+                    MAX(tc_points_multiplied)
+                        - LAG((ARRAY_AGG(tc_points_multiplied ORDER BY utc_timestamp DESC))[1]) OVER (ORDER BY MIN(utc_timestamp)), 0
+                ) AS diff_points_multiplied,
+                GREATEST(
+                    MAX(tc_units)
+                        - LAG((ARRAY_AGG(tc_units ORDER BY utc_timestamp DESC))[1]) OVER (ORDER BY MIN(utc_timestamp)), 0
+                ) AS diff_units
              FROM user_tc_stats_hourly
              WHERE
                 utc_timestamp BETWEEN ? AND ?
@@ -187,10 +197,23 @@ record HistoricStatsQueries(DataSource dataSource) {
 
         // TODO: Convert to jOOQ
         final String selectSqlStatement = """
-            SELECT utc_timestamp::DATE AS daily_timestamp,
-                COALESCE(MAX(tc_points) - LAG(MAX(tc_points)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points,
-                COALESCE(MAX(tc_points_multiplied) - LAG(MAX(tc_points_multiplied)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points_multiplied,
-                COALESCE(MAX(tc_units) - LAG(MAX(tc_units)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_units
+            SELECT
+                utc_timestamp::DATE AS daily_timestamp,
+                MAX(tc_points) AS total_points,
+                MAX(tc_points_multiplied) AS total_points_multiplied,
+                MAX(tc_units) AS total_units,
+                GREATEST(
+                    MAX(tc_points)
+                        - LAG((ARRAY_AGG(tc_points ORDER BY utc_timestamp DESC))[1]) OVER (ORDER BY MIN(utc_timestamp)), 0
+                ) AS diff_points,
+                GREATEST(
+                    MAX(tc_points_multiplied)
+                        - LAG((ARRAY_AGG(tc_points_multiplied ORDER BY utc_timestamp DESC))[1]) OVER (ORDER BY MIN(utc_timestamp)), 0
+                ) AS diff_points_multiplied,
+                GREATEST(
+                    MAX(tc_units)
+                        - LAG((ARRAY_AGG(tc_units ORDER BY utc_timestamp DESC))[1]) OVER (ORDER BY MIN(utc_timestamp)), 0
+                ) AS diff_units
              FROM user_tc_stats_hourly
              WHERE
                 EXTRACT(MONTH FROM utc_timestamp) = ?
@@ -214,9 +237,16 @@ record HistoricStatsQueries(DataSource dataSource) {
 
                 final Collection<HistoricStats> userStats = new ArrayList<>();
 
-                // First entry will be zeroed, so we need to manually get the first day's stats for the user
+                // First entry will be zeroed, but everything until then was earned on the first day
                 if (resultSet.next()) {
-                    retrieveFirstEntry(userId, month, resultSet, userStats);
+                    userStats.add(
+                        HistoricStats.create(
+                        resultSet.getObject("daily_timestamp", LocalDate.class).atStartOfDay(),
+                        resultSet.getLong("total_points"),
+                        resultSet.getLong("total_points_multiplied"),
+                        resultSet.getInt("total_units")
+                    )
+                    );
                 }
 
                 // All remaining entries will be diff-ed from the previous entry
@@ -235,26 +265,6 @@ record HistoricStatsQueries(DataSource dataSource) {
             }
         } catch (final SQLException e) {
             throw new DatabaseConnectionException("Error opening connection to the DB", e);
-        }
-    }
-
-    private void retrieveFirstEntry(final int userId, final Month month, final ResultSet resultSet, final Collection<? super HistoricStats> userStats)
-        throws SQLException {
-        final LocalDateTime localDateTime = resultSet.getObject("daily_timestamp", LocalDate.class).atStartOfDay();
-        final UserTcStats userTcStats = getTcStatsForFirstDayOfMonth(localDateTime, userId);
-
-        if (userTcStats.isEmpty()) {
-            SQL_LOGGER.warn("Error getting historic stats for first day of {} for user with ID {}", formatMonth(month),
-                userId);
-        } else {
-            userStats.add(
-                HistoricStats.create(
-                localDateTime,
-                userTcStats.points(),
-                userTcStats.multipliedPoints(),
-                userTcStats.units()
-            )
-            );
         }
     }
 
@@ -288,31 +298,6 @@ record HistoricStatsQueries(DataSource dataSource) {
                 .stream()
                 .map(RecordConverter::toHistoricStats)
                 .toList();
-        });
-    }
-
-    private UserTcStats getTcStatsForFirstDayOfMonth(final LocalDateTime localDateTime, final int userId) {
-        SQL_LOGGER.debug("Getting TC stats for user {} on {}", userId, localDateTime);
-
-        return executeQuery(dataSource, queryContext -> {
-            final var query = queryContext
-                .select()
-                .from(USER_TC_STATS_HOURLY)
-                .where(day(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).equal(localDateTime.getDayOfMonth()))
-                .and(month(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).equal(localDateTime.getMonth().getValue()))
-                .and(year(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).equal(localDateTime.getYear()))
-                .and(USER_TC_STATS_HOURLY.USER_ID.equal(userId))
-                .orderBy(hour(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).desc())
-                .limit(SINGLE_RESULT);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_TC_STATS_HOURLY)
-                .stream()
-                .map(RecordConverter::toUserTcStats)
-                .findAny()
-                .orElse(UserTcStats.empty(userId));
         });
     }
 }

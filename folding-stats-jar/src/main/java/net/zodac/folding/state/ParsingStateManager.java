@@ -28,14 +28,15 @@ public final class ParsingStateManager {
 
     private static final Logger LOGGER = LogManager.getLogger();
 
-    private static ParsingState currentState = ParsingState.DISABLED;
+    private static ParsingState currentState = ParsingState.ENABLED_TEAM_COMPETITION;
 
     private ParsingStateManager() {
 
     }
 
     /**
-     * Get the current {@link ParsingState}. On system startup, the {@link ParsingState} is {@link ParsingState#DISABLED}.
+     * Get the current {@link ParsingState}. On system startup, the {@link ParsingState} is
+     * {@link ParsingState#ENABLED_TEAM_COMPETITION}, as the system may be restarted in the middle of a month.
      *
      * @return the current {@link ParsingState}
      */

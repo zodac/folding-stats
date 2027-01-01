@@ -18,12 +18,15 @@
 package net.zodac.folding.bean.tc.user;
 
 import java.util.Collection;
+import java.util.Objects;
+import net.zodac.folding.api.state.SystemState;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
 import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
 import net.zodac.folding.rest.exception.NotFoundException;
+import net.zodac.folding.state.SystemStateManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -65,7 +68,7 @@ public class UserChangeApplier {
             try {
                 apply(userChange);
             } catch (final NotFoundException e) {
-                LOGGER.warn("User does not exist for change '{}'", userChange, e);
+                LOGGER.warn("User or hardware does not exist for change '{}'", userChange, e);
             } catch (final DatabaseConnectionException e) {
                 LOGGER.warn("Error updating user change '{}'", userChange, e);
             } catch (final Exception e) {
@@ -78,8 +81,8 @@ public class UserChangeApplier {
      * Applies a {@link UserChange}.
      *
      * <p>
-     * First we retrieve the {@link User} defined in the {@link UserChange}. Then we update the {@link User} with the new details from the
-     * {@link UserChange}. Finally, we update the {@link UserChange} to {@link UserChangeState#COMPLETED}.
+     * First we retrieve the {@link User} defined in the {@link UserChange}. Then we update the {@link User} with the values that the
+     * {@link UserChange} changes, and keep any other value. Finally, we update the {@link UserChange} to {@link UserChangeState#COMPLETED}.
      *
      * @param userChange the {@link UserChange} to apply
      * @return the applied {@link UserChange}
@@ -92,11 +95,35 @@ public class UserChangeApplier {
         // Explicitly retrieve the user, in case it was deleted after the change was requested
         final User existingUser = foldingRepository.getUserWithPasskey(userChange.newUser().id());
 
-        foldingRepository.updateUser(userChange.newUser(), existingUser);
+        foldingRepository.updateUser(applyRequestedValues(userChange, existingUser), existingUser);
         LOGGER.debug("Updated user");
 
         final UserChange userChangeToUpdate = UserChange.updateWithState(UserChangeState.COMPLETED, userChange);
         LOGGER.debug("Updating user change to complete");
-        return foldingRepository.updateUserChange(userChangeToUpdate);
+        final UserChange updatedUserChange = foldingRepository.updateUserChange(userChangeToUpdate);
+        SystemStateManager.next(SystemState.WRITE_EXECUTED);
+        return updatedUserChange;
+    }
+
+    // The user may have been updated since the change was requested, so only the values that were requested to be changed are used
+    private User applyRequestedValues(final UserChange userChange, final User existingUser) {
+        final User previousUser = userChange.previousUser();
+        final User newUser = userChange.newUser();
+
+        final boolean isHardwareChange = previousUser.hardware().id() != newUser.hardware().id();
+        final boolean isLiveStatsLinkChange = !Objects.equals(previousUser.liveStatsLink(), newUser.liveStatsLink());
+
+        return User.create(
+            existingUser.id(),
+            previousUser.foldingUserName().equals(newUser.foldingUserName()) ? existingUser.foldingUserName() : newUser.foldingUserName(),
+            existingUser.displayName(),
+            previousUser.passkey().equals(newUser.passkey()) ? existingUser.passkey() : newUser.passkey(),
+            existingUser.category(),
+            existingUser.profileLink(),
+            isLiveStatsLinkChange ? newUser.liveStatsLink() : existingUser.liveStatsLink(),
+            isHardwareChange ? foldingRepository.getHardware(newUser.hardware().id()) : existingUser.hardware(),
+            existingUser.team(),
+            existingUser.role()
+        );
     }
 }

@@ -17,16 +17,19 @@
 
 package net.zodac.folding.bean.tc.scheduled;
 
+import java.time.LocalDateTime;
 import net.zodac.folding.api.state.ParsingState;
 import net.zodac.folding.api.state.SystemState;
 import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.change.UserChange;
+import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.api.util.EnvironmentVariableUtils;
 import net.zodac.folding.bean.tc.lars.LarsHardwareUpdater;
 import net.zodac.folding.bean.tc.user.UserChangeApplier;
 import net.zodac.folding.bean.tc.user.UserStatsResetter;
 import net.zodac.folding.bean.tc.user.UserStatsStorer;
 import net.zodac.folding.state.ParsingStateManager;
+import net.zodac.folding.state.StatsLock;
 import net.zodac.folding.state.SystemStateManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -66,6 +69,7 @@ import org.springframework.stereotype.Component;
 public class TeamCompetitionScheduler {
 
     private static final Logger LOGGER = LogManager.getLogger();
+    private static final DateTimeUtils DATE_TIME_UTILS = DateTimeUtils.create();
     private static final boolean IS_MONTHLY_RESET_ENABLED = EnvironmentVariableUtils.isEnabled("ENABLE_STATS_MONTHLY_RESET");
     private static final boolean IS_MONTHLY_RESULT_ENABLED = EnvironmentVariableUtils.isEnabled("ENABLE_MONTHLY_RESULT_STORAGE");
     private static final boolean IS_LARS_UPDATE_ENABLED = EnvironmentVariableUtils.isEnabled("ENABLE_LARS_HARDWARE_UPDATE");
@@ -97,18 +101,13 @@ public class TeamCompetitionScheduler {
     /**
      * Scheduled execution to prepare the {@code Team Competition} for the new month.
      *
-     * @see UserStatsResetter#resetTeamCompetitionStatsForEndOfMonth()
+     * @see UserStatsResetter#resetTeamCompetitionStatsForStartOfMonth()
      */
     @Scheduled(cron = "0 15 0 3 * *", zone = "UTC") // TC starts on the 3rd of the month
     public void startOfTeamCompetition() {
         try {
             LOGGER.trace("Method #startOfTeamCompetition() fired");
-            LOGGER.warn("Starting TC stats for new month");
-
-            SystemStateManager.next(SystemState.RESETTING_STATS);
-            ParsingStateManager.next(ParsingState.DISABLED);
-            userStatsResetter.resetTeamCompetitionStatsForEndOfMonth();
-            SystemStateManager.next(SystemState.WRITE_EXECUTED);
+            StatsLock.runExclusively(this::startCompetition);
         } catch (final Exception e) {
             LOGGER.error("Error with start of month schedule", e);
         }
@@ -117,7 +116,7 @@ public class TeamCompetitionScheduler {
     /**
      * Scheduled execution to finalise the {@code Team Competition} at the end of a month.
      *
-     * @see UserStatsStorer#storeMonthlyResult()
+     * @see UserStatsStorer#storeMonthlyResult(LocalDateTime)
      * @see UserStatsResetter#resetTeamCompetitionStatsForEndOfMonth()
      * @see LarsHardwareUpdater#retrieveHardwareAndPersist()
      */
@@ -126,27 +125,40 @@ public class TeamCompetitionScheduler {
         try {
             LOGGER.trace("Method #endOfTeamCompetition() fired");
 
-            if (IS_MONTHLY_RESULT_ENABLED) {
-                LOGGER.info("Storing TC stats for new month");
-                userStatsStorer.storeMonthlyResult();
-            }
-
-            if (IS_MONTHLY_RESET_ENABLED) {
-                LOGGER.warn("Resetting TC stats for end of month");
-                ParsingStateManager.next(ParsingState.DISABLED);
-                SystemStateManager.next(SystemState.RESETTING_STATS);
-                userStatsResetter.resetTeamCompetitionStatsForEndOfMonth();
-                SystemStateManager.next(SystemState.WRITE_EXECUTED);
-            }
-
-            if (IS_LARS_UPDATE_ENABLED) {
-                LOGGER.info("Updating hardware from LARS DB");
-                larsHardwareUpdater.retrieveHardwareAndPersist();
-            }
-
-            userChangeApplier.applyAllForNextMonth();
+            // If the last stats update is still running, we may only get the result after the month has ended
+            final LocalDateTime utcTimestamp = DATE_TIME_UTILS.currentUtcLocalDateTime();
+            StatsLock.runExclusively(() -> endCompetition(utcTimestamp));
         } catch (final Exception e) {
             LOGGER.error("Error with end of month schedule", e);
         }
+    }
+
+    private void startCompetition() {
+        LOGGER.warn("Starting TC stats for new month");
+        SystemStateManager.next(SystemState.RESETTING_STATS);
+        userStatsResetter.resetTeamCompetitionStatsForStartOfMonth();
+        SystemStateManager.next(SystemState.WRITE_EXECUTED);
+    }
+
+    private void endCompetition(final LocalDateTime utcTimestamp) {
+        if (IS_MONTHLY_RESULT_ENABLED) {
+            LOGGER.info("Storing TC stats for new month");
+            userStatsStorer.storeMonthlyResult(utcTimestamp);
+        }
+
+        if (IS_MONTHLY_RESET_ENABLED) {
+            LOGGER.warn("Resetting TC stats for end of month");
+            ParsingStateManager.next(ParsingState.DISABLED);
+            SystemStateManager.next(SystemState.RESETTING_STATS);
+            userStatsResetter.resetTeamCompetitionStatsForEndOfMonth();
+            SystemStateManager.next(SystemState.WRITE_EXECUTED);
+        }
+
+        if (IS_LARS_UPDATE_ENABLED) {
+            LOGGER.info("Updating hardware from LARS DB");
+            larsHardwareUpdater.retrieveHardwareAndPersist();
+        }
+
+        userChangeApplier.applyAllForNextMonth();
     }
 }

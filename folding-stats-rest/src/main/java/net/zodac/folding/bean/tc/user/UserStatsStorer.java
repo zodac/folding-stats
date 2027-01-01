@@ -19,6 +19,7 @@ package net.zodac.folding.bean.tc.user;
 
 import java.time.LocalDateTime;
 import net.zodac.folding.api.tc.result.MonthlyResult;
+import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.tc.LeaderboardStatsGenerator;
 import org.apache.logging.log4j.LogManager;
@@ -34,6 +35,7 @@ import org.springframework.stereotype.Component;
 public class UserStatsStorer {
 
     private static final Logger LOGGER = LogManager.getLogger();
+    private static final DateTimeUtils DATE_TIME_UTILS = DateTimeUtils.create();
 
     private final LeaderboardStatsGenerator leaderboardStatsGenerator;
     private final StatsRepository statsRepository;
@@ -620,9 +622,20 @@ public class UserStatsStorer {
      * </pre>
      */
     public void storeMonthlyResult() {
-        final MonthlyResult monthlyResult = MonthlyResult.createWithCurrentDateTime(
+        storeMonthlyResult(DATE_TIME_UTILS.currentUtcLocalDateTime());
+    }
+
+    /**
+     * Stores the {@link MonthlyResult} for the given {@link java.time.ZoneOffset#UTC} date-time, for when it was due earlier than it is stored.
+     *
+     * @param utcTimestamp the {@link java.time.ZoneOffset#UTC} date-time of the {@link MonthlyResult}
+     * @see #storeMonthlyResult()
+     */
+    public void storeMonthlyResult(final LocalDateTime utcTimestamp) {
+        final MonthlyResult monthlyResult = MonthlyResult.create(
             leaderboardStatsGenerator.generateTeamLeaderboards(),
-            leaderboardStatsGenerator.generateUserCategoryLeaderboards()
+            leaderboardStatsGenerator.generateUserCategoryLeaderboards(),
+            utcTimestamp
         );
 
         if (monthlyResult.hasNoStats()) {

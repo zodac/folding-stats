@@ -23,6 +23,7 @@ import java.util.function.Function;
 import javax.sql.DataSource;
 import org.jooq.DSLContext;
 import org.jooq.SQLDialect;
+import org.jooq.exception.DataAccessException;
 import org.jooq.impl.DSL;
 
 /**
@@ -41,11 +42,14 @@ final class QueryExecutor {
      * @param sqlQuery   the query to execute
      * @param <T>        the type of the result
      * @return the result of the query
+     * @throws DatabaseConnectionException thrown if the query cannot be executed, such as when it violates a constraint
      */
     static <T> T executeQuery(final DataSource dataSource, final Function<? super DSLContext, T> sqlQuery) {
         try (final Connection connection = dataSource.getConnection()) {
             final DSLContext queryContext = DSL.using(connection, SQLDialect.POSTGRES);
             return sqlQuery.apply(queryContext);
+        } catch (final DataAccessException e) {
+            throw new DatabaseConnectionException("Error executing query", e);
         } catch (final SQLException e) {
             throw new DatabaseConnectionException("Error closing DB connection", e);
         }

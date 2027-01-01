@@ -332,7 +332,7 @@ stats are reset), at which point it will be removed from the team.
 
 When a user is updated and has their team changed (meaning they have been moved), it is similar to if they have been [deleted](#deleting-users) from
 their first team, and then added as a new user to their new team. So their old team will get a "Retired User" with the moved user's current stats, and
-the new team will get the user with 0 stats.
+the new team will get the user with 0 stats. A user that moves more than once in a month leaves a "Retired User" in each team.
 
 ----
 
@@ -517,6 +517,13 @@ docker compose exec database pg_restore -d folding_db export.tar -c -U folding_u
 ```
 
 The first line will copy the backup from the host to the `database` container, and the second will restore the DB using the *export.tar* file.
+
+A backup from before January 2027 also restores a constraint that prevents a user from moving team more than once in a month. Remove it by running this
+in the restored database:
+
+```sql
+ALTER TABLE retired_user_stats DROP CONSTRAINT IF EXISTS retired_user_stats_user_id_key;
+```
 
 ----
 
