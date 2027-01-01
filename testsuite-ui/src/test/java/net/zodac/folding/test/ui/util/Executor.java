@@ -38,6 +38,10 @@ public final class Executor {
     public static void executeWithDriver(final BrowserType browserType, final Consumer<? super RemoteWebDriver> test) {
         final RemoteWebDriver driver = RemoteWebDriverFactory.create(browserType);
         try {
+            // Just after starting, Chrome can reload its certificate checks, which drops the connections of the page being loaded: some or all of
+            // the page is then missing (ERR_CERT_VERIFIER_CHANGED). That only happens to the first page, so it must not be the one under test.
+            driver.navigate().to(FrontendLink.USER_HOURLY_URL.url());
+
             test.accept(driver);
         } finally {
             driver.quit();
