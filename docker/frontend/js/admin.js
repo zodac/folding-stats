@@ -16,15 +16,6 @@
  */
 const REST_ENDPOINT_URL = '/folding'
 
-String.prototype.format = function () {
-    let formatted = this
-    for (let i = 0; i < arguments.length; i++) {
-        const regexp = new RegExp(`\\{${i}\\}`, 'gi')
-        formatted = formatted.replace(regexp, arguments[i])
-    }
-    return formatted
-}
-
 function adminLogin() {
     const userName = document.getElementById('login_username').value
     const password = document.getElementById('login_password').value
@@ -639,17 +630,11 @@ function loadUserChangesAdmin(states, idPrefix, title) {
                             usersTableBodyCell.append(newSpan)
                         }
                     } else if (usersProperty === 'createdUtcTimestamp') {
-                        const timestamp = usersItem.createdUtcTimestamp
-                        const tsDate = timestamp.date
-                        const tsTime = timestamp.time
-
-                        usersTableBodyCell.innerHTML = '{0}/{1}/{2} {3}:{4}'.format(tsDate.year, tsDate.month, tsDate.day, tsTime.hour, tsTime.minute)
+                        usersTableBodyCell.dataset.sortValue = parseUtcDateTime(usersItem.createdUtcTimestamp).getTime()
+                        usersTableBodyCell.innerHTML = formatUtcDateTime(usersItem.createdUtcTimestamp)
                     } else if (usersProperty === 'updatedUtcTimestamp') {
-                        const timestamp = usersItem.updatedUtcTimestamp
-                        const tsDate = timestamp.date
-                        const tsTime = timestamp.time
-
-                        usersTableBodyCell.innerHTML = '{0}/{1}/{2} {3}:{4}'.format(tsDate.year, tsDate.month, tsDate.day, tsTime.hour, tsTime.minute)
+                        usersTableBodyCell.dataset.sortValue = parseUtcDateTime(usersItem.updatedUtcTimestamp).getTime()
+                        usersTableBodyCell.innerHTML = formatUtcDateTime(usersItem.updatedUtcTimestamp)
                     } else if (usersProperty === 'approve') {
                         approveNowButton = document.createElement('button')
                         approveNowButton.setAttribute('class', 'btn btn-success')

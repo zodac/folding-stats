@@ -16,15 +16,6 @@
  */
 const REST_ENDPOINT_URL = '/folding'
 
-String.prototype.format = function () {
-    let formatted = this
-    for (let i = 0; i < arguments.length; i++) {
-        const regexp = new RegExp(`\\{${i}\\}`, 'gi')
-        formatted = formatted.replace(regexp, arguments[i])
-    }
-    return formatted
-}
-
 function loadUserChanges(states, idPrefix, title) {
     fetch(`${REST_ENDPOINT_URL}/changes?state=${states}&numberOfMonths=3`)
         .then(response => {
@@ -174,11 +165,8 @@ function loadUserChanges(states, idPrefix, title) {
                             usersTableBodyCell.append(newSpan)
                         }
                     } else if (usersProperty === 'createdUtcTimestamp' || usersProperty === 'updatedUtcTimestamp') {
-                        const timestamp = usersItem[usersProperty]
-                        const tsDate = timestamp.date
-                        const tsTime = timestamp.time
-
-                        usersTableBodyCell.innerHTML = '{0}/{1}/{2} {3}:{4}'.format(tsDate.year, tsDate.month, tsDate.day, tsTime.hour, tsTime.minute)
+                        usersTableBodyCell.dataset.sortValue = parseUtcDateTime(usersItem[usersProperty]).getTime()
+                        usersTableBodyCell.innerHTML = formatUtcDateTime(usersItem[usersProperty])
                     }
                     usersTableBodyRow.append(usersTableBodyCell)
                 })

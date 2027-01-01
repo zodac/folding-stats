@@ -20,7 +20,8 @@ let selectedUserId = 0
 let selectedUser = ''
 let selectedYear = new Date().getUTCFullYear()
 
-function getUserHistoricStats(userId, userName, year) {
+// Every historic page has the same parameters, as the buttons of historic_dropdown_populator.js call this with all of them
+function getUserHistoricStats(userId, userName, day, month, monthName, year) {
     if (userId !== 0) {
         selectedUserId = userId
     }
@@ -79,7 +80,9 @@ function getUserHistoricStats(userId, userName, year) {
                 tableRow = document.createElement('tr')
 
                 dateCell = document.createElement('td')
-                dateCell.innerHTML = new Date(year, (statsEntry.dateTime.date.month - 1), '01').toLocaleString('default', { month: 'long' })
+                const date = parseUtcDateTime(statsEntry.dateTime)
+                dateCell.dataset.sortValue = date.getTime()
+                dateCell.innerHTML = new Date(selectedYear, date.getUTCMonth(), 1).toLocaleString('default', { month: 'long' })
                 tableRow.append(dateCell)
 
                 pointsCell = document.createElement('td')

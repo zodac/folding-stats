@@ -16,6 +16,8 @@
  */
 // Lifted/stole this code from W3 Schools, then cleaned it:
 // https://www.w3schools.com/howto/howto_js_sort_table.asp
+//
+// A cell is sorted by its text, or by its data-sort-value if it has one (the text of a date isn't in the order of time: 10th, 11th, 9th)
 function sortTable(columnIndex, tableId) {
     const table = document.getElementById(tableId)
     let rows, switching, i, first, second, shouldSwitch, dir, switchCount = 0
@@ -38,8 +40,8 @@ function sortTable(columnIndex, tableId) {
 
             // Removing commas to check formatted numbers
             // Making lowercase so sort is case-insensitive
-            first = firstElement.innerHTML.replaceAll(',', '').toLowerCase()
-            second = secondElement.innerHTML.replaceAll(',', '').toLowerCase()
+            first = (firstElement.dataset.sortValue ?? firstElement.innerHTML).replaceAll(',', '').toLowerCase()
+            second = (secondElement.dataset.sortValue ?? secondElement.innerHTML).replaceAll(',', '').toLowerCase()
 
             // Check if the two rows should switch place, based on the direction, asc or desc
             if (dir === 'asc') {

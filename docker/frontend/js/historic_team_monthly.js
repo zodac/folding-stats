@@ -20,7 +20,8 @@ let selectedTeamId = 0
 let selectedTeam = ''
 let selectedYear = new Date().getUTCFullYear()
 
-function getTeamHistoricStats(teamId, teamName, year) {
+// Every historic page has the same parameters, as the buttons of historic_dropdown_populator.js call this with all of them
+function getTeamHistoricStats(teamId, teamName, day, month, monthName, year) {
     if (teamId !== 0) {
         selectedTeamId = teamId
     }
@@ -79,7 +80,9 @@ function getTeamHistoricStats(teamId, teamName, year) {
                 tableRow = document.createElement('tr')
 
                 dateCell = document.createElement('td')
-                dateCell.innerHTML = new Date(year, (statsEntry.dateTime.date.month - 1), '01').toLocaleString('default', { month: 'long' })
+                const date = parseUtcDateTime(statsEntry.dateTime)
+                dateCell.dataset.sortValue = date.getTime()
+                dateCell.innerHTML = new Date(selectedYear, date.getUTCMonth(), 1).toLocaleString('default', { month: 'long' })
                 tableRow.append(dateCell)
 
                 pointsCell = document.createElement('td')

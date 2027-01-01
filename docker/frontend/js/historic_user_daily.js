@@ -25,7 +25,8 @@ let selectedMonth = (currentUtcDate.getMonth() + 1)
 let selectedYear = currentUtcDate.getFullYear()
 let selectedMonthName = new Date(selectedYear, (selectedMonth - 1), 1).toLocaleString('default', { month: 'long' })
 
-function getUserHistoricStats(userId, userName, month, monthName, year) {
+// Every historic page has the same parameters, as the buttons of historic_dropdown_populator.js call this with all of them
+function getUserHistoricStats(userId, userName, day, month, monthName, year) {
     if (userId !== 0) {
         selectedUserId = userId
     }
@@ -94,7 +95,9 @@ function getUserHistoricStats(userId, userName, month, monthName, year) {
                 tableRow = document.createElement('tr')
 
                 dateCell = document.createElement('td')
-                dateCell.innerHTML = ordinalSuffixOf(statsEntry.dateTime.date.day)
+                const date = parseUtcDateTime(statsEntry.dateTime)
+                dateCell.dataset.sortValue = date.getTime()
+                dateCell.innerHTML = ordinalSuffixOf(date.getUTCDate())
                 tableRow.append(dateCell)
 
                 pointsCell = document.createElement('td')

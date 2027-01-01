@@ -105,7 +105,7 @@ function getUserHistoricStats(userId, userName, day, month, monthName, year) {
                 tableRow = document.createElement('tr')
 
                 dateCell = document.createElement('td')
-                dateCell.innerHTML = `${leftPad(statsEntry.dateTime.time.hour, 2, '0')}:00`
+                dateCell.innerHTML = `${leftPad(parseUtcDateTime(statsEntry.dateTime).getUTCHours(), 2, '0')}:00`
                 tableRow.append(dateCell)
 
                 pointsCell = document.createElement('td')
