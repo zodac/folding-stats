@@ -2,12 +2,12 @@
 ############################
 # Stage 1: Maven binary
 ############################
-FROM maven:3.9.12-eclipse-temurin-21 AS maven_builder
+FROM maven:3.10.3-eclipse-temurin-27 AS maven_builder
 
 ############################
 # Stage 2: Build application
 ############################
-FROM eclipse-temurin:25.0.2_10-jdk AS application_builder
+FROM eclipse-temurin:27.0.1.1_4-jdk AS application_builder
 
 COPY --from=maven_builder /usr/share/maven/ /usr/share/maven/
 ENV MAVEN_HOME="/usr/share/maven/"
@@ -18,33 +18,34 @@ WORKDIR /folding-stats-spring-boot
 
 # Root pom
 COPY ./pom.xml ./pom.xml
-RUN --mount=type=cache,target=/root/.m2 mvn install -P docker
+# Only the root, as none of the modules have been copied yet
+RUN --mount=type=cache,target=/root/.m2 mvn install --non-recursive
 
 # API module
 COPY ./folding-stats-api/pom.xml ./folding-stats-api/
 COPY ./folding-stats-api/src/main ./folding-stats-api/src/main
 WORKDIR /folding-stats-spring-boot/folding-stats-api
-RUN --mount=type=cache,target=/root/.m2 mvn install -P docker
+RUN --mount=type=cache,target=/root/.m2 mvn install
 
 # JAR module
 WORKDIR /folding-stats-spring-boot
 COPY ./folding-stats-jar/pom.xml ./folding-stats-jar/
 COPY ./folding-stats-jar/src/main ./folding-stats-jar/src/main
 WORKDIR /folding-stats-spring-boot/folding-stats-jar
-RUN --mount=type=cache,target=/root/.m2 mvn install -P docker
+RUN --mount=type=cache,target=/root/.m2 mvn install
 
 # REST module
 WORKDIR /folding-stats-spring-boot
 COPY ./folding-stats-rest/pom.xml ./folding-stats-rest/pom.xml
 COPY ./folding-stats-rest/src/main ./folding-stats-rest/src/main
 WORKDIR /folding-stats-spring-boot/folding-stats-rest
-RUN --mount=type=cache,target=/root/.m2 mvn verify -P docker -Dlogging-config-location="/var/backend/log4j2.xml" && \
+RUN --mount=type=cache,target=/root/.m2 mvn verify -Dlogging-config-location="/var/backend/log4j2.xml" && \
     mv ./target/folding-stats-rest*.jar /folding-stats.jar
 
 ############################
 # Stage 3: Custom JDK via jlink
 ############################
-FROM eclipse-temurin:25.0.2_10-jdk AS jdk_builder
+FROM eclipse-temurin:27.0.1.1_4-jdk AS jdk_builder
 
 RUN apt-get update && apt-get install -yqq --no-install-recommends binutils && \
         jlink --compress=zip-9 \
@@ -58,14 +59,14 @@ RUN apt-get update && apt-get install -yqq --no-install-recommends binutils && \
 ############################
 # Stage 4: Prep scripts
 #############################
-FROM debian:13.3-slim AS prep_scripts
+FROM debian:13.8-slim AS prep_scripts
 COPY ./docker/backend/scripts/startup.sh /startup.sh
 RUN chmod +x /startup.sh
 
 ############################
 # Stage 5: Install busybox
 #############################
-FROM busybox:1.37.0-musl AS shell_builder
+FROM busybox:1.38.0-musl AS shell_builder
 
 ############################
 # Stage 6: Distroless runtime

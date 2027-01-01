@@ -19,13 +19,21 @@
         - [CheckStyle](#checkstyle)
         - [JavaDoc](#javadoc)
         - [License Check](#license-check)
-        - [OWASP Dependency Check](#owasp-dependency-check)
         - [PiTest](#pitest)
         - [PMD](#pmd)
         - [SpotBugs](#spotbugs)
     - [Running Linters](#running-linters)
+- [Updating Versions](#updating-versions)
 
 ## Java
+
+The linters' rules and the scripts that run them are shared, and come from a submodule:
+
+```bash
+git submodule update --init
+```
+
+The Java and Maven versions are `java-release` and `maven-release` in `pom.xml`. Everything else about the build comes from `parent-pom`.
 
 ## Docker
 
@@ -81,6 +89,13 @@ Once this is done, it will be possible to reference the DB tables/fields/schema 
 
 ### Running Tests
 
+This runs every test and linter in the same containers as the CI, so it needs only Docker. It starts the containers of `docker-compose-dev.yml`, and
+removes them afterwards:
+
+```bash
+.github/scripts/lint_and_tests.sh java
+```
+
 ## Linters
 
 ### Available Linters
@@ -91,8 +106,6 @@ Once this is done, it will be possible to reference the DB tables/fields/schema 
 
 #### License Check
 
-#### OWASP Dependency Check
-
 #### PiTest
 
 #### PMD
@@ -100,3 +113,20 @@ Once this is done, it will be possible to reference the DB tables/fields/schema 
 #### SpotBugs
 
 ### Running Linters
+
+Every check of the CI, or only the ones that are given:
+
+```bash
+.github/scripts/lint_and_tests.sh
+.github/scripts/lint_and_tests.sh docker:hadolint markdown shell workflows
+```
+
+With `--list`, it shows the available checks. The project's own settings are in [code-quality-config-overrides](./code-quality-config-overrides/README.md).
+
+## Updating Versions
+
+This is done every month by the CI, but can also be run by hand. Run the checks afterwards:
+
+```bash
+.github/scripts/update_dependency_versions.sh
+```

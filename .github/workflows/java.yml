@@ -4,61 +4,42 @@ on:
   push:
     branches: [ master ]
     paths-ignore:
-      - '.github/workflows/doc.yml'
       - '.github/workflows/license_update.yml'
-      - '.github/workflows/version_update.yml'
-      - 'ci/doc/**'
-      - 'CONTRIBUTING.md'
+      - '.github/workflows/lint.yml'
+      - '.github/workflows/monthly_version_update.yml'
+      - '**.md'
       - 'LICENSE'
-      - 'README.md'
   schedule:
     # Run at 3:30 every Sunday to check for new CVEs
     - cron: '30 3 * * 0'
+  workflow_dispatch: # allows manual trigger
+
+permissions:
+  contents: read
 
 jobs:
   analyze:
     name: Java Analysis
     runs-on: ubuntu-latest
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
+    timeout-minutes: 60
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # SonarQube needs the history
+          submodules: true # code-quality-config: holds the gate and the linters' rules
+
       - name: Cache local .m2
-        uses: actions/cache@v5.0.3
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.m2
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
           restore-keys: |
             ${{ runner.os }}-maven-
 
-      - name: Cache dependency-check data
-        uses: actions/cache@v5.0.3
-        with:
-          path: ~/.m2/repository/org/owasp/dependency-check/
-          key: ${{ runner.os }}-dependency-check-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-dependency-check-
-
-      - name: Set up maven
-        uses: s4u/setup-maven-action@v1.19.0
-        with:
-          checkout-fetch-depth: 0
-          java-distribution: 'temurin'
-          java-version: '25'
-          maven-version: '3.9.12'
-
-      - name: Deploy docker containers
-        uses: hoverkraft-tech/compose-action@v2.5.0
-        with:
-          compose-file: docker-compose-dev.yml
-
-      - name: Run linters and unit/integration tests, then publish results to SonarQube
+      - name: Run linters and tests, publish results to SonarQube, then scan the images
         env:
-          DEPENDENCY_CHECK_OSS_USERNAME: ${{ secrets.DEPENDENCY_CHECK_OSS_USERNAME }}
-          DEPENDENCY_CHECK_OSS_PASSWORD: ${{ secrets.DEPENDENCY_CHECK_OSS_PASSWORD }}
-          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-          SONAR_HOST_URL: ${{ secrets.SONARQUBE_HOST_URL }}
+          SONARQUBE_HOST_URL: ${{ secrets.SONARQUBE_HOST_URL }}
           SONARQUBE_PAT: ${{ secrets.SONARQUBE_RW_PAT }}
-        run: mvn clean install -Dall -Dsonarqube
+        run: .github/scripts/lint_and_tests.sh --verbose java docker:grype

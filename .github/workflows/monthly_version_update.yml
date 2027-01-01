@@ -1,0 +1,20 @@
+name: Monthly Dependency Update
+
+# Moves every version that this project pins, through the workflow that all projects share: it updates, runs the whole gate on the result,
+# and only then pushes it. A failure leaves the branch untouched.
+on:
+  schedule:
+    - cron: "0 3 2 * *" # a day after code-quality-config and ai-sandbox release their own updates
+  workflow_dispatch: # allows manual trigger
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    uses: zodac/code-quality-config/.github/workflows/monthly_update.yml@1.12.2
+    with:
+      commit-subject: "[CI] Updating versions"
+      timeout-minutes: 90
+    secrets:
+      APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}

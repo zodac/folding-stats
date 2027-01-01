@@ -1,137 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>net.zodac</groupId>
+    <parent>
+        <groupId>net.zodac</groupId>
+        <artifactId>parent-pom</artifactId>
+        <version>1.2.7</version>
+    </parent>
+
     <artifactId>folding-stats</artifactId>
     <version>2.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <name>[${project.artifactId}] project</name>
 
-    <!-- Not defining any modules at the top-level -->
-    <!-- Instead, we will define a profile that is activated by default -->
-    <!-- This allows us to use another profile with fewer (or no) modules in CI -->
-    <!-- However, it does force us to add all modules to any other profile we might define -->
-    <modules/>
+    <modules>
+        <module>folding-stats-api</module>
+        <module>folding-stats-client-library-java</module>
+        <module>folding-stats-jar</module>
+        <module>folding-stats-rest</module>
+        <module>testsuite-integration</module>
+        <module>testsuite-performance</module>
+        <module>testsuite-ui</module>
+    </modules>
 
     <properties>
-        <!-- Project Properties -->
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java-release>25</java-release>
-        <maven-release>3.9.11</maven-release>
+        <!-- The first year in the licence headers -->
+        <initial-year>2021</initial-year>
 
-        <!-- Lint Properties -->
-        <!-- All disabled by default, activated through profiles -->
-        <skip-linters>true</skip-linters>
-        <skip-sonarqube>true</skip-sonarqube>
+        <!-- Inherited from parent-pom, but defined here as the gate and updater read them from this file -->
+        <java-release>27</java-release>
+        <maven-release>3.10.3</maven-release>
 
-        <!-- Test Properties -->
-        <!-- All disabled by default, activated through profiles -->
-        <skip-integration-tests>true</skip-integration-tests>
-        <skip-performance-tests>true</skip-performance-tests>
-        <skip-tests>true</skip-tests>
-        <skip-ui-tests>true</skip-ui-tests>
-        <!-- Adding so Maven plugins will not copy/compile test resources -->
-        <maven.test.skip>${skip-tests}</maven.test.skip>
-        <!-- JaCoCo Configuration (overridden in each child module) -->
-        <line-coverage>0.0</line-coverage>
-        <branch-coverage>0.0</branch-coverage>
+        <!-- Inherited from parent-pom, but that looks in the directory of each module, rather than of the whole project -->
+        <ci-config-directory>${maven.multiModuleProjectDirectory}/code-quality-config/java</ci-config-directory>
+        <checkstyle-project-suppression-file>${maven.multiModuleProjectDirectory}/code-quality-config-overrides/checkstyle-suppression.xml</checkstyle-project-suppression-file>
+        <license-file>${maven.multiModuleProjectDirectory}/code-quality-config/licenses/bsd0.txt</license-file>
 
         <!-- 3PP Versions -->
-        <caffeine.version>3.2.3</caffeine.version>
-        <hikariCP.version>7.0.2</hikariCP.version>
-        <jackson-annotations.version>2.21</jackson-annotations.version>
-        <jackson-core.version>3.1.0</jackson-core.version>
-        <jackson-databind.version>3.1.0</jackson-databind.version>
+        <caffeine.version>3.3.1</caffeine.version>
+        <hikariCP.version>7.1.0</hikariCP.version>
+        <jackson-annotations.version>2.23</jackson-annotations.version>
+        <jackson-core.version>3.3.1</jackson-core.version>
+        <jackson-databind.version>3.3.1</jackson-databind.version>
         <jakarta.jakartaee-web-api.version>11.0.0</jakarta.jakartaee-web-api.version>
-        <jersey-server.version>4.0.2</jersey-server.version>
-        <jooq.version>3.20.11</jooq.version>
-        <log4j.version>2.25.3</log4j.version>
-        <lombok.version>1.18.42</lombok.version>
-        <micrometer.version>1.16.3</micrometer.version>
-        <postgresql.version>42.7.10</postgresql.version>
-        <resilience4j.version>2.3.0</resilience4j.version>
-        <spring-boot.version>4.0.3</spring-boot.version>
-        <springdoc-openapi-starter-webmvc-ui.version>3.0.2</springdoc-openapi-starter-webmvc-ui.version>
-        <slf4j-api.version>2.0.17</slf4j-api.version>
-        <slf4j-impl.version>2.0.17</slf4j-impl.version>
-        <swagger-annotations-jakarta.version>2.2.44</swagger-annotations-jakarta.version>
-        <swagger-core-jakarta.version>2.2.44</swagger-core-jakarta.version>
+        <jakarta.validation-api.version>3.1.1</jakarta.validation-api.version>
+        <jersey-server.version>4.0.3</jersey-server.version>
+        <jooq.version>3.21.10</jooq.version>
+        <postgresql.version>42.7.15</postgresql.version>
+        <resilience4j.version>2.4.0</resilience4j.version>
+        <slf4j-api.version>2.0.20</slf4j-api.version>
+        <snakeyaml.version>2.7</snakeyaml.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.3.1</springdoc-openapi-starter-webmvc-ui.version>
+        <swagger-annotations-jakarta.version>2.2.56</swagger-annotations-jakarta.version>
+        <swagger-core-jakarta.version>2.2.56</swagger-core-jakarta.version>
 
         <!-- Test 3PP Versions -->
-        <assertj-core.version>3.27.7</assertj-core.version>
-        <embedded-postgres.version>2.2.2</embedded-postgres.version>
-        <embedded-postgres-binaries-bom.version>18.3.0</embedded-postgres-binaries-bom.version>
-        <flyway-core.version>12.0.3</flyway-core.version>
-        <junit-bom.version>6.0.3</junit-bom.version>
-        <selenium-java.version>4.41.0</selenium-java.version>
-
-        <!-- Plugin Versions -->
-        <build-helper-maven-plugin.version>3.6.1</build-helper-maven-plugin.version>
-        <jacoco-maven-plugin.version>0.8.14</jacoco-maven-plugin.version>
-        <jmeter-maven-plugin.version>3.8.0</jmeter-maven-plugin.version>
-        <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
-        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
-        <maven-dependency-plugin.version>3.10.0</maven-dependency-plugin.version>
-        <maven-enforcer-plugin.version>3.6.2</maven-enforcer-plugin.version>
-        <maven-failsafe-plugin.version>3.5.5</maven-failsafe-plugin.version>
-        <maven-install-plugin.version>3.1.4</maven-install-plugin.version>
-        <maven-jar-plugin.version>3.5.0</maven-jar-plugin.version>
-        <maven-project-info-reports-plugin.version>3.9.0</maven-project-info-reports-plugin.version>
-        <maven-resources-plugin.version>3.4.0</maven-resources-plugin.version>
-        <maven-site-plugin.version>3.21.0</maven-site-plugin.version>
-        <maven-surefire-plugin.version>3.5.5</maven-surefire-plugin.version>
-        <versions-maven-plugin.version>2.21.0</versions-maven-plugin.version>
-
-        <!-- Linter 3PP Versions -->
-        <asm-version>9.9.1</asm-version>
-        <checkstyle.version>13.3.0</checkstyle.version>
-        <error_prone_core.version>2.48.0</error_prone_core.version>
-        <jspecify.version>1.0.0</jspecify.version>
-        <licenses.version>1</licenses.version>
-        <nullaway.version>0.13.1</nullaway.version>
-        <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
-        <pmd.version>7.22.0</pmd.version>
-        <spotbugs.version>4.9.8</spotbugs.version>
-
-        <!-- Linter Plugin Versions -->
-        <dependency-check-maven.version>12.2.0</dependency-check-maven.version>
-        <license-maven-plugin.version>5.0.0</license-maven-plugin.version>
-        <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
-        <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
-        <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
-        <pitest-maven.version>1.22.1</pitest-maven.version>
-        <sonar-maven-plugin.version>5.5.0.6356</sonar-maven-plugin.version>
-        <spotbugs-maven-plugin.version>4.9.8.2</spotbugs-maven-plugin.version>
-
-        <!-- Linter Properties -->
-        <!--suppress UnresolvedMavenProperty, files are only used in child modules -->
-        <ci-config-directory>${project.parent.basedir}/ci</ci-config-directory>
-        <checkstyle-file>${ci-config-directory}/checkstyle.xml</checkstyle-file>
-        <dependency-check-suppression-file>${ci-config-directory}/dependency-check-suppression.xml</dependency-check-suppression-file>
-        <license-file>${ci-config-directory}/license-template.txt</license-file>
-        <license-header-definition-file>${ci-config-directory}/license-header-definition.txt</license-header-definition-file>
-        <pitest-test-strength-threshold>100</pitest-test-strength-threshold>
-        <pmd-ruleset>${ci-config-directory}/pmd-ruleset.xml</pmd-ruleset>
-        <sonar.exclusions>**/gen/**/*,src/test/**/*</sonar.exclusions>
-        <!--suppress UnresolvedMavenProperty, injected by environment variable -->
-        <sonar.host.url>${env.SONAR_HOST_URL}</sonar.host.url>
-        <sonar.java.checkstyle.reportPaths>${project.build.directory}/checkstyle-result.xml</sonar.java.checkstyle.reportPaths>
-        <sonar.java.pmd.reportPaths>${project.build.directory}/pmd.xml</sonar.java.pmd.reportPaths>
-        <sonar.java.spotbugs.reportPaths>${project.build.directory}/spotbugsXml.xml</sonar.java.spotbugs.reportPaths>
-        <sonar.language>java</sonar.language>
-        <sonar.projectKey>${project.artifactId}</sonar.projectKey>
-        <sonar.projectName>${project.artifactId}</sonar.projectName>
-        <!--suppress UnresolvedMavenProperty, injected by environment variable -->
-        <sonar.token>${env.SONARQUBE_PAT}</sonar.token>
-        <spotbugs-include-file>${ci-config-directory}/spotbugs-include-filter-file.xml</spotbugs-include-file>
-        <spotbugs-exclude-file>${ci-config-directory}/spotbugs-exclude-filter-file.xml</spotbugs-exclude-file>
+        <embedded-postgres.version>2.2.3</embedded-postgres.version>
+        <embedded-postgres-binaries-bom.version>18.7.0</embedded-postgres-binaries-bom.version>
+        <flyway-core.version>13.15.0</flyway-core.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>io.zonky.test.postgres</groupId>
+                <artifactId>embedded-postgres-binaries-bom</artifactId>
+                <version>${embedded-postgres-binaries-bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Spring Dependencies -->
+            <!-- Must be imported here, or else the Quarkus BOM of parent-pom sets the versions of Spring Boot's own dependencies -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- 3PP Dependencies -->
+            <dependency>
+                <groupId>com.github.ben-manes.caffeine</groupId>
+                <artifactId>caffeine</artifactId>
+                <version>${caffeine.version}</version>
+            </dependency>
             <!-- Project Dependencies -->
             <dependency>
                 <groupId>net.zodac</groupId>
@@ -147,20 +103,6 @@
                 <groupId>net.zodac</groupId>
                 <artifactId>folding-stats-jar</artifactId>
                 <version>${project.version}</version>
-            </dependency>
-
-            <!-- 3PP Dependencies -->
-            <dependency>
-                <groupId>com.github.ben-manes.caffeine</groupId>
-                <artifactId>caffeine</artifactId>
-                <version>${caffeine.version}</version>
-            </dependency>
-            <!-- Included so the dependency is picked up by 'mvn versions:update-properties', not actually used -->
-            <dependency>
-                <groupId>com.google.errorprone</groupId>
-                <artifactId>error_prone_core</artifactId>
-                <version>${error_prone_core.version}</version>
-                <scope>provided</scope>
             </dependency>
             <dependency>
                 <groupId>com.zaxxer</groupId>
@@ -187,45 +129,17 @@
                 <artifactId>jakarta.jakartaee-web-api</artifactId>
                 <version>${jakarta.jakartaee-web-api.version}</version>
             </dependency>
+            <!-- Used by multiple transitive dependencies of [springdoc-openapi-starter-webmvc-ui] -->
+            <!-- Setting to latest dependency version -->
+            <dependency>
+                <groupId>jakarta.validation</groupId>
+                <artifactId>jakarta.validation-api</artifactId>
+                <version>${jakarta.validation-api.version}</version>
+            </dependency>
             <dependency>
                 <groupId>org.jooq</groupId>
                 <artifactId>jooq</artifactId>
                 <version>${jooq.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.jspecify</groupId>
-                <artifactId>jspecify</artifactId>
-                <version>${jspecify.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.logging.log4j</groupId>
-                <artifactId>log4j-api</artifactId>
-                <version>${log4j.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.logging.log4j</groupId>
-                <artifactId>log4j-core</artifactId>
-                <version>${log4j.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.projectlombok</groupId>
-                <artifactId>lombok</artifactId>
-                <version>${lombok.version}</version>
-                <scope>provided</scope>
-            </dependency>
-            <!-- Provides @NonNull/@Nullable compile-time checks for NullAway -->
-            <dependency>
-                <groupId>com.uber.nullaway</groupId>
-                <artifactId>nullaway</artifactId>
-                <version>${nullaway.version}</version>
-                <scope>provided</scope>
-                <exclusions>
-                    <!-- We only want the annotations, we won't be using guava -->
-                    <exclusion>
-                        <groupId>com.google.guava</groupId>
-                        <artifactId>guava</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
             <dependency>
                 <groupId>org.postgresql</groupId>
@@ -256,18 +170,20 @@
                 <version>${resilience4j.version}</version>
             </dependency>
 
-            <!-- Spring Dependencies -->
+            <!-- Conflicting Dependencies -->
+            <!-- Used by [HikariCP, resilience4j-core, resilience4j-retry] -->
+            <!-- Setting to latest available -->
             <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-actuator</artifactId>
-                <version>${spring-boot.version}</version>
-                <exclusions>
-                    <!-- Deprecated -->
-                    <exclusion>
-                        <groupId>org.springframework.boot</groupId>
-                        <artifactId>spring-boot-starter</artifactId>
-                    </exclusion>
-                </exclusions>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${slf4j-api.version}</version>
+            </dependency>
+            <!-- Used by [spring-boot-starter-actuator] and multiple transitive dependencies of [springdoc-openapi-starter-webmvc-ui] -->
+            <!-- Setting to latest dependency version -->
+            <dependency>
+                <groupId>org.yaml</groupId>
+                <artifactId>snakeyaml</artifactId>
+                <version>${snakeyaml.version}</version>
             </dependency>
             <dependency>
                 <groupId>org.springframework.boot</groupId>
@@ -283,6 +199,18 @@
                     <exclusion>
                         <groupId>com.fasterxml.jackson.datatype</groupId>
                         <artifactId>jackson-datatype-jsr310</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-actuator</artifactId>
+                <version>${spring-boot.version}</version>
+                <exclusions>
+                    <!-- Deprecated -->
+                    <exclusion>
+                        <groupId>org.springframework.boot</groupId>
+                        <artifactId>spring-boot-starter</artifactId>
                     </exclusion>
                 </exclusions>
             </dependency>
@@ -386,25 +314,11 @@
                 </exclusions>
             </dependency>
 
-            <!-- Test Dependencies -->
-            <dependency>
-                <groupId>org.assertj</groupId>
-                <artifactId>assertj-core</artifactId>
-                <version>${assertj-core.version}</version>
-                <scope>test</scope>
-            </dependency>
             <dependency>
                 <groupId>io.zonky.test</groupId>
                 <artifactId>embedded-postgres</artifactId>
                 <version>${embedded-postgres.version}</version>
                 <scope>test</scope>
-            </dependency>
-            <dependency>
-                <groupId>io.zonky.test.postgres</groupId>
-                <artifactId>embedded-postgres-binaries-bom</artifactId>
-                <version>${embedded-postgres-binaries-bom.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
             </dependency>
             <dependency>
                 <groupId>org.flywaydb</groupId>
@@ -419,40 +333,10 @@
                 <scope>test</scope>
             </dependency>
             <dependency>
-                <groupId>org.junit</groupId>
-                <artifactId>junit-bom</artifactId>
-                <version>${junit-bom.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
-            <dependency>
                 <groupId>org.seleniumhq.selenium</groupId>
                 <artifactId>selenium-java</artifactId>
-                <version>${selenium-java.version}</version>
+                <version>${selenium.version}</version>
                 <scope>test</scope>
-            </dependency>
-
-            <!-- Conflicting Dependencies -->
-            <!-- Used by [HikariCP, resilience4j-core, resilience4j-retry] -->
-            <!-- Setting to latest available -->
-            <dependency>
-                <groupId>org.slf4j</groupId>
-                <artifactId>slf4j-api</artifactId>
-                <version>${slf4j-api.version}</version>
-            </dependency>
-            <!-- Used by [spring-boot-starter-actuator] and multiple transitive dependencies of [springdoc-openapi-starter-webmvc-ui] -->
-            <!-- Setting to latest dependency version -->
-            <dependency>
-                <groupId>org.yaml</groupId>
-                <artifactId>snakeyaml</artifactId>
-                <version>2.5</version>
-            </dependency>
-            <!-- Used by multiple transitive dependencies of [springdoc-openapi-starter-webmvc-ui] -->
-            <!-- Setting to latest dependency version -->
-            <dependency>
-                <groupId>jakarta.validation</groupId>
-                <artifactId>jakarta.validation-api</artifactId>
-                <version>3.1.1</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -460,792 +344,24 @@
     <build>
         <pluginManagement>
             <plugins>
-                <!-- Plugin run at first phase to define properties for use in later phases -->
-                <plugin>
-                    <groupId>org.codehaus.mojo</groupId>
-                    <artifactId>build-helper-maven-plugin</artifactId>
-                    <version>${build-helper-maven-plugin.version}</version>
-                    <executions>
-                        <execution>
-                            <id>timestamp-property</id>
-                            <goals>
-                                <goal>timestamp-property</goal>
-                            </goals>
-                            <configuration>
-                                <name>current-year</name>
-                                <!-- Property config -->
-                                <locale>en_GB</locale>
-                                <pattern>yyyy</pattern>
-                                <timeZone>UTC</timeZone>
-                                <unit>year</unit>
-                            </configuration>
-                        </execution>
-                    </executions>
-                </plugin>
-                <plugin>
-                    <groupId>com.lazerycode.jmeter</groupId>
-                    <artifactId>jmeter-maven-plugin</artifactId>
-                    <version>${jmeter-maven-plugin.version}</version>
-                    <!-- Configuration defining test files handled by module -->
-                    <executions>
-                        <!-- Generate JMeter configuration -->
-                        <execution>
-                            <id>configuration</id>
-                            <goals>
-                                <goal>configure</goal>
-                            </goals>
-                        </execution>
-
-                        <!-- Run JMeter tests -->
-                        <execution>
-                            <id>jmeter-tests</id>
-                            <goals>
-                                <goal>jmeter</goal>
-                            </goals>
-                        </execution>
-
-                        <!-- Fail build on errors in test -->
-                        <execution>
-                            <id>jmeter-check-results</id>
-                            <goals>
-                                <goal>results</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-clean-plugin</artifactId>
-                    <version>${maven-clean-plugin.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-compiler-plugin</artifactId>
-                    <version>${maven-compiler-plugin.version}</version>
-                    <configuration>
-                        <release>${java-release}</release>
-                        <showWarnings>false</showWarnings>
-                        <annotationProcessorPaths>
-                            <!-- Configuration for errorprone compiler checks -->
-                            <path>
-                                <groupId>com.google.errorprone</groupId>
-                                <artifactId>error_prone_core</artifactId>
-                                <version>${error_prone_core.version}</version>
-                            </path>
-                            <!-- Configuration for NullAway compiler checks -->
-                            <path>
-                                <groupId>com.uber.nullaway</groupId>
-                                <artifactId>nullaway</artifactId>
-                                <version>${nullaway.version}</version>
-                            </path>
-
-                            <!-- The errorprone checks will fail unless Lombok is also added -->
-                            <path>
-                                <groupId>org.projectlombok</groupId>
-                                <artifactId>lombok</artifactId>
-                                <version>${lombok.version}</version>
-                            </path>
-                        </annotationProcessorPaths>
-                        <compilerArgs>
-                            <arg>-Xlint:all</arg>
-                            <arg>-Xdoclint:all</arg>
-                            <!-- Configuration for ErrorProne -->
-                            <arg>-XDcompilePolicy=simple</arg>
-                            <arg>--should-stop=ifError=FLOW</arg>
-                            <arg>-Xplugin:ErrorProne -Xep:NullAway:ERROR -XepOpt:NullAway:AnnotatedPackages=${project.groupId}</arg>
-                            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED</arg>
-                            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED</arg>
-                            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED</arg>
-                            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED</arg>
-                            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED</arg>
-                            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED</arg>
-                            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED</arg>
-                            <arg>-J--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED</arg>
-                            <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED</arg>
-                            <arg>-J--add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED</arg>
-                            <!-- Configuration for Spring Boot -->
-                            <arg>-parameters</arg>
-                        </compilerArgs>
-                        <fork>true</fork>
-                    </configuration>
-                    <inherited>true</inherited>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-failsafe-plugin</artifactId>
-                    <version>${maven-failsafe-plugin.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-install-plugin</artifactId>
-                    <version>${maven-install-plugin.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-jar-plugin</artifactId>
-                    <version>${maven-jar-plugin.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-project-info-reports-plugin</artifactId>
-                    <version>${maven-project-info-reports-plugin.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-resources-plugin</artifactId>
-                    <version>${maven-resources-plugin.version}</version>
-                    <configuration>
-                        <propertiesEncoding>${project.build.sourceEncoding}</propertiesEncoding>
-                    </configuration>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-site-plugin</artifactId>
-                    <version>${maven-site-plugin.version}</version>
-                </plugin>
-                <plugin>
-                    <groupId>org.codehaus.mojo</groupId>
-                    <artifactId>versions-maven-plugin</artifactId>
-                    <version>${versions-maven-plugin.version}</version>
-                    <configuration>
-                        <!-- List of dependencies to not be updated, due to incompatible versions -->
-                        <!-- If a valid update becomes available, it can be updated and removed from below -->
-                        <excludes/>
-                        <generateBackupPoms>false</generateBackupPoms>
-                        <ruleSet>
-                            <ignoreVersions>
-                                <!-- Exclude alpha, beta, milestone, RC, and SNAPSHOT releases -->
-                                <ignoreVersion>
-                                    <type>regex</type>
-                                    <version>.*(-alpha|-beta|-M\d|-SNAPSHOT|-RC|-rc).*</version>
-                                </ignoreVersion>
-                            </ignoreVersions>
-                        </ruleSet>
-                    </configuration>
-                </plugin>
-
-                <!-- Test Execution -->
-                <!-- Must be run with tests, cannot be run alone -->
-                <plugin>
-                    <groupId>org.jacoco</groupId>
-                    <artifactId>jacoco-maven-plugin</artifactId>
-                    <version>${jacoco-maven-plugin.version}</version>
-                    <configuration>
-                        <rules>
-                            <rule>
-                                <element>BUNDLE</element>
-                                <limits>
-                                    <limit>
-                                        <counter>LINE</counter>
-                                        <value>COVEREDRATIO</value>
-                                        <minimum>${line-coverage}</minimum>
-                                    </limit>
-                                    <limit>
-                                        <counter>BRANCH</counter>
-                                        <value>COVEREDRATIO</value>
-                                        <minimum>${branch-coverage}</minimum>
-                                    </limit>
-                                </limits>
-                            </rule>
-                        </rules>
-                        <skip>${skip-tests}</skip>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <id>default-prepare-agent</id>
-                            <goals>
-                                <goal>prepare-agent</goal>
-                            </goals>
-                        </execution>
-                        <execution>
-                            <id>default-report</id>
-                            <goals>
-                                <goal>report</goal>
-                            </goals>
-                        </execution>
-                        <execution>
-                            <id>default-check</id>
-                            <goals>
-                                <goal>check</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-surefire-plugin</artifactId>
-                    <version>${maven-surefire-plugin.version}</version>
-                    <configuration>
-                        <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
-                        <skipTests>${skip-tests}</skipTests>
-                        <includes>
-                            <include>**/*Test.java</include>
-                        </includes>
-                    </configuration>
-                </plugin>
-
-                <!-- Linters -->
-
-                <!-- Manual execution: -->
-                <!-- mvn org.owasp:dependency-check-maven:check -Dlint -->
-                <plugin>
-                    <groupId>org.owasp</groupId>
-                    <artifactId>dependency-check-maven</artifactId>
-                    <version>${dependency-check-maven.version}</version>
-                    <configuration>
-                        <failBuildOnCVSS>0</failBuildOnCVSS>
-                        <!--suppress UnresolvedMavenProperty, injected by environment variable -->
-                        <nvdApiKey>${env.NVD_API_KEY}</nvdApiKey> <!-- Use <nvdApiServerId> to avoid this potentially being exposed in mvn output -->
-                        <!--suppress UnresolvedMavenProperty, injected by environment variable -->
-                        <ossIndexUsername>${env.DEPENDENCY_CHECK_OSS_USERNAME}</ossIndexUsername>
-                        <!--suppress UnresolvedMavenProperty, injected by environment variable -->
-                        <ossIndexPassword>${env.DEPENDENCY_CHECK_OSS_PASSWORD}</ossIndexPassword>
-                        <skip>${skip-linters}</skip>
-                        <skipProvidedScope>true</skipProvidedScope>
-                        <suppressionFiles>
-                            <suppressionFile>${dependency-check-suppression-file}</suppressionFile>
-                        </suppressionFiles>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>check</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <!-- Manual execution: -->
-                <!-- mvn license:check -Dlint -->
-                <!-- To fix missing/invalid licences, run the following in each module: mvn license:format -Dlint -Dyear="2024" -->
-                <plugin>
-                    <groupId>com.mycila</groupId>
-                    <artifactId>license-maven-plugin</artifactId>
-                    <version>${license-maven-plugin.version}</version>
-                    <configuration>
-                        <licenseSets>
-                            <licenseSet>
-                                <excludes>
-                                    <exclude>**/gen/**</exclude>
-                                </excludes>
-                                <header>${license-file}</header>
-                                <headerDefinitions>
-                                    <headerDefinition>${license-header-definition-file}</headerDefinition>
-                                </headerDefinitions>
-                                <includes>
-                                    <include>src/main/java/**</include>
-                                    <include>src/test/java/**</include>
-                                </includes>
-                            </licenseSet>
-                        </licenseSets>
-                        <mapping>
-                            <java>JavaPackage</java>
-                        </mapping>
-                        <properties>
-                            <initial-year>2021</initial-year>
-                            <!--suppress UnresolvedMavenProperty, defined by build-helper-maven-plugin -->
-                            <year>${current-year}</year>
-                            <website>zodac.net</website>
-                        </properties>
-                        <skip>${skip-linters}</skip>
-                    </configuration>
-                    <dependencies>
-                        <dependency>
-                            <groupId>com.mycila</groupId>
-                            <artifactId>licenses</artifactId>
-                            <version>${licenses.version}</version>
-                        </dependency>
-                    </dependencies>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>check</goal>
-                            </goals>
-                            <phase>process-sources</phase>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <!-- Manual execution: -->
-                <!-- mvn checkstyle:checkstyle -Dlint -->
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-checkstyle-plugin</artifactId>
-                    <version>${maven-checkstyle-plugin.version}</version>
-                    <configuration>
-                        <configLocation>${checkstyle-file}</configLocation>
-                        <includeTestSourceDirectory>true</includeTestSourceDirectory>
-                        <!--suppress UnresolvedMavenProperty, file is only used in child modules -->
-                        <propertyExpansion>checkstyle.config.path=${ci-config-directory}</propertyExpansion>
-                        <skip>${skip-linters}</skip>
-                        <violationSeverity>info</violationSeverity>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>check</goal>
-                            </goals>
-                            <phase>validate</phase>
-                        </execution>
-                    </executions>
-
-                    <!-- Overwrite the default version of Checkstyle -->
-                    <dependencies>
-                        <dependency>
-                            <groupId>com.puppycrawl.tools</groupId>
-                            <artifactId>checkstyle</artifactId>
-                            <version>${checkstyle.version}</version>
-                        </dependency>
-                    </dependencies>
-                </plugin>
-
-                <!-- Manual execution: -->
-                <!-- mvn dependency:analyze-only -Dlint -->
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-dependency-plugin</artifactId>
-                    <version>${maven-dependency-plugin.version}</version>
-                    <dependencies>
-                        <!-- Forces support for latest Java bytecode -->
-                        <dependency>
-                            <groupId>org.ow2.asm</groupId>
-                            <artifactId>asm</artifactId>
-                            <version>${asm-version}</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>org.ow2.asm</groupId>
-                            <artifactId>asm-commons</artifactId>
-                            <version>${asm-version}</version>
-                        </dependency>
-                    </dependencies>
-                    <executions>
-                        <execution>
-                            <configuration>
-                                <failOnWarning>true</failOnWarning>
-                                <!-- We're only interested in 'compile' scope dependencies when performing analysis -->
-                                <ignoreNonCompile>true</ignoreNonCompile>
-                                <ignoredUsedUndeclaredDependencies>
-                                    <!-- Included with nullaway, which is scoped 'provided' but appears as a false-positive -->
-                                    <ignoredUsedUndeclaredDependency>org.checkerframework:dataflow-nullaway::</ignoredUsedUndeclaredDependency>
-                                </ignoredUsedUndeclaredDependencies>
-                                <skip>${skip-linters}</skip>
-                            </configuration>
-                            <goals>
-                                <goal>analyze-only</goal>
-                            </goals>
-                            <!-- Needs to execute after the 'compile' phase, but before 'test-compile', or else test dependencies cause failures -->
-                            <phase>process-classes</phase>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <!-- Manual execution: -->
-                <!-- mvn enforcer:enforce -Dlint -->
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-enforcer-plugin</artifactId>
-                    <version>${maven-enforcer-plugin.version}</version>
-                    <configuration>
-                        <rules>
-                            <banDynamicVersions>
-                                <excludedScopes/>
-                                <ignores>
-                                    <!-- Format: <ignore>groupId[:artifactId[:version[:type[:scope:[classifier]]]]]</ignore> -->
-                                    <!-- Exclude our own JARs -->
-                                    <ignore>net.zodac:folding-stats-*:*:jar:*</ignore>
-                                </ignores>
-                            </banDynamicVersions>
-                            <bannedDependencies>
-                                <excludes>
-                                    <!-- Ban JUnit4, to not conflict with JUnit5 -->
-                                    <exclude>junit:junit</exclude>
-                                    <exclude>junit:junit-dep</exclude>
-                                </excludes>
-                            </bannedDependencies>
-                            <dependencyConvergence/>
-                            <requireJavaVersion>
-                                <version>[${java-release},)</version>
-                            </requireJavaVersion>
-                            <requireMavenVersion>
-                                <version>[${maven-release},4.0)</version>
-                            </requireMavenVersion>
-                        </rules>
-                        <skip>${skip-linters}</skip>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>enforce</goal>
-                            </goals>
-                            <phase>validate</phase>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <!-- Manual execution: -->
-                <!-- mvn javadoc:javadoc -Dlint -->
+                <!-- Only what differs from parent-pom -->
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-javadoc-plugin</artifactId>
-                    <version>${maven-javadoc-plugin.version}</version>
                     <configuration>
-                        <!-- Excluding 'missing' due to 'use of default constructor, which does not provide a comment' false positive -->
-                        <doclint>all,-missing</doclint>
                         <excludePackageNames>net.zodac.folding.db.postgres.gen:net.zodac.folding.db.postgres.gen.*</excludePackageNames>
-                        <!-- Would prefer this to be true, but annoying false positive with default constructors -->
-                        <failOnWarnings>false</failOnWarnings>
-                        <quiet>true</quiet>
-                        <serialwarn>true</serialwarn>
-                        <skip>${skip-linters}</skip>
-                        <validateLinks>true</validateLinks>
                     </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>javadoc</goal>
-                            </goals>
-                            <phase>install</phase>
-                        </execution>
-                    </executions>
                 </plugin>
-
-                <!-- Manual execution: -->
-                <!-- mvn pmd:check -Dlint -->
-                <plugin>
-                    <groupId>org.apache.maven.plugins</groupId>
-                    <artifactId>maven-pmd-plugin</artifactId>
-                    <version>${maven-pmd-plugin.version}</version>
-
-                    <!-- Overwrite the default version of PMD -->
-                    <dependencies>
-                        <dependency>
-                            <groupId>net.sourceforge.pmd</groupId>
-                            <artifactId>pmd-core</artifactId>
-                            <version>${pmd.version}</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>net.sourceforge.pmd</groupId>
-                            <artifactId>pmd-java</artifactId>
-                            <version>${pmd.version}</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>net.sourceforge.pmd</groupId>
-                            <artifactId>pmd-javascript</artifactId>
-                            <version>${pmd.version}</version>
-                        </dependency>
-                        <dependency>
-                            <groupId>net.sourceforge.pmd</groupId>
-                            <artifactId>pmd-jsp</artifactId>
-                            <version>${pmd.version}</version>
-                        </dependency>
-                    </dependencies>
-                    <configuration>
-                        <excludes>
-                            <!-- Generated classes -->
-                            <exclude>**/gen/*.java</exclude>
-                            <exclude>**/gen/**/*.java</exclude>
-                        </excludes>
-                        <failOnViolation>true</failOnViolation>
-                        <includeTests>true</includeTests>
-                        <linkXRef>false</linkXRef>
-                        <printFailingErrors>true</printFailingErrors>
-                        <rulesets>
-                            <ruleset>${pmd-ruleset}</ruleset>
-                        </rulesets>
-                        <skip>${skip-linters}</skip>
-                        <targetJdk>${java-release}</targetJdk>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>check</goal>
-                            </goals>
-                            <phase>install</phase>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <!-- Manual execution: -->
-                <!-- mvn org.pitest:pitest-maven:mutationCoverage -->
                 <plugin>
                     <groupId>org.pitest</groupId>
                     <artifactId>pitest-maven</artifactId>
-                    <version>${pitest-maven.version}</version>
                     <configuration>
                         <excludedTestClasses>
                             <param>*PostgresDbManagerTest</param>
                         </excludedTestClasses>
-                        <failWhenNoMutations>false</failWhenNoMutations>
-                        <outputFormats>html</outputFormats>
-                        <skip>${skip-linters}</skip>
-                        <testStrengthThreshold>${pitest-test-strength-threshold}</testStrengthThreshold>
                     </configuration>
-                    <dependencies>
-                        <dependency>
-                            <groupId>org.pitest</groupId>
-                            <artifactId>pitest-junit5-plugin</artifactId>
-                            <version>${pitest-junit5-plugin.version}</version>
-                        </dependency>
-                    </dependencies>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>mutationCoverage</goal>
-                            </goals>
-                            <phase>install</phase>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <!-- Manual execution: -->
-                <!-- mvn sonar:sonar -Dsonarqube -->
-                <plugin>
-                    <groupId>org.sonarsource.scanner.maven</groupId>
-                    <artifactId>sonar-maven-plugin</artifactId>
-                    <version>${sonar-maven-plugin.version}</version>
-                    <configuration>
-                        <sonar.skip>${skip-sonarqube}</sonar.skip>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <phase>install</phase>
-                            <goals>
-                                <goal>sonar</goal>
-                            </goals>
-                        </execution>
-                    </executions>
-                </plugin>
-
-                <!-- Manual execution: -->
-                <!-- mvn spotbugs:spotbugs -Dlint -->
-                <plugin>
-                    <groupId>com.github.spotbugs</groupId>
-                    <artifactId>spotbugs-maven-plugin</artifactId>
-                    <version>${spotbugs-maven-plugin.version}</version>
-                    <configuration>
-                        <effort>max</effort>
-                        <includeFilterFile>${spotbugs-include-file}</includeFilterFile>
-                        <excludeFilterFile>${spotbugs-exclude-file}</excludeFilterFile>
-                        <skip>${skip-linters}</skip>
-                    </configuration>
-                    <executions>
-                        <execution>
-                            <goals>
-                                <goal>check</goal>
-                            </goals>
-                            <phase>install</phase>
-                        </execution>
-                    </executions>
-                    <dependencies>
-                        <!-- Overwrite the default version of Spotbugs -->
-                        <dependency>
-                            <groupId>com.github.spotbugs</groupId>
-                            <artifactId>spotbugs</artifactId>
-                            <version>${spotbugs.version}</version>
-                        </dependency>
-                    </dependencies>
                 </plugin>
             </plugins>
         </pluginManagement>
-
-        <plugins>
-            <!-- Run to create properties for other plugins -->
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-            </plugin>
-            <plugin>
-                <groupId>org.sonarsource.scanner.maven</groupId>
-                <artifactId>sonar-maven-plugin</artifactId>
-            </plugin>
-        </plugins>
     </build>
-
-    <profiles>
-        <!-- Default profile with all child modules listed -->
-        <profile>
-            <id>default</id>
-            <activation>
-                <activeByDefault>true</activeByDefault>
-                <property>
-                    <name>default</name>
-                </property>
-            </activation>
-            <modules>
-                <module>folding-stats-api</module>
-                <module>folding-stats-client-library-java</module>
-                <module>folding-stats-jar</module>
-                <module>folding-stats-rest</module>
-                <module>testsuite-integration</module>
-                <module>testsuite-performance</module>
-                <module>testsuite-ui</module>
-            </modules>
-        </profile>
-
-        <!-- Profile used to build the parent in docker, without needing to rely on the child modules -->
-        <profile>
-            <id>docker</id>
-            <activation>
-                <property>
-                    <name>docker</name>
-                </property>
-            </activation>
-            <modules/>
-        </profile>
-
-        <!-- Profile to run both tests and linters -->
-        <profile>
-            <id>activate_all</id>
-            <activation>
-                <property>
-                    <name>all</name>
-                </property>
-            </activation>
-            <modules>
-                <module>folding-stats-api</module>
-                <module>folding-stats-client-library-java</module>
-                <module>folding-stats-jar</module>
-                <module>folding-stats-rest</module>
-                <module>testsuite-integration</module>
-                <module>testsuite-performance</module>
-                <module>testsuite-ui</module>
-            </modules>
-            <properties>
-                <skip-performance-tests>false</skip-performance-tests>
-                <skip-integration-tests>false</skip-integration-tests>
-                <skip-linters>false</skip-linters>
-                <skip-tests>false</skip-tests>
-                <skip-ui-tests>false</skip-ui-tests>
-            </properties>
-        </profile>
-
-        <!-- Profile used to execute each module's linters (if any) -->
-        <profile>
-            <id>activate_linters</id>
-            <activation>
-                <property>
-                    <name>lint</name>
-                </property>
-            </activation>
-            <modules>
-                <module>folding-stats-api</module>
-                <module>folding-stats-client-library-java</module>
-                <module>folding-stats-jar</module>
-                <module>folding-stats-rest</module>
-                <module>testsuite-integration</module>
-                <module>testsuite-ui</module>
-            </modules>
-            <properties>
-                <!-- Needed to build test resources for mutation testing -->
-                <maven.test.skip>false</maven.test.skip>
-                <skip-linters>false</skip-linters>
-            </properties>
-        </profile>
-
-        <!-- Profile used to execute each module's testsuite (if any) -->
-        <profile>
-            <id>activate_tests</id>
-            <activation>
-                <property>
-                    <name>tests</name>
-                </property>
-            </activation>
-            <modules>
-                <module>folding-stats-api</module>
-                <module>folding-stats-client-library-java</module>
-                <module>folding-stats-jar</module>
-                <module>folding-stats-rest</module>
-                <module>testsuite-integration</module>
-                <module>testsuite-performance</module>
-                <module>testsuite-ui</module>
-            </modules>
-            <properties>
-                <skip-performance-tests>false</skip-performance-tests>
-                <skip-integration-tests>false</skip-integration-tests>
-                <skip-tests>false</skip-tests>
-                <skip-ui-tests>false</skip-ui-tests>
-            </properties>
-        </profile>
-
-        <!-- Profile used to execute each module's unit testsuite (if any) -->
-        <profile>
-            <id>activate_unit_tests</id>
-            <activation>
-                <property>
-                    <name>unit-tests</name>
-                </property>
-            </activation>
-            <modules>
-                <module>folding-stats-api</module>
-                <module>folding-stats-client-library-java</module>
-                <module>folding-stats-jar</module>
-                <module>folding-stats-rest</module>
-            </modules>
-            <properties>
-                <skip-tests>false</skip-tests>
-            </properties>
-        </profile>
-
-        <!-- Profile used to execute each module's integration testsuite (if any) -->
-        <profile>
-            <id>activate_integration_tests</id>
-            <activation>
-                <property>
-                    <name>integration-tests</name>
-                </property>
-            </activation>
-            <modules>
-                <module>testsuite-integration</module>
-            </modules>
-            <properties>
-                <skip-integration-tests>false</skip-integration-tests>
-            </properties>
-        </profile>
-
-        <!-- Profile used to execute each module's performance testsuite (if any) -->
-        <profile>
-            <id>activate_performance_tests</id>
-            <activation>
-                <property>
-                    <name>performance-tests</name>
-                </property>
-            </activation>
-            <modules>
-                <module>testsuite-performance</module>
-            </modules>
-            <properties>
-                <skip-performance-tests>false</skip-performance-tests>
-            </properties>
-        </profile>
-
-        <!-- Profile used to execute SonarQube analysis on the project -->
-        <!-- Using a separate profile to linters since we only want GitHub to execute this analysis on push -->
-        <profile>
-            <id>activate_sonarqube</id>
-            <activation>
-                <property>
-                    <name>sonarqube</name>
-                </property>
-            </activation>
-            <properties>
-                <skip-sonarqube>false</skip-sonarqube>
-            </properties>
-        </profile>
-
-        <!-- Profile used to execute each module's UI testsuite (if any) -->
-        <profile>
-            <id>activate_ui_tests</id>
-            <activation>
-                <property>
-                    <name>ui-tests</name>
-                </property>
-            </activation>
-            <modules>
-                <module>testsuite-ui</module>
-            </modules>
-            <properties>
-                <skip-ui-tests>false</skip-ui-tests>
-            </properties>
-        </profile>
-    </profiles>
 </project>

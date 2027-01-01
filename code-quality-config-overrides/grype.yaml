@@ -1,0 +1,5 @@
+# On top of code-quality-config/docker/.grype.yaml
+
+search:
+  # Only the files that a container has. The Dockerfiles replace vulnerable files of their base images, which stay in the layers below
+  scope: "squashed"

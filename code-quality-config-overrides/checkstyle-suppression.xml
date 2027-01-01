@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+    "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<!-- This project's Checkstyle suppressions, on top of the shared ones in code-quality-config/java/checkstyle-suppression.xml -->
+<suppressions>
+    <!-- Spring Boot's entry point -->
+    <suppress checks="UncommentedMain" files="FoldingStatsApplication\.java$" />
+
+    <!-- Comparisons of every field, one per line -->
+    <suppress checks="BooleanExpressionComplexity" files="(Hardware|HttpLarsRetriever|User|UserChangeValidator)\.java$" />
+
+    <!-- Existing classes and tests that are longer than the shared limits. To be split up, rather than added to -->
+    <suppress checks="JavaNCSS" files="(IndexTest|PostgresDbManager)\.java$" />
+    <suppress checks="ExecutableStatementCount"
+              files="(IndexTest|MonthlyResultTest|ResetTest|TeamCompetitionLeaderboardTest|TeamCompetitionStatsTest)\.java$" />
+    <suppress checks="MethodLength" files="IndexTest\.java$" />
+    <suppress checks="FileLength" files="UserValidatorTest\.java$" />
+</suppressions>

@@ -1,0 +1,25 @@
+name: Lint
+
+# All but the steps that need the containers, which Java CI runs
+on:
+  push:
+    branches: [ master ]
+  workflow_dispatch: # allows manual trigger
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true # code-quality-config: holds the gate and the linters' rules
+
+      - name: Run the linters
+        run: .github/scripts/lint_and_tests.sh docker:hadolint markdown shell workflows
