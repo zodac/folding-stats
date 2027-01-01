@@ -2,8 +2,8 @@
 
 How the system gets from the current code to the [specification](./spec.md): what is replaced, how the code is structured, and in which order.
 
-The work is done on the existing code, **one replacement at a time**. Each step is small enough to review on its own, leaves the gate passing, and
-stops for the owner's review before the next one starts.
+The work is done on the existing code, **one replacement at a time**. A step is a list of small commits, each of which replaces one thing, leaves the
+gate passing, and stops for the owner's review before the next one starts. [Commits of the rewrite](./implementation-commits.md) has all of them.
 
 ## Hand-rolled code to replace
 
@@ -238,5 +238,4 @@ Flyway, so until step 7 an admin's changes are info lines.
 | 20 | The import of the old points | The result, with the owner's backup |
 | 21 | Published images, and the documentation | `README.md` and `CONTRIBUTING.md` |
 
-A step that turns out too large to review is split, for example step 6 by feature. Each step is one or more commits on `master`, and is never mixed with
-another. Moving files and changing them are separate commits.
+The commits of each step, and the rules for them, are in [Commits of the rewrite](./implementation-commits.md).
