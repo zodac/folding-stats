@@ -24,7 +24,6 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.Month;
 import java.time.Year;
-import java.time.ZoneOffset;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -52,13 +51,10 @@ class DateTimeConverterUtilsTest {
 
     @Test
     void whenConvertDateToUtcLocalDateTime_givenDate_thenUtcLocalDateTimeIsReturned() {
-        final long currentTimeInMilliseconds = System.currentTimeMillis();
-        final Timestamp date = new Timestamp(currentTimeInMilliseconds);
+        final Timestamp date = new Timestamp(Instant.parse("2020-12-03T23:30:00.00Z").toEpochMilli());
 
         final LocalDateTime actual = DateTimeConverterUtils.toUtcLocalDateTime(date);
-        final LocalDateTime expected = Instant.ofEpochMilli(currentTimeInMilliseconds)
-            .atZone(ZoneOffset.UTC)
-            .toLocalDateTime();
+        final LocalDateTime expected = LocalDateTime.of(2020, Month.DECEMBER, 3, 23, 30);
 
         assertThat(actual)
             .isEqualTo(expected);

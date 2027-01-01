@@ -42,11 +42,11 @@ import org.apache.logging.log4j.Logger;
 /**
  * The queries of {@link PostgresDbManager} for the stats of users.
  *
- * @param dataSource the {@link DataSource} to query
+ * @param dataSource    the {@link DataSource} to query
+ * @param dateTimeUtils the {@link DateTimeUtils} to retrieve the current time
  */
-record StatsQueries(DataSource dataSource) {
+record StatsQueries(DataSource dataSource, DateTimeUtils dateTimeUtils) {
 
-    private static final DateTimeUtils DATE_TIME_UTILS = DateTimeUtils.create();
     private static final Logger SQL_LOGGER = LogManager.getLogger(LoggerName.SQL.get());
     private static final int SINGLE_RESULT = 1;
 
@@ -240,7 +240,7 @@ record StatsQueries(DataSource dataSource) {
         SQL_LOGGER.debug("Adding/updating offset stats for user {}", userId);
 
         return executeQuery(dataSource, queryContext -> {
-            final LocalDateTime currentUtcLocalDateTime = DATE_TIME_UTILS.currentUtcLocalDateTime();
+            final LocalDateTime currentUtcLocalDateTime = dateTimeUtils.currentUtcLocalDateTime();
 
             final var query = queryContext
                 .insertInto(USER_OFFSET_TC_STATS)
@@ -339,7 +339,7 @@ record StatsQueries(DataSource dataSource) {
      */
     RetiredUserTcStats createRetiredUserStats(final RetiredUserTcStats retiredUserTcStats) {
         return executeQuery(dataSource, queryContext -> {
-            final LocalDateTime currentUtcLocalDateTime = DATE_TIME_UTILS.currentUtcLocalDateTime();
+            final LocalDateTime currentUtcLocalDateTime = dateTimeUtils.currentUtcLocalDateTime();
 
             final var query = queryContext
                 .insertInto(RETIRED_USER_STATS)

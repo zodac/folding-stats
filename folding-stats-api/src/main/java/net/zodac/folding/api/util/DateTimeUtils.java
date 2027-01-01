@@ -56,7 +56,7 @@ public record DateTimeUtils(Supplier<OffsetDateTime> timeSupplier) {
      * @param timeSupplier {@link Supplier} defining how the time should be configured for the {@link DateTimeUtils}
      * @return the created {@link DateTimeUtils}
      */
-    static DateTimeUtils createWithSupplier(final Supplier<OffsetDateTime> timeSupplier) {
+    public static DateTimeUtils createWithSupplier(final Supplier<OffsetDateTime> timeSupplier) {
         return new DateTimeUtils(timeSupplier);
     }
 

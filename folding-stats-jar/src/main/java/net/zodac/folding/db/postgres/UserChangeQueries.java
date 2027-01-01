@@ -36,11 +36,11 @@ import org.apache.logging.log4j.Logger;
 /**
  * The queries of {@link PostgresDbManager} for the {@link UserChange}s.
  *
- * @param dataSource the {@link DataSource} to query
+ * @param dataSource    the {@link DataSource} to query
+ * @param dateTimeUtils the {@link DateTimeUtils} to retrieve the current time
  */
-record UserChangeQueries(DataSource dataSource) {
+record UserChangeQueries(DataSource dataSource, DateTimeUtils dateTimeUtils) {
 
-    private static final DateTimeUtils DATE_TIME_UTILS = DateTimeUtils.create();
     private static final Logger SQL_LOGGER = LogManager.getLogger(LoggerName.SQL.get());
 
     /**
@@ -112,7 +112,7 @@ record UserChangeQueries(DataSource dataSource) {
     }
 
     private List<UserChange> getAllUserChangesWithStateForPastMonths(final Collection<UserChangeState> states, final long numberOfMonths) {
-        final LocalDateTime toTime = DATE_TIME_UTILS.currentUtcLocalDateTime();
+        final LocalDateTime toTime = dateTimeUtils.currentUtcLocalDateTime();
         final LocalDateTime fromTime = toTime.minusMonths(numberOfMonths);
 
         return executeQuery(dataSource, queryContext -> {

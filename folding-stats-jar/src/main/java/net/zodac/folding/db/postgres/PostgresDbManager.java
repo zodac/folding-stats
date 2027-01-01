@@ -47,6 +47,7 @@ import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.api.tc.stats.UserTcStats;
+import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.api.util.DecodedLoginCredentials;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.rest.api.tc.historic.HistoricStats;
@@ -60,9 +61,10 @@ import org.apache.logging.log4j.Logger;
  * <p>
  * Uses <b>jOOQ</b> for code generation for the DB tables/schemas, rather than direct SQL queries. See existing methods for examples.
  *
- * @param dataSource the {@link DataSource} for this instance
+ * @param dataSource    the {@link DataSource} for this instance
+ * @param dateTimeUtils the {@link DateTimeUtils} to retrieve the current time
  */
-public record PostgresDbManager(DataSource dataSource) implements DbManager {
+public record PostgresDbManager(DataSource dataSource, DateTimeUtils dateTimeUtils) implements DbManager {
 
     private static final Logger SQL_LOGGER = LogManager.getLogger(LoggerName.SQL.get());
     private static final int SINGLE_RESULT = 1;
@@ -74,7 +76,18 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
      * @return the created {@link PostgresDbManager}
      */
     public static PostgresDbManager create(final DataSource dataSource) {
-        return new PostgresDbManager(dataSource);
+        return create(dataSource, DateTimeUtils.create());
+    }
+
+    /**
+     * Creates an instance of {@link PostgresDbManager} with its own clock, so that the current time can be controlled.
+     *
+     * @param dataSource    the {@link DataSource} for this instance
+     * @param dateTimeUtils the {@link DateTimeUtils} to retrieve the current time
+     * @return the created {@link PostgresDbManager}
+     */
+    public static PostgresDbManager create(final DataSource dataSource, final DateTimeUtils dateTimeUtils) {
+        return new PostgresDbManager(dataSource, dateTimeUtils);
     }
 
     @Override
@@ -381,32 +394,32 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public UserChange createUserChange(final UserChange userChange) {
-        return new UserChangeQueries(dataSource).createUserChange(userChange);
+        return new UserChangeQueries(dataSource, dateTimeUtils).createUserChange(userChange);
     }
 
     @Override
     public Collection<UserChange> getAllUserChanges(final Collection<UserChangeState> states, final long numberOfMonths) {
-        return new UserChangeQueries(dataSource).getAllUserChanges(states, numberOfMonths);
+        return new UserChangeQueries(dataSource, dateTimeUtils).getAllUserChanges(states, numberOfMonths);
     }
 
     @Override
     public Optional<UserChange> getUserChange(final int userChangeId) {
-        return new UserChangeQueries(dataSource).getUserChange(userChangeId);
+        return new UserChangeQueries(dataSource, dateTimeUtils).getUserChange(userChangeId);
     }
 
     @Override
     public UserChange updateUserChange(final UserChange userChangeToUpdate) {
-        return new UserChangeQueries(dataSource).updateUserChange(userChangeToUpdate);
+        return new UserChangeQueries(dataSource, dateTimeUtils).updateUserChange(userChangeToUpdate);
     }
 
     @Override
     public UserTcStats createHourlyTcStats(final UserTcStats userTcStats) {
-        return new StatsQueries(dataSource).createHourlyTcStats(userTcStats);
+        return new StatsQueries(dataSource, dateTimeUtils).createHourlyTcStats(userTcStats);
     }
 
     @Override
     public Optional<UserTcStats> getHourlyTcStats(final int userId) {
-        return new StatsQueries(dataSource).getHourlyTcStats(userId);
+        return new StatsQueries(dataSource, dateTimeUtils).getHourlyTcStats(userId);
     }
 
     @Override
@@ -426,57 +439,57 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public UserStats createInitialStats(final UserStats userStats) {
-        return new StatsQueries(dataSource).createInitialStats(userStats);
+        return new StatsQueries(dataSource, dateTimeUtils).createInitialStats(userStats);
     }
 
     @Override
     public Optional<UserStats> getInitialStats(final int userId) {
-        return new StatsQueries(dataSource).getInitialStats(userId);
+        return new StatsQueries(dataSource, dateTimeUtils).getInitialStats(userId);
     }
 
     @Override
     public UserStats createTotalStats(final UserStats userStats) {
-        return new StatsQueries(dataSource).createTotalStats(userStats);
+        return new StatsQueries(dataSource, dateTimeUtils).createTotalStats(userStats);
     }
 
     @Override
     public Optional<UserStats> getTotalStats(final int userId) {
-        return new StatsQueries(dataSource).getTotalStats(userId);
+        return new StatsQueries(dataSource, dateTimeUtils).getTotalStats(userId);
     }
 
     @Override
     public OffsetTcStats createOrUpdateOffsetStats(final int userId, final OffsetTcStats offsetTcStats) {
-        return new StatsQueries(dataSource).createOrUpdateOffsetStats(userId, offsetTcStats);
+        return new StatsQueries(dataSource, dateTimeUtils).createOrUpdateOffsetStats(userId, offsetTcStats);
     }
 
     @Override
     public Optional<OffsetTcStats> getOffsetStats(final int userId) {
-        return new StatsQueries(dataSource).getOffsetStats(userId);
+        return new StatsQueries(dataSource, dateTimeUtils).getOffsetStats(userId);
     }
 
     @Override
     public void deleteOffsetStats(final int userId) {
-        new StatsQueries(dataSource).deleteOffsetStats(userId);
+        new StatsQueries(dataSource, dateTimeUtils).deleteOffsetStats(userId);
     }
 
     @Override
     public void deleteAllOffsetStats() {
-        new StatsQueries(dataSource).deleteAllOffsetStats();
+        new StatsQueries(dataSource, dateTimeUtils).deleteAllOffsetStats();
     }
 
     @Override
     public RetiredUserTcStats createRetiredUserStats(final RetiredUserTcStats retiredUserTcStats) {
-        return new StatsQueries(dataSource).createRetiredUserStats(retiredUserTcStats);
+        return new StatsQueries(dataSource, dateTimeUtils).createRetiredUserStats(retiredUserTcStats);
     }
 
     @Override
     public Collection<RetiredUserTcStats> getAllRetiredUserStats() {
-        return new StatsQueries(dataSource).getAllRetiredUserStats();
+        return new StatsQueries(dataSource, dateTimeUtils).getAllRetiredUserStats();
     }
 
     @Override
     public void deleteAllRetiredUserStats() {
-        new StatsQueries(dataSource).deleteAllRetiredUserStats();
+        new StatsQueries(dataSource, dateTimeUtils).deleteAllRetiredUserStats();
     }
 
     @Override

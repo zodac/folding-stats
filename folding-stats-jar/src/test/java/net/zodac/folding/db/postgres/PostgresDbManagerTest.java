@@ -22,14 +22,20 @@ import static net.zodac.folding.db.postgres.DummyDataGenerator.nextTeamName;
 import static net.zodac.folding.db.postgres.DummyDataGenerator.nextUserName;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.tuple;
 
 import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.time.Month;
+import java.time.OffsetDateTime;
 import java.time.Year;
+import java.time.ZoneOffset;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TimeZone;
+import javax.sql.DataSource;
 import net.zodac.folding.api.UserAuthenticationResult;
 import net.zodac.folding.api.tc.Category;
 import net.zodac.folding.api.tc.Hardware;
@@ -46,6 +52,7 @@ import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.api.tc.stats.UserTcStats;
 import net.zodac.folding.api.util.DateTimeConverterUtils;
+import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.api.util.DecodedLoginCredentials;
 import net.zodac.folding.rest.api.tc.TeamSummary;
 import net.zodac.folding.rest.api.tc.UserSummary;
@@ -64,7 +71,8 @@ import org.junit.jupiter.api.TestMethodOrder;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class PostgresDbManagerTest {
 
-    private static final PostgresDbManager POSTGRES_DB_MANAGER = PostgresDbManager.create(EmbeddedPostgresDataSource.create());
+    private static final DataSource DATA_SOURCE = EmbeddedPostgresDataSource.create();
+    private static final PostgresDbManager POSTGRES_DB_MANAGER = PostgresDbManager.create(DATA_SOURCE);
 
     @Test
     @Order(1)
@@ -438,6 +446,40 @@ class PostgresDbManagerTest {
             .containsExactly(200L);
     }
 
+    @Test
+    void testHistoricStats_inOtherTimeZones() {
+        final TimeZone originalTimeZone = TimeZone.getDefault();
+        try {
+            assertHistoricStatsAreInUtc("Pacific/Auckland");
+            assertHistoricStatsAreInUtc("America/Los_Angeles");
+        } finally {
+            TimeZone.setDefault(originalTimeZone);
+        }
+    }
+
+    private static void assertHistoricStatsAreInUtc(final String timeZone) {
+        TimeZone.setDefault(TimeZone.getTimeZone(timeZone));
+        final int userId = createUser().id();
+        final Year year = Year.of(2020);
+        final Month month = Month.APRIL;
+        final int day = 15;
+        createHourlyTcStats(userId, year, month, day, 0, 100L);
+        createHourlyTcStats(userId, year, month, day, 13, 300L);
+        createHourlyTcStats(userId, year, month, day, 23, 600L);
+
+        assertThat(POSTGRES_DB_MANAGER.getHistoricStatsHourly(userId, year, month, day))
+            .as("Expected hourly stats to be in UTC for time zone %s", timeZone)
+            .extracting(HistoricStats::dateTime, HistoricStats::points)
+            .containsExactly(
+            tuple(LocalDateTime.of(2020, month, day, 0, 0), 100L),
+            tuple(LocalDateTime.of(2020, month, day, 13, 0), 200L),
+            tuple(LocalDateTime.of(2020, month, day, 23, 0), 300L));
+        assertThat(POSTGRES_DB_MANAGER.getHistoricStatsDaily(userId, year, month))
+            .as("Expected daily stats to be in UTC for time zone %s", timeZone)
+            .extracting(HistoricStats::dateTime, HistoricStats::points)
+            .containsExactly(tuple(LocalDateTime.of(2020, month, day, 0, 0), 600L));
+    }
+
     private static void createHourlyTcStats(final int userId, final Year year, final Month month, final int day, final int hour, final long points) {
         final Timestamp timestamp = DateTimeConverterUtils.toTimestamp(DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, hour, 55, 0));
         POSTGRES_DB_MANAGER.createHourlyTcStats(UserTcStats.create(userId, timestamp, points, points * 10L, 1));
@@ -584,6 +626,14 @@ class PostgresDbManagerTest {
 
         final Collection<UserChange> allUserChangesForMonths = POSTGRES_DB_MANAGER.getAllUserChanges(UserChangeState.getAllValues(), 3L);
         assertThat(allUserChangesForMonths)
+            .hasSize(1);
+
+        final OffsetDateTime nextYear = OffsetDateTime.now(ZoneOffset.UTC).plusYears(1L);
+        final PostgresDbManager nextYearDbManager = PostgresDbManager.create(DATA_SOURCE, DateTimeUtils.createWithSupplier(() -> nextYear));
+        assertThat(nextYearDbManager.getAllUserChanges(UserChangeState.getAllValues(), 3L))
+            .as("Expected the change to be too old after a year")
+            .isEmpty();
+        assertThat(nextYearDbManager.getAllUserChanges(UserChangeState.getAllValues(), 13L))
             .hasSize(1);
 
         final Optional<UserChange> optionalRetrievedUserChange = POSTGRES_DB_MANAGER.getUserChange(createdUserChange.id());

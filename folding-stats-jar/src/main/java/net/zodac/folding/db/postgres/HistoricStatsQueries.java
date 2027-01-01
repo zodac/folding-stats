@@ -30,6 +30,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Month;
 import java.time.Year;
@@ -88,8 +89,8 @@ record HistoricStatsQueries(DataSource dataSource) {
         try (final Connection connection = dataSource.getConnection();
             final PreparedStatement preparedStatement = connection.prepareStatement(selectSqlStatement)) {
 
-            preparedStatement.setTimestamp(1, DateTimeConverterUtils.getFirstTimestampOf(year, month, day));
-            preparedStatement.setTimestamp(2, DateTimeConverterUtils.getLastTimestampOf(year, month, day));
+            preparedStatement.setObject(1, DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, 0, 0, 0));
+            preparedStatement.setObject(2, DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, 23, 59, 59));
             preparedStatement.setInt(3, userId);
 
             SQL_LOGGER.debug("Executing prepared statement: '{}'", preparedStatement);
@@ -101,7 +102,7 @@ record HistoricStatsQueries(DataSource dataSource) {
                 if (resultSet.next()) {
                     final UserTcStats totalTcStats = UserTcStats.create(
                         userId,
-                        resultSet.getTimestamp("hourly_timestamp"),
+                        DateTimeConverterUtils.toTimestamp(getUtcDateTime(resultSet)),
                         resultSet.getLong("total_points"),
                         resultSet.getLong("total_points_multiplied"),
                         resultSet.getInt("total_units")
@@ -110,7 +111,7 @@ record HistoricStatsQueries(DataSource dataSource) {
 
                     userStats.add(
                         HistoricStats.create(
-                        resultSet.getTimestamp("hourly_timestamp").toLocalDateTime(),
+                        getUtcDateTime(resultSet),
                         userTcStats.points(),
                         userTcStats.multipliedPoints(),
                         userTcStats.units()
@@ -122,7 +123,7 @@ record HistoricStatsQueries(DataSource dataSource) {
                 while (resultSet.next()) {
                     userStats.add(
                         HistoricStats.create(
-                        resultSet.getTimestamp("hourly_timestamp").toLocalDateTime(),
+                        getUtcDateTime(resultSet),
                         resultSet.getLong("diff_points"),
                         resultSet.getLong("diff_points_multiplied"),
                         resultSet.getInt("diff_units")
@@ -138,6 +139,11 @@ record HistoricStatsQueries(DataSource dataSource) {
         } catch (final SQLException e) {
             throw new DatabaseConnectionException("Error opening connection to the DB", e);
         }
+    }
+
+    // The DB has UTC times without a time zone. A java.sql.Timestamp would be converted using the time zone of the JVM, so cannot be used here
+    private static LocalDateTime getUtcDateTime(final ResultSet resultSet) throws SQLException {
+        return resultSet.getObject("hourly_timestamp", LocalDateTime.class);
     }
 
     // The stats are a running total for the month, so anything from an earlier month is not included
@@ -217,7 +223,7 @@ record HistoricStatsQueries(DataSource dataSource) {
                 while (resultSet.next()) {
                     userStats.add(
                         HistoricStats.create(
-                        resultSet.getTimestamp("daily_timestamp").toLocalDateTime(),
+                        resultSet.getObject("daily_timestamp", LocalDate.class).atStartOfDay(),
                         resultSet.getLong("diff_points"),
                         resultSet.getLong("diff_points_multiplied"),
                         resultSet.getInt("diff_units")
@@ -234,7 +240,7 @@ record HistoricStatsQueries(DataSource dataSource) {
 
     private void retrieveFirstEntry(final int userId, final Month month, final ResultSet resultSet, final Collection<? super HistoricStats> userStats)
         throws SQLException {
-        final LocalDateTime localDateTime = resultSet.getTimestamp("daily_timestamp").toLocalDateTime();
+        final LocalDateTime localDateTime = resultSet.getObject("daily_timestamp", LocalDate.class).atStartOfDay();
         final UserTcStats userTcStats = getTcStatsForFirstDayOfMonth(localDateTime, userId);
 
         if (userTcStats.isEmpty()) {

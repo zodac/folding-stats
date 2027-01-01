@@ -31,7 +31,7 @@ class UserStatsTest {
 
     @Test
     void testCreate() {
-        final Timestamp timestamp = DateTimeConverterUtils.toTimestamp(LocalDateTime.now());
+        final Timestamp timestamp = DateTimeConverterUtils.toTimestamp(LocalDateTime.of(2020, 4, 14, 13, 55));
         final UserStats userStats = UserStats.create(1, timestamp, 5L, 1);
 
         assertThat(userStats.timestamp())
