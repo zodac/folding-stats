@@ -82,12 +82,20 @@ public final class StatsSender {
      */
     public static HttpResponse<String> sendFoldingRequest(final StatsRequestUrl statsRequestUrl) throws ExternalConnectionException {
         final String requestUrl = statsRequestUrl.url();
-        return sendRequestWithRetries(requestUrl);
+        return sendRequestWithRetries(requestUrl, MAX_RETRY_ATTEMPTS);
     }
 
-    private static HttpResponse<String> sendRequestWithRetries(final String requestUrl) throws ExternalConnectionException {
+    /**
+     * Sends a request until there is a valid response, or there are no attempts left.
+     *
+     * @param requestUrl      the URL the request should be sent to
+     * @param maximumAttempts the maximum number of requests to send, where anything less than 1 is used as 1
+     * @return the {@link HttpResponse}
+     * @throws ExternalConnectionException thrown if an error occurs connecting to the external URL
+     */
+    static HttpResponse<String> sendRequestWithRetries(final String requestUrl, final int maximumAttempts) throws ExternalConnectionException {
         // In case the user has set the env variable less than 1, we will always do at least 1 attempt
-        final int maximumHttpRequests = Math.max(MAX_RETRY_ATTEMPTS, 1);
+        final int maximumHttpRequests = Math.max(maximumAttempts, 1);
 
         // Continue making requests as long as we have not hit max attempts, or a response is found
         for (int requestCount = 1; requestCount <= maximumHttpRequests; requestCount++) {
@@ -115,7 +123,7 @@ public final class StatsSender {
             // Since the returned value from the Stanford Folding@Home API is often cached, we will ignore requests until we hit the minimum
             // number of requests, and only then return a subsequent valid response (or else go into error handling).
             // However, if we are only allowing one HTTP request, we will return the potentially cached response
-            if (requestCount > MINIMUM_REQUESTS_TO_FLUSH_EXTERNAL_CACHE && maximumHttpRequests != 1) {
+            if (requestCount > MINIMUM_REQUESTS_TO_FLUSH_EXTERNAL_CACHE || maximumHttpRequests == 1) {
                 return response;
             }
         }
