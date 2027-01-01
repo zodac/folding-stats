@@ -776,6 +776,32 @@ class UserTest {
     }
 
     @Test
+    void whenUpdatingUser_givenOnlyChangeIsThatUserBecomesCaptain_thenUserBecomesCaptain() throws FoldingRestException {
+        final UserRequest member = DummyDataGenerator.generateUser();
+        final User createdMember = UserUtils.create(member);
+        assertThat(createdMember.role().isCaptain())
+            .as("Expected user to be created as a member")
+            .isFalse();
+
+        final UserRequest captain = new UserRequest(
+            member.foldingUserName(),
+            member.displayName(),
+            member.passkey(),
+            member.category(),
+            member.profileLink(),
+            member.liveStatsLink(),
+            member.hardwareId(),
+            member.teamId(),
+            true
+        );
+        UserUtils.update(createdMember.id(), captain);
+
+        assertThat(UserUtils.get(createdMember.id()).role().isCaptain())
+            .as("Expected user to be captain after the update")
+            .isTrue();
+    }
+
+    @Test
     void whenCreatingUser_givenUserIsCaptain_andCaptainAlreadyExistsInTeam_thenUserBecomesCaptain_andOldUserIsRemovedAsCaptain()
         throws FoldingRestException {
         final User existingCaptain = UserUtils.create(DummyDataGenerator.generateCaptain());

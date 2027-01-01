@@ -18,7 +18,6 @@
 package net.zodac.folding.api.tc;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
-import java.util.Objects;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -239,14 +238,16 @@ public final class User implements ResponsePojo {
      * @return {@code true} if the input{@link UserRequest} is equal to the {@link User}
      */
     public boolean isEqualRequest(final UserRequest userRequest) {
-        return hardware.id() == userRequest.hardwareId()
-            && team.id() == userRequest.teamId()
-            && ((userRequest.userIsCaptain() && role == Role.CAPTAIN) || (role == Role.MEMBER))
-            && Objects.equals(foldingUserName, userRequest.foldingUserName())
-            && Objects.equals(displayName, userRequest.displayName())
-            && Objects.equals(passkey, userRequest.passkey())
-            && Objects.equals(category.toString(), userRequest.category())
-            && Objects.equals(profileLink, userRequest.profileLink())
-            && Objects.equals(liveStatsLink, userRequest.liveStatsLink());
+        return new UserRequest(
+            foldingUserName,
+            displayName,
+            passkey,
+            category.toString(),
+            profileLink,
+            liveStatsLink,
+            hardware.id(),
+            team.id(),
+            role.isCaptain()
+        ).equals(userRequest);
     }
 }

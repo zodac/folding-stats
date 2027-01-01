@@ -200,6 +200,27 @@ class UserTest {
             .isFalse();
     }
 
+    @Test
+    void testIsEqualRequest_onlyCaptaincyIsDifferent() {
+        final User member =
+            User.create(1, "user", "user", DUMMY_PASSKEY, Category.AMD_GPU, VALID_PROFILE_LINK, VALID_LIVE_STATS_LINK, createHardware(), createTeam(),
+            Role.MEMBER);
+        final UserRequest captainRequest = new UserRequest(
+            "user",
+            "user",
+            DUMMY_PASSKEY,
+            Category.AMD_GPU.toString(),
+            VALID_PROFILE_LINK,
+            VALID_LIVE_STATS_LINK,
+            1,
+            1,
+            true
+        );
+
+        assertThat(member.isEqualRequest(captainRequest))
+            .isFalse();
+    }
+
     private static Hardware createHardware() {
         return Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0d, 1L);
     }
