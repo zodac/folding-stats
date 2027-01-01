@@ -162,8 +162,12 @@ On 2027-01-01, with public usernames and without passkeys:
 | Is there a better endpoint? | Yes: `/user/<name>` and `/uid/<id>/totals` return points and work units together. Their points were always equal to `earned` |
 | How often do the points change? | Every few minutes, in batches |
 
-Still to check, in the step that replaces the HTTP client: the same with a real passkey, and after a pause of an hour. Work units may be counted
-differently than in `/bonus`. That doesn't change a score, as only the difference from the start of a stint counts.
+The owner repeated it with a real passkey on 2027-01-02: `score` was equal to `earned`. `wus` was about 4% higher than `finished` from `/bonus`, so
+the two don't count the same work units. That is fine as long as a stint's start and later totals both come from `wus`, as only the difference
+counts. Never compare a `wus` total with a stored `finished` total: the switch needs a new database, or new initial stats for every user.
+
+Still to check, in the step that replaces the HTTP client: the first answer with a real passkey after a pause of an hour, and that `wus` increases by
+one for each finished work unit.
 
 The API describes itself in `https://api2.foldingathome.org/openapi-spec`. It documents no limit on the number of requests.
 
