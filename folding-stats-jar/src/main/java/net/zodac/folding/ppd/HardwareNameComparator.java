@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.lars;
+package net.zodac.folding.ppd;
 
 import java.io.Serial;
 import java.io.Serializable;

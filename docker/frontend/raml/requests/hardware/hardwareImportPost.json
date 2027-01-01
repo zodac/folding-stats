@@ -1,0 +1,10 @@
+[
+  {
+    "hardwareName": "GA106 [GeForce RTX 3060]",
+    "displayName": "GeForce RTX 3060",
+    "hardwareMake": "NVIDIA",
+    "hardwareType": "GPU",
+    "multiplier": 10.50,
+    "averagePpd": 2000000
+  }
+]

@@ -18,6 +18,7 @@
 package net.zodac.folding.configuration;
 
 import net.zodac.folding.api.exception.ConflictException;
+import net.zodac.folding.api.exception.InvalidPpdDataException;
 import net.zodac.folding.api.exception.UsedByException;
 import net.zodac.folding.api.exception.ValidationException;
 import net.zodac.folding.api.tc.change.UserChangeState;
@@ -293,6 +294,23 @@ public class GlobalExceptionHandler {
     public String validationFailure(final ValidationException e) {
         LOGGER.error("Object failed validation: {}", e.getValidationFailure());
         return RestUtilConstants.JSON_MAPPER.writeValueAsString(e.getValidationFailure());
+    }
+
+    /**
+     * Returned when a file of PPD data cannot be read.
+     *
+     * <p>
+     * Returns a <b>400_BAD_REQUEST</b> response with an error message body.
+     *
+     * @param e the {@link InvalidPpdDataException}
+     * @return the {@link ErrorResponse} body
+     */
+    @ResponseBody
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(InvalidPpdDataException.class)
+    public String invalidPpdData(final InvalidPpdDataException e) {
+        LOGGER.error("Invalid PPD data", e);
+        return RestUtilConstants.JSON_MAPPER.writeValueAsString(ErrorResponse.create(String.valueOf(e.getMessage())));
     }
 
     /**

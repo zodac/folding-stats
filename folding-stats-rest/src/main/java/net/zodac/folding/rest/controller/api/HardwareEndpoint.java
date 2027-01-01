@@ -32,6 +32,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import net.zodac.folding.api.tc.Hardware;
+import net.zodac.folding.api.tc.ppd.PpdUpdateResult;
+import net.zodac.folding.ppd.PpdFileParser;
 import net.zodac.folding.rest.api.tc.request.HardwareRequest;
 import net.zodac.folding.rest.response.Responses;
 import org.springframework.http.ResponseEntity;
@@ -124,6 +126,28 @@ public interface HardwareEndpoint {
         """))
     )
     ResponseEntity<Hardware> create(HardwareRequest hardwareRequest, HttpServletRequest request);
+
+    /**
+     * {@link PostMapping} request to create and update many {@link Hardware}s from the content of a file, for when LARS is not available.
+     *
+     * <p>
+     * {@link Hardware} that is not in the file is never deleted.
+     *
+     * @param fileContent the content of the file, in either format of {@link PpdFileParser}
+     * @param request     the {@link HttpServletRequest}
+     * @return {@link Responses#ok(Object)} containing the {@link PpdUpdateResult}
+     */
+    @Operation(summary = "Create and update hardware from a file: either an array of hardware, or a saved response of the LARS PPD database",
+        security = @SecurityRequirement(name = "basicAuthentication"))
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "The file has been imported",
+            content = @Content(schema = @Schema(implementation = PpdUpdateResult.class))),
+        @ApiResponse(responseCode = "400", description = "The file is in an unknown format, or has invalid hardware", content = @Content),
+        @ApiResponse(responseCode = "401", description = "System user cannot be logged in with provided credentials", content = @Content),
+        @ApiResponse(responseCode = "403", description = "System user does not have the correct role to perform this request", content = @Content),
+        @ApiResponse(responseCode = "503", description = "The system is not in a valid state to execute write requests", content = @Content),
+    })
+    ResponseEntity<PpdUpdateResult> importFile(String fileContent, HttpServletRequest request);
 
     /**
      * {@link GetMapping} request to retrieve all {@link Hardware}s.

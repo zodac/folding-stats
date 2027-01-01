@@ -17,27 +17,19 @@
 
 package net.zodac.folding.bean.tc.lars;
 
-import static net.zodac.folding.api.util.NumberUtils.formatWithCommas;
-
-import java.util.Collection;
-import java.util.Map;
-import java.util.Set;
 import net.zodac.folding.api.tc.Hardware;
-import net.zodac.folding.api.tc.HardwareType;
 import net.zodac.folding.api.tc.lars.LarsRetriever;
+import net.zodac.folding.api.tc.ppd.PpdData;
 import net.zodac.folding.api.util.EnvironmentVariableUtils;
 import net.zodac.folding.api.util.LoggerName;
-import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.db.postgres.DatabaseConnectionException;
-import net.zodac.folding.lars.HardwareSplitter;
+import net.zodac.folding.bean.tc.ppd.PpdHardwareUpdater;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
- * Retrieves the latest {@link Hardware} information from LARS for {@link HardwareType}s, then updates
- * the database with the new values.
+ * Retrieves the latest {@link PpdData} from LARS, then updates the {@link Hardware} in the system with it.
  */
 @Component
 public class LarsHardwareUpdater {
@@ -45,118 +37,44 @@ public class LarsHardwareUpdater {
     private static final Logger LARS_LOGGER = LogManager.getLogger(LoggerName.LARS.get());
     private static final String LARS_URL_ROOT = EnvironmentVariableUtils.getOrDefault("LARS_URL_ROOT", "https://folding.lar.systems");
 
-    private final FoldingRepository foldingRepository;
     private final LarsRetriever larsRetriever;
+    private final PpdHardwareUpdater ppdHardwareUpdater;
 
     /**
      * {@link Autowired} constructor.
      *
-     * @param foldingRepository the {@link FoldingRepository}
-     * @param larsRetriever     the {@link LarsRetriever}
+     * @param larsRetriever      the {@link LarsRetriever}
+     * @param ppdHardwareUpdater the {@link PpdHardwareUpdater}
      */
     @Autowired
-    public LarsHardwareUpdater(final FoldingRepository foldingRepository, final LarsRetriever larsRetriever) {
-        this.foldingRepository = foldingRepository;
+    public LarsHardwareUpdater(final LarsRetriever larsRetriever, final PpdHardwareUpdater ppdHardwareUpdater) {
         this.larsRetriever = larsRetriever;
+        this.ppdHardwareUpdater = ppdHardwareUpdater;
     }
 
     /**
-     * Retrieves {@link HardwareType} data from LARS, creates {@link Hardware} instances, then updates to the DB.
-     *
-     * <p>
-     * Depending on the state of the retrieved {@link Hardware}, one of the following will occur:
-     * <ul>
-     *     <li>
-     *         If the {@link Hardware} is retrieved from LARS and does not exist in the DB, it will be <b>created</b>.
-     *     </li>
-     *     <li>
-     *         If the {@link Hardware} exists in the DB but is not retrieved from LARS, it will be <b>deleted</b>.
-     *     </li>
-     *     <li>
-     *         If the {@link Hardware} is retrieved from LARS and does exist in the DB and either the {@code multiplier} or {@code averagePpd} is
-     *         different, it will be <b>updated</b>.
-     *     </li>
-     *     <li>
-     *         If the {@link Hardware} is retrieved from LARS and does exist in the DB and neither the {@code multiplier} nor {@code averagePpd} is
-     *         different, it will be <b>ignored</b>.
-     *     </li>
-     * </ul>
+     * Retrieves the GPUs from LARS, then updates the system. Nothing is changed if LARS is not available.
      *
      * <p>
      * Each {@link Hardware} requires a {@code multiplier}, which is calculated by the LARS PPD DB itself. The formula for the {@code multiplier} is:
      * <pre>
      *     (PPD of best {@link Hardware}) / (PPD of current {@link Hardware})
      * </pre>
+     *
+     * @see PpdHardwareUpdater#update(PpdData)
      */
     public void retrieveHardwareAndPersist() {
         try {
-            retrieveGpusAndPersist();
+            final PpdData larsGpus = larsRetriever.retrieveGpus(LARS_URL_ROOT + "/api/gpu_ppd/gpu_rank_list.json");
+            if (larsGpus.hardware().isEmpty()) {
+                LARS_LOGGER.warn("No GPUs retrieved from LARS DB");
+                return;
+            }
+
+            ppdHardwareUpdater.update(larsGpus);
             LARS_LOGGER.info("LARS update complete");
         } catch (final Exception e) {
             LARS_LOGGER.warn("Unexpected error updating LARS hardware data", e);
         }
-    }
-
-    private void retrieveGpusAndPersist() {
-        final String gpuDbUrl = LARS_URL_ROOT + "/api/gpu_ppd/gpu_rank_list.json";
-        final Set<Hardware> larsGpus = larsRetriever.retrieveGpus(gpuDbUrl);
-
-        if (larsGpus.isEmpty()) {
-            LARS_LOGGER.warn("No GPUs retrieved from LARs DB");
-            return;
-        }
-
-        LARS_LOGGER.debug("Retrieved GPUs from LARS DB: {}", larsGpus);
-        LARS_LOGGER.info("Retrieved {} GPUs from LARS DB", larsGpus.size());
-
-        final Collection<Hardware> existing = foldingRepository.getAllHardware();
-
-        for (final Hardware hardware : HardwareSplitter.toDelete(larsGpus, existing)) {
-            try {
-                foldingRepository.deleteHardware(hardware);
-                LARS_LOGGER.info("Deleted GPU hardware '{}' (ID: {})", hardware.hardwareName(), hardware.id());
-            } catch (final DatabaseConnectionException e) {
-                LARS_LOGGER.warn("Unexpected error deleting GPU hardware {}", hardware, e);
-            }
-        }
-
-        for (final Map.Entry<Hardware, Hardware> entry : HardwareSplitter.toUpdate(larsGpus, existing).entrySet()) {
-            try {
-                updateHardware(entry);
-            } catch (final DatabaseConnectionException e) {
-                LARS_LOGGER.warn("Unexpected error connecting to Folding@Home stats to verify new GPU hardware", e);
-            }
-        }
-
-        for (final Hardware hardware : HardwareSplitter.toCreate(larsGpus, existing)) {
-            try {
-                final Hardware createdHardware = foldingRepository.createHardware(hardware);
-                LARS_LOGGER.info("Created GPU hardware '{}' (ID: {})", createdHardware.hardwareName(), createdHardware.id());
-            } catch (final DatabaseConnectionException e) {
-                LARS_LOGGER.warn("Unexpected error creating GPU hardware {}", hardware, e);
-            }
-        }
-    }
-
-    private void updateHardware(final Map.Entry<Hardware, Hardware> entry) {
-        final Hardware updatedHardware = entry.getKey();
-        final Hardware existingHardware = entry.getValue();
-        final Hardware updatedHardwareWithId = Hardware.updateWithId(existingHardware.id(), updatedHardware);
-
-        foldingRepository.updateHardware(updatedHardwareWithId, existingHardware);
-
-        LARS_LOGGER.info("""
-            LARS updated GPU hardware:
-            {}
-            ID: {}
-            Multiplier: {} -> {}
-            Average PPD: {} -> {}
-            """,
-            updatedHardware.hardwareName(),
-            existingHardware.id(),
-            existingHardware.multiplier(),
-            updatedHardware.multiplier(),
-            formatWithCommas(existingHardware.averagePpd()),
-            formatWithCommas(updatedHardware.averagePpd()));
     }
 }

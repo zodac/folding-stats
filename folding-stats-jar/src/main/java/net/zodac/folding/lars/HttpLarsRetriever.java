@@ -25,17 +25,15 @@ import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Set;
-import java.util.stream.Collectors;
+import java.util.Collection;
+import java.util.List;
 import net.zodac.folding.api.exception.ExternalConnectionException;
 import net.zodac.folding.api.tc.Hardware;
-import net.zodac.folding.api.tc.HardwareMake;
 import net.zodac.folding.api.tc.HardwareType;
-import net.zodac.folding.api.tc.lars.LarsGpu;
 import net.zodac.folding.api.tc.lars.LarsGpuResponse;
 import net.zodac.folding.api.tc.lars.LarsRetriever;
+import net.zodac.folding.api.tc.ppd.PpdData;
 import net.zodac.folding.api.util.LoggerName;
-import net.zodac.folding.api.util.StringUtils;
 import net.zodac.folding.rest.api.header.ContentType;
 import net.zodac.folding.rest.api.header.RestHeader;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
@@ -50,6 +48,7 @@ import org.apache.logging.log4j.Logger;
 public final class HttpLarsRetriever implements LarsRetriever {
 
     private static final Logger LARS_LOGGER = LogManager.getLogger(LoggerName.LARS.get());
+    private static final String SOURCE = "LARS";
 
     private HttpLarsRetriever() {
 
@@ -65,18 +64,22 @@ public final class HttpLarsRetriever implements LarsRetriever {
     }
 
     @Override
-    public Set<Hardware> retrieveGpus(final String gpuApiUrl) {
+    public PpdData retrieveGpus(final String gpuApiUrl) {
         LARS_LOGGER.debug("Retrieving LARS GPU data from: '{}'", gpuApiUrl);
 
         try {
-            return retrieveResponseAndParseGpus(gpuApiUrl);
+            return toPpdData(retrieveResponseAndParseGpus(gpuApiUrl));
         } catch (final ExternalConnectionException e) {
             LARS_LOGGER.warn("Error retrieving data from LARS GPU DB", e);
-            return Set.of();
+            return toPpdData(List.of());
         }
     }
 
-    private static Set<Hardware> retrieveResponseAndParseGpus(final String gpuDatabaseUrl) throws ExternalConnectionException {
+    private static PpdData toPpdData(final Collection<Hardware> gpus) {
+        return PpdData.createComplete(SOURCE, gpus, HardwareType.GPU);
+    }
+
+    private static Collection<Hardware> retrieveResponseAndParseGpus(final String gpuDatabaseUrl) throws ExternalConnectionException {
         final HttpResponse<String> response = sendHttpRequest(gpuDatabaseUrl);
         if (response.statusCode() != HttpURLConnection.HTTP_OK) {
             throw new ExternalConnectionException(response.uri().toString(),
@@ -86,42 +89,7 @@ public final class HttpLarsRetriever implements LarsRetriever {
         LARS_LOGGER.debug("JSON response: {}", response.body());
         final LarsGpuResponse larsGpuResponse = RestUtilConstants.JSON_MAPPER.readValue(response.body(), LarsGpuResponse.class);
 
-        return larsGpuResponse.rankedGpus()
-            .stream()
-            .filter(HttpLarsRetriever::isValidLarsGpu)
-            .map(HttpLarsRetriever::toHardware)
-            .collect(Collectors.toSet());
-    }
-
-    private static boolean isValidLarsGpu(final LarsGpu larsGpu) {
-        if (hasValidDescription(larsGpu) && hasValidPerformance(larsGpu)) {
-            return true;
-        }
-
-        LARS_LOGGER.warn("Invalid {}: {}", LarsGpu.class.getSimpleName(), larsGpu);
-        return false;
-    }
-
-    private static boolean hasValidDescription(final LarsGpu larsGpu) {
-        return StringUtils.isNotBlank(larsGpu.detailedName())
-            && StringUtils.isNotBlank(larsGpu.name())
-            && HardwareMake.get(larsGpu.make()) != HardwareMake.INVALID;
-    }
-
-    private static boolean hasValidPerformance(final LarsGpu larsGpu) {
-        return larsGpu.multiplier() > 0.0d && larsGpu.ppdAverageOverall() > 0L;
-    }
-
-    private static Hardware toHardware(final LarsGpu larsGpu) {
-        return Hardware.create(
-            Hardware.EMPTY_HARDWARE_ID,
-            larsGpu.detailedName(),
-            larsGpu.name(),
-            HardwareMake.get(larsGpu.make()),
-            HardwareType.GPU,
-            larsGpu.multiplier(),
-            larsGpu.ppdAverageOverall()
-        );
+        return LarsConverter.toHardware(larsGpuResponse);
     }
 
     private static HttpResponse<String> sendHttpRequest(final String requestUrl) throws ExternalConnectionException {

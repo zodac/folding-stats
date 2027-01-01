@@ -17,8 +17,7 @@
 
 package net.zodac.folding.api.tc.lars;
 
-import java.util.Set;
-import net.zodac.folding.api.tc.Hardware;
+import net.zodac.folding.api.tc.ppd.PpdData;
 
 /**
  * Interface defining a class that can retrieve LARS PPD data.
@@ -27,10 +26,10 @@ import net.zodac.folding.api.tc.Hardware;
 public interface LarsRetriever {
 
     /**
-     * Gets the GPU {@link Hardware} data from LARS.
+     * Gets the GPU {@link PpdData} from LARS.
      *
      * @param gpuApiUrl the URL to the LARS GPU PPD database API
-     * @return the LARS GPU {@link Hardware}
+     * @return the LARS GPU {@link PpdData}, which is empty if LARS is not available
      */
-    Set<Hardware> retrieveGpus(String gpuApiUrl);
+    PpdData retrieveGpus(String gpuApiUrl);
 }

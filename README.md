@@ -16,6 +16,7 @@ A live example of this competition can be seen running for the [ExtremeHW Foldin
         - [Adding Hardware](#adding-hardware)
             - [Hardware Definition](#hardware-definition)
             - [LARS Hardware Update](#lars-hardware-update)
+            - [Importing Hardware From A File](#importing-hardware-from-a-file)
         - [Adding Teams](#adding-teams)
             - [Team Definition](#team-definition)
         - [Adding Users](#adding-users)
@@ -189,6 +190,29 @@ Restrictions:
 
 We currently only support GPUs as hardware in the system, so we only retrieve the GPU data from LARS. CPU support may be introduced in the future, but
 if a CPU is needed, it can be manually added using the UI.
+
+##### Importing Hardware From A File
+
+If LARS is not available, hardware can be created and updated from a JSON file instead, by clicking on the `Import Hardware File` button. Hardware that
+is not in the file is never changed or deleted, so it only needs the hardware that is used in your competition. The file can have either format:
+
+- The LARS data, by opening `https://folding.lar.systems/api/gpu_ppd/gpu_rank_list.json` in your browser and saving the page as a `.json` file
+- A list of hardware, with the fields of the [Hardware Definition](#hardware-definition). This can also be used for CPUs:
+
+```json
+[
+  {
+    "hardwareName": "GA106 [GeForce RTX 3060]",
+    "displayName": "GeForce RTX 3060",
+    "hardwareMake": "NVIDIA",
+    "hardwareType": "GPU",
+    "multiplier": 10.50,
+    "averagePpd": 2000000
+  }
+]
+```
+
+When LARS is not available at the end of the month, the existing hardware is kept, so import a new file to update the multipliers.
 
 #### Adding Teams
 

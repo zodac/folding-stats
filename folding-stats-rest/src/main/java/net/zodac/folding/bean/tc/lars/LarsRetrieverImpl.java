@@ -17,9 +17,8 @@
 
 package net.zodac.folding.bean.tc.lars;
 
-import java.util.Set;
-import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.lars.LarsRetriever;
+import net.zodac.folding.api.tc.ppd.PpdData;
 import net.zodac.folding.lars.HttpLarsRetriever;
 import org.springframework.stereotype.Component;
 
@@ -33,7 +32,7 @@ public class LarsRetrieverImpl implements LarsRetriever {
     private static final HttpLarsRetriever HTTP_LARS_RETRIEVER = HttpLarsRetriever.create();
 
     @Override
-    public Set<Hardware> retrieveGpus(final String gpuApiUrl) {
+    public PpdData retrieveGpus(final String gpuApiUrl) {
         return HTTP_LARS_RETRIEVER.retrieveGpus(gpuApiUrl);
     }
 }

@@ -126,6 +126,49 @@ function manualLars() {
         })
 }
 
+function importHardware(input) {
+    const [file] = input.files
+    input.value = '' // So that selecting the same file again is also seen as a change
+    if (!file) {
+        return
+    }
+
+    show('loader')
+    file.text()
+        .then(fileContent => fetch(`${REST_ENDPOINT_URL}/hardware/import`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': sessionGet('Authorization')
+            },
+            body: fileContent
+        }))
+        .then(response => {
+            hide('loader')
+
+            if (response.status !== HTTP_OK) {
+                failureToast(`Hardware import failed with code: ${response.status}`)
+                response.json()
+                    .then(errorResponse => {
+                        logError(JSON.stringify(errorResponse, null, 2))
+                    })
+                return
+            }
+
+            response.json()
+                .then(result => {
+                    successToast(`Hardware imported: ${result.created} created, ${result.updated} updated, ${result.unchanged} unchanged`)
+                })
+            loadHardware()
+        })
+        .catch((error) => {
+            hide('loader')
+            failureToast('Hardware import failed')
+            logError('Unexpected error importing hardware: ', error)
+            return false
+        })
+}
+
 function manualResultSave() {
     show('loader')
     fetch(`${REST_ENDPOINT_URL}/results/manual/save`, {

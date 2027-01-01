@@ -183,6 +183,12 @@ IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             Manual LARS Update
         </button>
 
+        <button onclick="document.getElementById('import_hardware_file').click();" class="btn btn-warning" id="import_hardware_button">
+            Import Hardware File
+        </button>
+        <input type="file" id="import_hardware_file" accept=".json,application/json" aria-label="Hardware file to import"
+               onchange="importHardware(this);" hidden>
+
         <button onclick="manualResultSave();" class="btn btn-warning" id="manual_result_button">
             Manual Result Save
         </button>

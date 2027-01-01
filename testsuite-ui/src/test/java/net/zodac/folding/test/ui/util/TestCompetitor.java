@@ -28,8 +28,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.util.Objects;
 import net.zodac.folding.api.tc.Category;
 import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.HardwareMake;
@@ -148,7 +148,7 @@ public record TestCompetitor(Hardware hardware, Team team, User user) {
         try (final Connection connection = connectToDatabase();
             final PreparedStatement statement = connection.prepareStatement("INSERT INTO user_tc_stats_hourly VALUES (?, ?, ?, ?, ?);")) {
             statement.setInt(1, user.id());
-            statement.setTimestamp(2, Timestamp.valueOf(utcTimestamp));
+            statement.setObject(2, utcTimestamp);
             statement.setLong(3, points);
             statement.setLong(4, multipliedPoints);
             statement.setInt(5, units);
@@ -170,8 +170,8 @@ public record TestCompetitor(Hardware hardware, Team team, User user) {
         try (final Connection connection = connectToDatabase();
             final PreparedStatement statement = connection.prepareStatement(
                 "UPDATE user_changes SET created_utc_timestamp = ?, updated_utc_timestamp = ? WHERE user_id = ?;")) {
-            statement.setTimestamp(1, Timestamp.valueOf(utcTimestamp));
-            statement.setTimestamp(2, Timestamp.valueOf(utcTimestamp));
+            statement.setObject(1, utcTimestamp);
+            statement.setObject(2, utcTimestamp);
             statement.setInt(3, user.id());
             statement.executeUpdate();
         }
@@ -185,6 +185,17 @@ public record TestCompetitor(Hardware hardware, Team team, User user) {
     public void delete() throws FoldingRestException {
         deleted(USER_REQUEST_SENDER.delete(user.id(), ADMIN_USERNAME, ADMIN_PASSWORD));
         deleted(TEAM_REQUEST_SENDER.delete(team.id(), ADMIN_USERNAME, ADMIN_PASSWORD));
+        deleted(HARDWARE_REQUEST_SENDER.delete(hardware.id(), ADMIN_USERNAME, ADMIN_PASSWORD));
+    }
+
+    /**
+     * Deletes the {@link Hardware} with the given name.
+     *
+     * @param hardwareName the name of the {@link Hardware}
+     * @throws FoldingRestException thrown if an error occurs connecting to the REST API
+     */
+    public static void deleteHardware(final String hardwareName) throws FoldingRestException {
+        final Hardware hardware = Objects.requireNonNull(HardwareResponseParser.get(HARDWARE_REQUEST_SENDER.get(hardwareName)));
         deleted(HARDWARE_REQUEST_SENDER.delete(hardware.id(), ADMIN_USERNAME, ADMIN_PASSWORD));
     }
 

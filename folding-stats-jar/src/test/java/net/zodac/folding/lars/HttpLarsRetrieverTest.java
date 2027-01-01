@@ -27,12 +27,12 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.List;
-import java.util.Set;
 import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.HardwareMake;
 import net.zodac.folding.api.tc.HardwareType;
 import net.zodac.folding.api.tc.lars.LarsGpu;
 import net.zodac.folding.api.tc.lars.LarsGpuResponse;
+import net.zodac.folding.api.tc.ppd.PpdData;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
 import org.junit.jupiter.api.Test;
 
@@ -45,15 +45,18 @@ class HttpLarsRetrieverTest {
 
     @Test
     void whenRetrievingGpus_givenValidGpu_thenHardwareIsReturned() throws IOException {
-        final Set<Hardware> result = retrieveGpus(HttpURLConnection.HTTP_OK, VALID_GPU);
+        final PpdData result = retrieveGpus(HttpURLConnection.HTTP_OK, VALID_GPU);
 
-        assertThat(result)
+        assertThat(result.hardware())
             .containsExactly(Hardware.create(Hardware.EMPTY_HARDWARE_ID, "detailedName", "name", HardwareMake.NVIDIA, HardwareType.GPU, 1.50d, 100L));
+        assertThat(result.completeTypes())
+            .as("Expected LARS to have all GPUs, but not any other type")
+            .containsExactly(HardwareType.GPU);
     }
 
     @Test
     void whenRetrievingGpus_givenGpusWithAnInvalidValue_thenOnlyValidGpuIsReturned() throws IOException {
-        final Set<Hardware> result = retrieveGpus(HttpURLConnection.HTTP_OK,
+        final PpdData result = retrieveGpus(HttpURLConnection.HTTP_OK,
             VALID_GPU,
             new LarsGpu("name", "", "NVIDIA", 1, 1.50d, 100L),
             new LarsGpu("", "noName", "NVIDIA", 1, 1.50d, 100L),
@@ -62,20 +65,20 @@ class HttpLarsRetrieverTest {
             new LarsGpu("name", "noPpd", "NVIDIA", 1, 1.50d, 0L)
         );
 
-        assertThat(result)
+        assertThat(result.hardware())
             .extracting(Hardware::hardwareName)
             .containsExactly("detailedName");
     }
 
     @Test
     void whenRetrievingGpus_givenErrorResponse_thenNoHardwareIsReturned() throws IOException {
-        final Set<Hardware> result = retrieveGpus(HttpURLConnection.HTTP_UNAVAILABLE, VALID_GPU);
+        final PpdData result = retrieveGpus(HttpURLConnection.HTTP_UNAVAILABLE, VALID_GPU);
 
-        assertThat(result)
+        assertThat(result.hardware())
             .isEmpty();
     }
 
-    private static Set<Hardware> retrieveGpus(final int statusCode, final LarsGpu... gpus) throws IOException {
+    private static PpdData retrieveGpus(final int statusCode, final LarsGpu... gpus) throws IOException {
         final Collection<LarsGpu> rankedGpus = List.of(gpus);
         final byte[] response = RestUtilConstants.JSON_MAPPER.writeValueAsString(new LarsGpuResponse(rankedGpus)).getBytes(StandardCharsets.UTF_8);
 

@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.lars;
+package net.zodac.folding.ppd;
 
 import static java.util.stream.Collectors.toCollection;
 import static java.util.stream.Collectors.toMap;
@@ -49,47 +49,47 @@ public final class HardwareSplitter {
     }
 
     /**
-     * If any of the {@link Hardware} from LARS does <b>not</b> already exist in the DB, it will be returned to be created.
+     * If any of the {@link Hardware} from the PPD source does <b>not</b> already exist in the DB, it will be returned to be created.
      *
-     * @param fromLars the {@link Hardware} retrieved from LARS
-     * @param inDb     the {@link Hardware} already existing in the DB
+     * @param fromSource the {@link Hardware} retrieved from the PPD source
+     * @param inDb       the {@link Hardware} already existing in the DB
      * @return a {@link Collection} of the {@link Hardware} to be created, sorted according to {@link HardwareNameComparator}
      */
-    public static Collection<Hardware> toCreate(final Collection<Hardware> fromLars, final Collection<Hardware> inDb) {
+    public static Collection<Hardware> toCreate(final Collection<Hardware> fromSource, final Collection<Hardware> inDb) {
         // Hardware name is unique, we can use it as an identifier
-        final Collection<String> fromLarsHardwareNames = getHardwareNames(fromLars);
+        final Collection<String> fromSourceHardwareNames = getHardwareNames(fromSource);
         final Collection<String> inDbHardwareNames = getHardwareNames(inDb);
 
-        final Set<String> hardwareNamesOnlyInLars = CollectionUtils.existsInFirstOnly(fromLarsHardwareNames, inDbHardwareNames);
+        final Set<String> hardwareNamesOnlyInSource = CollectionUtils.existsInFirstOnly(fromSourceHardwareNames, inDbHardwareNames);
 
-        final Set<Hardware> toCreate = fromLars
+        final Set<Hardware> toCreate = fromSource
             .stream()
-            .filter(hardwareFromLars -> hardwareNamesOnlyInLars.contains(hardwareFromLars.hardwareName()))
+            .filter(hardwareFromSource -> hardwareNamesOnlyInSource.contains(hardwareFromSource.hardwareName()))
             .collect(toCollection(() -> new TreeSet<>(HardwareNameComparator.create())));
 
-        LARS_LOGGER.info("{} from LARS, {} in DB, {} to create", fromLars.size(), inDb.size(), toCreate.size());
+        LARS_LOGGER.info("{} from source, {} in DB, {} to create", fromSource.size(), inDb.size(), toCreate.size());
         return toCreate;
     }
 
     /**
-     * If any of the {@link Hardware} in the DB is not also listed in the LARS data, it will be returned to be deleted.
+     * If any of the {@link Hardware} in the DB is not also listed in the data of the PPD source, it will be returned to be deleted.
      *
-     * @param fromLars the {@link Hardware} retrieved from LARS
-     * @param inDb     the {@link Hardware} already existing in the DB
+     * @param fromSource the {@link Hardware} retrieved from the PPD source
+     * @param inDb       the {@link Hardware} already existing in the DB
      * @return a {@link Collection} of the {@link Hardware} to be deleted, sorted according to {@link HardwareNameComparator}
      */
-    public static Collection<Hardware> toDelete(final Collection<Hardware> fromLars, final Collection<Hardware> inDb) {
+    public static Collection<Hardware> toDelete(final Collection<Hardware> fromSource, final Collection<Hardware> inDb) {
         // Hardware name is unique, we can use it as an identifier
-        final Collection<String> fromLarsHardwareNames = getHardwareNames(fromLars);
+        final Collection<String> fromSourceHardwareNames = getHardwareNames(fromSource);
         final Collection<String> inDbHardwareNames = getHardwareNames(inDb);
 
-        final Set<String> hardwareNamesNoLongerInLars = CollectionUtils.existsInFirstOnly(inDbHardwareNames, fromLarsHardwareNames);
+        final Set<String> hardwareNamesNoLongerInSource = CollectionUtils.existsInFirstOnly(inDbHardwareNames, fromSourceHardwareNames);
 
         final Set<Hardware> toDelete = inDb
             .stream()
-            .filter(hardwareInDb -> hardwareNamesNoLongerInLars.contains(hardwareInDb.hardwareName()))
+            .filter(hardwareInDb -> hardwareNamesNoLongerInSource.contains(hardwareInDb.hardwareName()))
             .collect(toCollection(() -> new TreeSet<>(HardwareNameComparator.create())));
-        LARS_LOGGER.info("{} from LARS, {} in DB, {} to delete", fromLars.size(), inDb.size(), toDelete.size());
+        LARS_LOGGER.info("{} from source, {} in DB, {} to delete", fromSource.size(), inDb.size(), toDelete.size());
         return toDelete;
     }
 
@@ -101,30 +101,30 @@ public final class HardwareSplitter {
     }
 
     /**
-     * If any of the {@link Hardware} from LARS <b>does</b> already exist in the DB, and the {@code multiplier} or {@code averagePpd} is different,
-     * it will be returned to be updated.
+     * If any of the {@link Hardware} from the PPD source <b>does</b> already exist in the DB, and the {@code multiplier} or {@code averagePpd} is
+     * different, it will be returned to be updated.
      *
-     * @param fromLars the {@link Hardware} retrieved from LARS
-     * @param inDb     the {@link Hardware} already existing in the DB
-     * @return a {@link Map} of the {@link Hardware} to be updated, where the key is the LARS {@link Hardware} and value is the DB {@link Hardware}
+     * @param fromSource the {@link Hardware} retrieved from the PPD source
+     * @param inDb       the {@link Hardware} already existing in the DB
+     * @return a {@link Map} of the {@link Hardware} to be updated, where the key is the new {@link Hardware} and value is the DB {@link Hardware}
      */
-    public static Map<Hardware, Hardware> toUpdate(final Collection<Hardware> fromLars, final Collection<Hardware> inDb) {
-        final Map<String, Hardware> fromLarsHardware = new HashMap<>();
-        for (final Hardware hardwareFromLars : fromLars) {
-            fromLarsHardware.putIfAbsent(hardwareFromLars.hardwareName().toLowerCase(Locale.UK), hardwareFromLars);
+    public static Map<Hardware, Hardware> toUpdate(final Collection<Hardware> fromSource, final Collection<Hardware> inDb) {
+        final Map<String, Hardware> fromSourceHardware = new HashMap<>();
+        for (final Hardware hardwareFromSource : fromSource) {
+            fromSourceHardware.putIfAbsent(hardwareFromSource.hardwareName().toLowerCase(Locale.UK), hardwareFromSource);
         }
 
         final Map<String, Hardware> inDbHardware = inDb
             .stream()
             .collect(toMap(hardware -> hardware.hardwareName().toLowerCase(Locale.UK), hardware -> hardware));
 
-        fromLarsHardware.keySet().retainAll(inDbHardware.keySet());
-        final Map<Hardware, Hardware> larsHardwareAlreadyInDb = fromLarsHardware.entrySet()
+        fromSourceHardware.keySet().retainAll(inDbHardware.keySet());
+        final Map<Hardware, Hardware> sourceHardwareAlreadyInDb = fromSourceHardware.entrySet()
             .stream()
             .collect(toMap(Map.Entry::getValue, e -> inDbHardware.get(e.getKey())));
 
         final Map<Hardware, Hardware> toUpdate = new HashMap<>();
-        for (final Map.Entry<Hardware, Hardware> entry : larsHardwareAlreadyInDb.entrySet()) {
+        for (final Map.Entry<Hardware, Hardware> entry : sourceHardwareAlreadyInDb.entrySet()) {
             final Hardware updatedHardware = entry.getKey();
             final Hardware existingHardware = entry.getValue();
 
@@ -139,7 +139,7 @@ public final class HardwareSplitter {
             }
         }
 
-        LARS_LOGGER.info("{} from LARS, {} in DB, {} to update", fromLars.size(), inDb.size(), toUpdate.size());
+        LARS_LOGGER.info("{} from source, {} in DB, {} to update", fromSource.size(), inDb.size(), toUpdate.size());
         return toUpdate;
     }
 }

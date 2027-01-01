@@ -17,18 +17,27 @@
 
 package net.zodac.folding.test.integration;
 
+import static net.zodac.folding.test.integration.util.DummyAuthenticationData.INVALID_USERNAME;
+import static net.zodac.folding.test.integration.util.DummyAuthenticationData.READ_ONLY_USER;
 import static net.zodac.folding.test.integration.util.rest.request.HardwareUtils.HARDWARE_REQUEST_SENDER;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
+import java.net.HttpURLConnection;
+import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.HardwareMake;
 import net.zodac.folding.api.tc.lars.LarsGpu;
+import net.zodac.folding.api.tc.lars.LarsGpuResponse;
+import net.zodac.folding.api.tc.ppd.PpdUpdateResult;
 import net.zodac.folding.client.java.response.HardwareResponseParser;
 import net.zodac.folding.rest.api.exception.FoldingRestException;
+import net.zodac.folding.rest.api.util.RestUtilConstants;
 import net.zodac.folding.test.integration.util.SystemCleaner;
+import net.zodac.folding.test.integration.util.rest.request.HardwareImportUtils;
 import net.zodac.folding.test.integration.util.rest.request.LarsUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,6 +47,10 @@ import org.junit.jupiter.api.Test;
  * Tests for the updated of all {@link Hardware} from the LARS DB.
  */
 class LarsTest {
+
+    private static final String CPU_FILE = """
+        [{"hardwareName": "CPU #1", "displayName": "CPU1", "hardwareMake": "AMD", "hardwareType": "CPU", "multiplier": 1.5, "averagePpd": 100}]
+        """;
 
     @BeforeEach
     void setUp() throws FoldingRestException {
@@ -273,6 +286,66 @@ class LarsTest {
             .as("Expected third hardware to have an updated multiplier after second update")
             .extracting("hardwareName", "multiplier")
             .containsExactly("Hardware #3", 20.0d);
+    }
+
+    @Test
+    void whenUpdatingHardwareFromLars_givenCpuInSystem_thenCpuIsNotDeleted() throws FoldingRestException {
+        HardwareImportUtils.importHardware(CPU_FILE);
+        LarsUtils.addGpusToLarsDb(
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00d)
+        );
+
+        LarsUtils.manualLarsUpdate();
+
+        assertThat(HardwareResponseParser.getAll(HARDWARE_REQUEST_SENDER.getAll()))
+            .as("Expected the CPU to be kept, as LARS only has GPUs")
+            .extracting(Hardware::hardwareName)
+            .containsExactlyInAnyOrder("CPU #1", "Hardware #1");
+    }
+
+    @Test
+    void whenImportingHardware_givenFileInLarsFormat_thenHardwareIsUpdatedAndCreated_andNoneIsDeleted() throws FoldingRestException {
+        LarsUtils.addGpusToLarsDb(
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00d),
+            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 500L, 2.00d)
+        );
+        LarsUtils.manualLarsUpdate();
+
+        final LarsGpuResponse larsGpuResponse = new LarsGpuResponse(List.of(
+            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 250L, 4.00d),
+            create("Hardware3", HardwareMake.AMD, "Hardware #3", 3, 100L, 10.00d)
+        ));
+        final HttpResponse<String> response =
+            HardwareImportUtils.importHardware(RestUtilConstants.JSON_MAPPER.writeValueAsString(larsGpuResponse));
+
+        assertThat(response.statusCode())
+            .as("Expected a 200_OK: %s", response.body())
+            .isEqualTo(HttpURLConnection.HTTP_OK);
+        assertThat(RestUtilConstants.JSON_MAPPER.readValue(response.body(), PpdUpdateResult.class))
+            .isEqualTo(new PpdUpdateResult(1, 1, 0, 0));
+        assertThat(HardwareResponseParser.getAll(HARDWARE_REQUEST_SENDER.getAll()))
+            .extracting(Hardware::hardwareName, Hardware::multiplier)
+            .containsExactlyInAnyOrder(tuple("Hardware #1", 1.00d), tuple("Hardware #2", 4.00d), tuple("Hardware #3", 10.00d));
+    }
+
+    @Test
+    void whenImportingHardware_givenInvalidFile_thenRequestFails_andSystemIsNotUpdated() throws FoldingRestException {
+        for (final String invalidFile : List.of("not JSON", "[]", CPU_FILE.replace("1.5", "0.5"))) {
+            assertThat(HardwareImportUtils.importHardware(invalidFile).statusCode())
+                .as("Expected a 400_BAD_REQUEST for: %s", invalidFile)
+                .isEqualTo(HttpURLConnection.HTTP_BAD_REQUEST);
+        }
+
+        assertThat(HardwareResponseParser.getAll(HARDWARE_REQUEST_SENDER.getAll()))
+            .isEmpty();
+    }
+
+    @Test
+    void whenImportingHardware_givenNoCredentials_orReadOnlyUser_thenRequestIsRefused() throws FoldingRestException {
+        assertThat(HardwareImportUtils.importHardware(CPU_FILE, INVALID_USERNAME.userName(), INVALID_USERNAME.password()).statusCode())
+            .isEqualTo(HttpURLConnection.HTTP_UNAUTHORIZED);
+        assertThat(HardwareImportUtils.importHardware(CPU_FILE, READ_ONLY_USER.userName(), READ_ONLY_USER.password()).statusCode())
+            .isEqualTo(HttpURLConnection.HTTP_FORBIDDEN);
     }
 
     private static LarsGpu create(final String displayName,

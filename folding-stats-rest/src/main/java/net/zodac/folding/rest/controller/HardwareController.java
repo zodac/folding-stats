@@ -28,10 +28,13 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import net.zodac.folding.api.state.SystemState;
 import net.zodac.folding.api.tc.Hardware;
+import net.zodac.folding.api.tc.ppd.PpdUpdateResult;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.api.util.StringUtils;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.bean.tc.ppd.PpdHardwareUpdater;
 import net.zodac.folding.bean.tc.validation.HardwareValidator;
+import net.zodac.folding.ppd.PpdFileParser;
 import net.zodac.folding.rest.api.tc.request.HardwareRequest;
 import net.zodac.folding.rest.controller.api.HardwareEndpoint;
 import net.zodac.folding.rest.exception.NotFoundException;
@@ -65,17 +68,22 @@ public class HardwareController implements HardwareEndpoint {
 
     private final HardwareValidator hardwareValidator;
     private final FoldingRepository foldingRepository;
+    private final PpdHardwareUpdater ppdHardwareUpdater;
 
     /**
      * {@link Autowired} constructor.
      *
-     * @param hardwareValidator the {@link HardwareValidator}
-     * @param foldingRepository the {@link FoldingRepository}
+     * @param hardwareValidator  the {@link HardwareValidator}
+     * @param foldingRepository  the {@link FoldingRepository}
+     * @param ppdHardwareUpdater the {@link PpdHardwareUpdater}
      */
     @Autowired
-    public HardwareController(final HardwareValidator hardwareValidator, final FoldingRepository foldingRepository) {
+    public HardwareController(final HardwareValidator hardwareValidator,
+        final FoldingRepository foldingRepository,
+        final PpdHardwareUpdater ppdHardwareUpdater) {
         this.hardwareValidator = hardwareValidator;
         this.foldingRepository = foldingRepository;
+        this.ppdHardwareUpdater = ppdHardwareUpdater;
     }
 
     @Override
@@ -91,6 +99,19 @@ public class HardwareController implements HardwareEndpoint {
 
         AUDIT_LOGGER.info("Created hardware with ID {}", elementWithId.id());
         return created(elementWithId, elementWithId.id());
+    }
+
+    @Override
+    @WriteRequired
+    @RolesAllowed("admin")
+    @PostMapping(path = "/import", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<PpdUpdateResult> importFile(@RequestBody final String fileContent, final HttpServletRequest request) {
+        AUDIT_LOGGER.info("POST request received to import hardware at '{}' with {} characters", request.getRequestURI(), fileContent.length());
+
+        final PpdUpdateResult result = ppdHardwareUpdater.update(PpdFileParser.parse(fileContent));
+        SystemStateManager.next(SystemState.WRITE_EXECUTED);
+        AUDIT_LOGGER.info("Imported hardware: {}", result);
+        return ok(result);
     }
 
     @Override
