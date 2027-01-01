@@ -17,17 +17,17 @@
 // More 'borrowed' code:
 // https://stackoverflow.com/a/13627586
 function ordinalSuffixOf(input) {
-    var units = input % 10
-    var tens = input % 100
+    const units = input % 10
+    const tens = input % 100
 
-    if (units == 1 && tens != 11) {
-        return input + "st"
+    if (units === 1 && tens !== 11) {
+        return `${input}st`
     }
-    if (units == 2 && tens != 12) {
-        return input + "nd"
+    if (units === 2 && tens !== 12) {
+        return `${input}nd`
     }
-    if (units == 3 && tens != 13) {
-        return input + "rd"
+    if (units === 3 && tens !== 13) {
+        return `${input}rd`
     }
-    return input + "th"
+    return `${input}th`
 }

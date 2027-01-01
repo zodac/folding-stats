@@ -118,7 +118,7 @@ Every check of the CI, or only the ones that are given:
 
 ```bash
 .github/scripts/lint_and_tests.sh
-.github/scripts/lint_and_tests.sh docker:hadolint markdown shell workflows
+.github/scripts/lint_and_tests.sh docker:hadolint javascript markdown shell workflows
 ```
 
 With `--list`, it shows the available checks. The project's own settings are in [code-quality-config-overrides](./code-quality-config-overrides/README.md).

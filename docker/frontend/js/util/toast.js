@@ -33,16 +33,21 @@ function closeToast(id) {
 }
 
 function successToast(text) {
-    document.getElementById("toast-success-text").innerHTML = html_escape(text)
-    showToast("toast-success", true)
+    document.getElementById('toast-success-text').innerHTML = html_escape(text)
+    showToast('toast-success', true)
 }
 
 function failureToast(text) {
-    document.getElementById("toast-failure-text").innerHTML = html_escape(text)
-    showToast("toast-failure", true)
+    document.getElementById('toast-failure-text').innerHTML = html_escape(text)
+    showToast('toast-failure', true)
 }
 
 function failureToastPermanent(text) {
-    document.getElementById("toast-failure-text").innerHTML = html_escape(text)
-    showToast("toast-failure", false)
+    document.getElementById('toast-failure-text').innerHTML = html_escape(text)
+    showToast('toast-failure', false)
+}
+
+function logError(...details) {
+    // eslint-disable-next-line no-console -- the only record of a failure, as nothing else collects errors from the browser
+    console.error(...details)
 }

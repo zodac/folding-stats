@@ -17,10 +17,10 @@
 // Lifted/stole this code from W3 Schools, then cleaned it:
 // https://www.w3schools.com/howto/howto_js_sort_table.asp
 function sortTable(columnIndex, tableId) {
-    var table, rows, switching, i, first, second, shouldSwitch, dir, switchCount = 0
-    table = document.getElementById(tableId)
+    const table = document.getElementById(tableId)
+    let rows, switching, i, first, second, shouldSwitch, dir, switchCount = 0
     switching = true
-    dir = "asc"
+    dir = 'asc'
 
     // Make a loop that will continue until no switching has been done
     while (switching) {
@@ -28,21 +28,21 @@ function sortTable(columnIndex, tableId) {
         switching = false
         rows = table.rows
         // Loop through all table rows (except the first, which contains table headers)
-        for (let i = 1; i < (rows.length - 1); i++) {
+        for (i = 1; i < (rows.length - 1); i++) {
             // Start by saying there should be no switching:
             shouldSwitch = false
 
             // Get the two elements you want to compare, one from current row and one from the next
-            firstElement = rows[i].getElementsByTagName("td")[columnIndex]
-            secondElement = rows[i + 1].getElementsByTagName("td")[columnIndex]
+            firstElement = rows[i].getElementsByTagName('td')[columnIndex]
+            secondElement = rows[i + 1].getElementsByTagName('td')[columnIndex]
 
             // Removing commas to check formatted numbers
             // Making lowercase so sort is case-insensitive
-            first = firstElement.innerHTML.replaceAll(",", "").toLowerCase()
-            second = secondElement.innerHTML.replaceAll(",", "").toLowerCase()
+            first = firstElement.innerHTML.replaceAll(',', '').toLowerCase()
+            second = secondElement.innerHTML.replaceAll(',', '').toLowerCase()
 
             // Check if the two rows should switch place, based on the direction, asc or desc
-            if (dir == "asc") {
+            if (dir === 'asc') {
                 if (isNaN(first) || isNaN(second)) {
                     if (first > second) {
                         shouldSwitch = true
@@ -54,7 +54,7 @@ function sortTable(columnIndex, tableId) {
                         break
                     }
                 }
-            } else if (dir == "desc") {
+            } else if (dir === 'desc') {
                 if (isNaN(first) || isNaN(second)) {
                     if (first < second) {
                         shouldSwitch = true
@@ -78,8 +78,8 @@ function sortTable(columnIndex, tableId) {
             switchCount++
         } else {
             // If no switching has been done AND the direction is "asc", set the direction to "desc" and run the while loop again
-            if (switchCount == 0 && dir == "asc") {
-                dir = "desc"
+            if (switchCount === 0 && dir === 'asc') {
+                dir = 'desc'
                 switching = true
             }
         }

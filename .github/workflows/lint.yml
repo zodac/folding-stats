@@ -22,4 +22,4 @@ jobs:
           submodules: true # code-quality-config: holds the gate and the linters' rules
 
       - name: Run the linters
-        run: .github/scripts/lint_and_tests.sh docker:hadolint markdown shell workflows
+        run: .github/scripts/lint_and_tests.sh docker:hadolint javascript markdown shell workflows
