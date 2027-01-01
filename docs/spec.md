@@ -130,23 +130,42 @@ Rules:
 
 ## Updating the stats
 
-For every active user, in turn:
+For every active user:
 
-1. Retrieve the points from `/user/<name>/stats` and the units from `/bonus`, for the username and passkey. Use `earned`, which is the total for every
-   team. Never use `contributed`.
-2. Send each request twice and use the second answer, as the first is often an old one from Folding@Home's cache. After a `429` (too many requests),
-   wait and try again, with a configurable number of attempts and delay.
+1. Retrieve the points (`score`) and work units (`wus`) from `/user/<name>?passkey=<passkey>`, in one request. **(changed)** Today this takes two
+   endpoints, and two requests to each.
+2. After a `429` (too many requests) or a failed connection, wait and try again, with a configurable number of attempts and delay.
 3. Store the raw total and the new score in one transaction. Every value that Folding@Home reports is kept, so that scores can be calculated again.
+
+Up to 4 users are retrieved at the same time, which is configurable. **(changed)** After a `429`, the rest of that update continues one at a time. See
+[what was measured](#what-was-measured).
 
 Rules:
 
-- `/bonus` returns one entry for each Folding@Home team that the passkey was used on, without naming the team. Use the lowest number of finished
-  units, to be fair to the other users. No entries means 0 units.
+- `score` and `wus` are the totals for the username and passkey on every team. The entries in `teams` aren't used.
+- An answer without a `score` means that the passkey has no points yet, and counts as 0. An unknown username gives a `404`.
 - One user's failure never stops the others. Their score stays as it was, and the next update catches up, as totals are cumulative.
 - No database transaction is open during a request to Folding@Home.
 - The admin page shows when each user was last updated, and the last error.
 - Usernames and passkeys are encoded in URLs, and passkeys never appear in logs, also not as part of a URL. **(changed)** They are logged today, in one
   case as a warning.
+
+### What was measured
+
+On 2027-01-01, with public usernames and without passkeys:
+
+| Question | Result |
+| -------- | ------ |
+| Is the first answer an old one? | Not any more. In 36 comparisons for 12 users, the first and second answer were always the same. After pauses of 10 and 20 minutes, 22 of 24 first answers already had new points, and the other two users had none |
+| Are parallel requests refused? | Not in short bursts of up to 16 requests, on three endpoints. Longer series weren't tested |
+| Is there one request for many users? | No. Lists of a team's members exist, but not by passkey |
+| Is there a better endpoint? | Yes: `/user/<name>` and `/uid/<id>/totals` return points and work units together. Their points were always equal to `earned` |
+| How often do the points change? | Every few minutes, in batches |
+
+Still to check, in the step that replaces the HTTP client: the same with a real passkey, and after a pause of an hour. Work units may be counted
+differently than in `/bonus`. That doesn't change a score, as only the difference from the start of a stint counts.
+
+The API describes itself in `https://api2.foldingathome.org/openapi-spec`. It documents no limit on the number of requests.
 
 ## Hardware and PPD data
 
@@ -170,7 +189,7 @@ Hardware has a unique name (ignoring case), display name, make (AMD, Intel or NV
 | ----- | ---- |
 | Team name | Required, and unique ignoring case |
 | Folding@Home username | Required. Letters, digits, `.`, `_` and `-` |
-| Passkey | Exactly 32 letters or digits **(changed)**: longer values are accepted today |
+| Passkey | Exactly 32 hexadecimal digits **(changed)**: today any letter and longer values are accepted, which Folding@Home refuses |
 | Username and passkey | Unique together, ignoring case |
 | Display name | Required |
 | Links | Optional. An `http` or `https` URL |
@@ -226,7 +245,7 @@ REQUESTED_NOW or REQUESTED_NEXT_MONTH
 - The superuser is set in the configuration, and changing the password there takes effect at the next start. Failed logins are rate limited.
 - The `read-only` account is dropped, as no endpoint uses it.
 - Passkeys are only returned by separate admin endpoints, when the admin asks to see one.
-- Every change by an admin is written to the audit log with their name.
+- Every change by an admin is stored in an audit table, with their name, the time and what changed, and is shown on the admin page.
 
 ## Configuration
 
@@ -256,7 +275,7 @@ Stored in the database and changed by an admin on the settings page, without a r
 - **The environment variables only count at the first start**, when the database has no settings yet. After that the database is used, and changing the
   variable does nothing. If the two differ, the backend logs it at startup, so that this doesn't come as a surprise.
 - All variables are optional. Anything more detailed, such as a new category, is done on the settings page.
-- Settings are checked and saved together, or not at all. Each change is written to the audit log with the old and new value.
+- Settings are checked and saved together, or not at all. Each change is stored in the audit table with the old and new value.
 - If two admins edit the settings at once, the second one is told to reload, instead of overwriting the first.
 - The logo is a PNG or WebP of at most 1 MB, and is stored in the database. SVG is refused, as it can contain scripts.
 - The public settings are served to the UI by the API. The UI has none of its own.
@@ -292,6 +311,7 @@ categories without a code change.
 | `adjustments` | User, team, month, points, units, reason, admin and time |
 | `hourly_stats` | For each user and update: the raw total points and units, the score, **the team (changed)** and the stint. Imported rows have no stint |
 | `monthly_results` | The stored result of each month, as JSON |
+| `audit` | Changes by admins: who, when and what, without passkeys |
 | `user_changes` | The requested values, state and times. Typed columns instead of a JSON copy of the user |
 
 - Flyway owns the schema, and the jOOQ code is generated from its migrations during the Maven build. Neither the generated code nor jOOQ's JARs are in

@@ -24,7 +24,7 @@ Checked on 2027-01-01.
 
 | Service | Used for | State |
 | ------- | -------- | ----- |
-| Folding@Home (`api2.foldingathome.org`) | Points (`/user/<name>/stats`) and work units (`/bonus`) | Healthy: both respond, and the project is active |
+| Folding@Home (`api2.foldingathome.org`) | Points (`/user/<name>/stats`) and work units (`/bonus`) | Healthy. The first answer is no longer an old one, and short parallel bursts aren't refused: see "What was measured" in `docs/spec.md` |
 | LARS PPD database (`folding.lar.systems`) | Every GPU's average PPD and multiplier | **Blocked**: HTTP 403 with a Cloudflare challenge, also for the backend's own request. Only tested from the sandbox |
 
 When LARS isn't available, an admin can import the hardware from a file on the admin page: LARS's own JSON, saved with a browser, or a list of
