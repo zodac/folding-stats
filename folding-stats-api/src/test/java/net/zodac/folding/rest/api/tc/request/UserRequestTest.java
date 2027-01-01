@@ -51,10 +51,11 @@ class UserRequestTest {
         userRequest.validate();
 
         assertThat(userRequest)
-            .extracting("foldingUserName", "displayName", "passkey", "category", "profileLink", "liveStatsLink", "hardwareId", "teamId",
-                "userIsCaptain")
-            .containsExactly("user", "user", "DummyPasskey01234567890123456789", Category.AMD_GPU.toString(), "https://google.com",
-                "https://google.ie", 1, 1, true);
+            .extracting("foldingUserName", "displayName", "passkey", "category", "profileLink", "liveStatsLink")
+            .containsExactly("user", "user", "DummyPasskey01234567890123456789", "AMD_GPU", "https://google.com", "https://google.ie");
+        assertThat(userRequest)
+            .extracting("hardwareId", "teamId", "userIsCaptain")
+            .containsExactly(1, 1, true);
     }
 
     @Test
@@ -75,10 +76,11 @@ class UserRequestTest {
         userRequest.validate();
 
         assertThat(userRequest)
-            .extracting("foldingUserName", "displayName", "passkey", "category", "profileLink", "liveStatsLink", "hardwareId", "teamId",
-                "userIsCaptain")
-            .containsExactly("user", "user", "DummyPasskey01234567890123456789", Category.AMD_GPU.toString(), "https://google.com",
-                "https://google.ie", 1, 1, false);
+            .extracting("foldingUserName", "displayName", "passkey", "category", "profileLink", "liveStatsLink")
+            .containsExactly("user", "user", "DummyPasskey01234567890123456789", "AMD_GPU", "https://google.com", "https://google.ie");
+        assertThat(userRequest)
+            .extracting("hardwareId", "teamId", "userIsCaptain")
+            .containsExactly(1, 1, false);
     }
 
     @Test

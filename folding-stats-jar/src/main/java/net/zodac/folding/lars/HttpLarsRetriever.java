@@ -97,7 +97,7 @@ public final class HttpLarsRetriever implements LarsRetriever {
         final boolean isValid = StringUtils.isNotBlank(larsGpu.detailedName())
             && StringUtils.isNotBlank(larsGpu.name())
             && HardwareMake.get(larsGpu.make()) != HardwareMake.INVALID
-            && larsGpu.multiplier() > 0.0D
+            && larsGpu.multiplier() > 0.0d
             && larsGpu.ppdAverageOverall() > 0L;
 
         if (!isValid) {

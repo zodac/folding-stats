@@ -29,13 +29,13 @@ import org.jspecify.annotations.Nullable;
  * Available at the {@code folding/stats} REST endpoint.
  */
 public record TeamSummary(Team team,
-                          @Nullable String captainName, // Can be null for cases where no captain is set for a team
-                          long teamPoints,
-                          long teamMultipliedPoints,
-                          int teamUnits,
-                          int rank, // Rank in 'division', but we only have one division so no need to be more explicit with the name
-                          Collection<UserSummary> activeUsers,
-                          Collection<RetiredUserSummary> retiredUsers
+    @Nullable String captainName, // Can be null for cases where no captain is set for a team
+    long teamPoints,
+    long teamMultipliedPoints,
+    int teamUnits,
+    int rank, // Rank in 'division', but we only have one division so no need to be more explicit with the name
+    Collection<UserSummary> activeUsers,
+    Collection<RetiredUserSummary> retiredUsers
 ) implements RankableSummary {
 
     private static final int DEFAULT_TEAM_RANK = 1;
@@ -55,13 +55,13 @@ public record TeamSummary(Team team,
      * @throws IllegalArgumentException thrown if {@code team} is null
      */
     public static TeamSummary createWithPoints(final Team team,
-                                               final @Nullable String captainName,
-                                               final long teamPoints,
-                                               final long teamMultipliedPoints,
-                                               final int teamUnits,
-                                               final int rank,
-                                               final Collection<UserSummary> activeUsers,
-                                               final Collection<RetiredUserSummary> retiredUsers) {
+        final @Nullable String captainName,
+        final long teamPoints,
+        final long teamMultipliedPoints,
+        final int teamUnits,
+        final int rank,
+        final Collection<UserSummary> activeUsers,
+        final Collection<RetiredUserSummary> retiredUsers) {
         return new TeamSummary(team, captainName, teamPoints, teamMultipliedPoints, teamUnits, rank, activeUsers, retiredUsers);
     }
 
@@ -88,9 +88,9 @@ public record TeamSummary(Team team,
      * @throws IllegalArgumentException thrown if {@code team} is null
      */
     public static TeamSummary createWithDefaultRank(final Team team,
-                                                    final @Nullable String captainName,
-                                                    final Collection<UserSummary> activeUsers,
-                                                    final Collection<RetiredUserSummary> retiredUsers) {
+        final @Nullable String captainName,
+        final Collection<UserSummary> activeUsers,
+        final Collection<RetiredUserSummary> retiredUsers) {
         long teamPoints = 0L;
         long teamMultipliedPoints = 0L;
         int teamUnits = 0;

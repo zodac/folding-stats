@@ -36,9 +36,9 @@ import net.zodac.folding.api.tc.User;
  * @param units            the units
  */
 public record HistoricStats(LocalDateTime dateTime,
-                            long points,
-                            long multipliedPoints,
-                            int units
+    long points,
+    long multipliedPoints,
+    int units
 ) {
 
     private static final long DEFAULT_POINTS = 0L;

@@ -71,8 +71,8 @@ public class MonthlyResultController implements MonthlyResultEndpoint {
     @PermitAll
     @GetMapping(path = "/result/{year}/{month}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<MonthlyResult> getMonthlyResult(@PathVariable("year") final String year,
-                                                          @PathVariable("month") final String month,
-                                                          final HttpServletRequest request) {
+        @PathVariable("month") final String month,
+        final HttpServletRequest request) {
         AUDIT_LOGGER.debug("GET request received to retrieve monthly TC result at '{}'", request.getRequestURI());
 
         final MonthDetails date = DateParser.of(year, month);

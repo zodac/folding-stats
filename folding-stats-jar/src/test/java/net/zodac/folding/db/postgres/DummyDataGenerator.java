@@ -40,7 +40,7 @@ final class DummyDataGenerator {
      * @return next name for {@link Hardware}
      */
     static String nextHardwareName() {
-        return "hardware_" + hardwareCount++;
+        return "hardware_" + nextHardwareCount();
     }
 
     /**
@@ -49,7 +49,7 @@ final class DummyDataGenerator {
      * @return next name for {@link User}
      */
     static String nextUserName() {
-        return "user_" + userCount++;
+        return "user_" + nextUserCount();
     }
 
     /**
@@ -58,6 +58,24 @@ final class DummyDataGenerator {
      * @return next name for {@link Team}
      */
     static String nextTeamName() {
-        return "team_" + teamCount++;
+        return "team_" + nextTeamCount();
+    }
+
+    private static int nextHardwareCount() {
+        final int next = hardwareCount;
+        hardwareCount++;
+        return next;
+    }
+
+    private static int nextUserCount() {
+        final int next = userCount;
+        userCount++;
+        return next;
+    }
+
+    private static int nextTeamCount() {
+        final int next = teamCount;
+        teamCount++;
+        return next;
     }
 }

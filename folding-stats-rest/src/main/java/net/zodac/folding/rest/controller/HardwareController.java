@@ -136,8 +136,8 @@ public class HardwareController implements HardwareEndpoint {
     @RolesAllowed("admin")
     @PutMapping(path = "/{hardwareId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Hardware> updateById(@PathVariable("hardwareId") final int hardwareId,
-                                               @RequestBody final HardwareRequest hardwareRequest,
-                                               final HttpServletRequest request
+        @RequestBody final HardwareRequest hardwareRequest,
+        final HttpServletRequest request
     ) {
         AUDIT_LOGGER.info("PUT request for hardware received at '{}' with request {}", request.getRequestURI(), hardwareRequest);
 

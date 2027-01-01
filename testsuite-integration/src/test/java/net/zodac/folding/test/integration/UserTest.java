@@ -160,7 +160,7 @@ class UserTest {
             .as("Did not receive created object as JSON response: %s", response.body())
             .extracting("foldingUserName", "displayName", "passkey", "category", "profileLink", "liveStatsLink", "role")
             .containsExactly(userToCreate.foldingUserName(), userToCreate.displayName(), userToCreate.passkey(),
-                Category.get(userToCreate.category()), userToCreate.profileLink(), userToCreate.liveStatsLink(), Role.MEMBER);
+            Category.get(userToCreate.category()), userToCreate.profileLink(), userToCreate.liveStatsLink(), Role.MEMBER);
     }
 
     @Test
@@ -226,7 +226,7 @@ class UserTest {
             .as("Did not receive created object as JSON response: %s", response.body())
             .extracting("id", "foldingUserName", "displayName", "passkey", "category", "profileLink", "liveStatsLink", "role")
             .containsExactly(createdUser.id(), createdUser.foldingUserName(), createdUser.displayName(), updatedPasskey,
-                createdUser.category(), createdUser.profileLink(), createdUser.liveStatsLink(), createdUser.role());
+            createdUser.category(), createdUser.profileLink(), createdUser.liveStatsLink(), createdUser.role());
 
         final int allUsersAfterUpdate = UserUtils.getNumberOfUsers();
         assertThat(allUsersAfterUpdate)
@@ -444,7 +444,7 @@ class UserTest {
         assertThat(actual)
             .extracting("id", "foldingUserName", "displayName", "category", "profileLink", "liveStatsLink", "role")
             .containsExactly(createdUser.id(), createdUser.foldingUserName(), createdUser.displayName(), createdUser.category(),
-                createdUser.profileLink(), createdUser.liveStatsLink(), createdUser.role());
+            createdUser.profileLink(), createdUser.liveStatsLink(), createdUser.role());
         PasskeyChecker.assertPasskeyIsHidden(actual.passkey());
     }
 
@@ -924,14 +924,14 @@ class UserTest {
     }
 
     private static UserRequest generateUserRequest(final String foldingUserName,
-                                                   final String displayName,
-                                                   final String passkey,
-                                                   final Category category,
-                                                   final @Nullable String profileLink,
-                                                   final @Nullable String liveStatsLink,
-                                                   final int hardwareId,
-                                                   final int teamId,
-                                                   final boolean isCaptain) {
+        final String displayName,
+        final String passkey,
+        final Category category,
+        final @Nullable String profileLink,
+        final @Nullable String liveStatsLink,
+        final int hardwareId,
+        final int teamId,
+        final boolean isCaptain) {
         return new UserRequest(
             foldingUserName,
             displayName,

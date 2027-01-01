@@ -67,8 +67,8 @@ class UserTest {
     void testCreate_noId() {
         final User user =
             User.create(User.EMPTY_USER_ID, "user", "user", DUMMY_PASSKEY, Category.AMD_GPU, "", VALID_LIVE_STATS_LINK, createHardware(),
-                createTeam(),
-                Role.CAPTAIN);
+            createTeam(),
+            Role.CAPTAIN);
 
         assertThat(user.id())
             .isEqualTo(User.EMPTY_USER_ID);
@@ -87,7 +87,7 @@ class UserTest {
     void testCreate_profileLinkNull() {
         final User user =
             User.create(1, "user", "user", DUMMY_PASSKEY, Category.AMD_GPU, null, VALID_LIVE_STATS_LINK, createHardware(), createTeam(),
-                Role.CAPTAIN);
+            Role.CAPTAIN);
 
         assertThat(user.profileLink())
             .isNull();
@@ -115,7 +115,7 @@ class UserTest {
     void testRemoveCaptaincy() {
         final User user =
             User.create(1, "user", "user", DUMMY_PASSKEY, Category.AMD_GPU, VALID_PROFILE_LINK, VALID_LIVE_STATS_LINK, createHardware(), createTeam(),
-                Role.CAPTAIN);
+            Role.CAPTAIN);
 
         final User updatedUser = User.removeCaptaincyFromUser(user);
         assertThat(updatedUser.role())
@@ -130,7 +130,7 @@ class UserTest {
     void testHidePasskey() {
         final User user =
             User.create(1, "user", "user", DUMMY_PASSKEY, Category.AMD_GPU, VALID_PROFILE_LINK, VALID_LIVE_STATS_LINK, createHardware(), createTeam(),
-                Role.CAPTAIN);
+            Role.CAPTAIN);
 
         assertThat(user.passkey())
             .isEqualTo(DUMMY_PASSKEY);
@@ -148,7 +148,7 @@ class UserTest {
     void testHidePasskey_lessThan8Chars() {
         final User user =
             User.create(1, "user", "user", "1234", Category.AMD_GPU, VALID_PROFILE_LINK, VALID_LIVE_STATS_LINK, createHardware(), createTeam(),
-                Role.CAPTAIN);
+            Role.CAPTAIN);
 
         assertThat(user.passkey())
             .isEqualTo("1234");
@@ -162,7 +162,7 @@ class UserTest {
     void testIsEqualRequest_valid() {
         final User user =
             User.create(1, "user", "user", DUMMY_PASSKEY, Category.AMD_GPU, VALID_PROFILE_LINK, VALID_LIVE_STATS_LINK, createHardware(), createTeam(),
-                Role.CAPTAIN);
+            Role.CAPTAIN);
         final UserRequest userRequest = new UserRequest(
             "user",
             "user",
@@ -183,7 +183,7 @@ class UserTest {
     void testIsEqualRequest_invalid() {
         final User user =
             User.create(1, "user", "user", DUMMY_PASSKEY, Category.AMD_GPU, VALID_PROFILE_LINK, VALID_LIVE_STATS_LINK, createHardware(), createTeam(),
-                Role.CAPTAIN);
+            Role.CAPTAIN);
         final UserRequest userRequest = new UserRequest(
             "user",
             "user",
@@ -201,7 +201,7 @@ class UserTest {
     }
 
     private static Hardware createHardware() {
-        return Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0D, 1L);
+        return Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0d, 1L);
     }
 
     private static Team createTeam() {

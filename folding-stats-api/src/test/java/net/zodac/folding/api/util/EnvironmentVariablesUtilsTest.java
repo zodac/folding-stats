@@ -185,6 +185,8 @@ class EnvironmentVariablesUtilsTest {
     }
 
     private static String getSystemPropertyName() {
-        return "property_" + systemPropertyNameIncrementer++;
+        final String systemPropertyName = "property_" + systemPropertyNameIncrementer;
+        systemPropertyNameIncrementer++;
+        return systemPropertyName;
     }
 }

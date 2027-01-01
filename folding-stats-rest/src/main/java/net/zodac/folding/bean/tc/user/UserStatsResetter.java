@@ -48,8 +48,8 @@ public class UserStatsResetter {
      */
     @Autowired
     public UserStatsResetter(final FoldingRepository foldingRepository,
-                             final StatsRepository statsRepository,
-                             final UserStatsParser userStatsParser) {
+        final StatsRepository statsRepository,
+        final UserStatsParser userStatsParser) {
         this.foldingRepository = foldingRepository;
         this.statsRepository = statsRepository;
         this.userStatsParser = userStatsParser;

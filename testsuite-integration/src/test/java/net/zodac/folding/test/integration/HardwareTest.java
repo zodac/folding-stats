@@ -273,7 +273,7 @@ class HardwareTest {
             hardwareName,
             HardwareMake.NVIDIA,
             HardwareType.GPU,
-            -1.00D,
+            -1.00d,
             1L
         );
         final HttpResponse<String> response = HARDWARE_REQUEST_SENDER.create(hardwareRequest, ADMIN_USER.userName(), ADMIN_USER.password());
@@ -582,10 +582,10 @@ class HardwareTest {
     }
 
     private static HardwareRequest generateHardwareRequest(final String hardwareName,
-                                                           final HardwareMake hardwareMake,
-                                                           final HardwareType hardwareType,
-                                                           final double multiplier,
-                                                           final long averagePpd
+        final HardwareMake hardwareMake,
+        final HardwareType hardwareType,
+        final double multiplier,
+        final long averagePpd
     ) {
         return new HardwareRequest(
             hardwareName,

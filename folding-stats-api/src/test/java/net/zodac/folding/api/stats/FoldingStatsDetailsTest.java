@@ -54,7 +54,7 @@ class FoldingStatsDetailsTest {
 
     private static User createUser() {
         final Hardware hardware = Hardware.create(Hardware.EMPTY_HARDWARE_ID, "hardwareName", "displayName", HardwareMake.AMD,
-            HardwareType.GPU, 1.0D, 1L);
+            HardwareType.GPU, 1.0d, 1L);
         final Team team = Team.create(Team.EMPTY_TEAM_ID, "team", "", "");
         return User.create(User.EMPTY_USER_ID, "foldingUserName", "displayName", "passkey",
             Category.AMD_GPU, "", "", hardware, team, Role.CAPTAIN);

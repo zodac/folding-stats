@@ -135,8 +135,8 @@ public class TeamController implements TeamEndpoint {
     @RolesAllowed("admin")
     @PutMapping(path = "/{teamId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Team> updateById(@PathVariable("teamId") final int teamId,
-                                           @RequestBody final TeamRequest teamRequest,
-                                           final HttpServletRequest request) {
+        @RequestBody final TeamRequest teamRequest,
+        final HttpServletRequest request) {
         AUDIT_LOGGER.info("PUT request for team received at '{}' with request {}", request.getRequestURI(), teamRequest);
 
         final Team existingTeam = foldingRepository.getTeam(teamId);

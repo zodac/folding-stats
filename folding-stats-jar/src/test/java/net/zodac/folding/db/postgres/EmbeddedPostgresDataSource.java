@@ -77,7 +77,7 @@ final class EmbeddedPostgresDataSource {
                 .toList();
 
             try (final Connection connection = dataSource.getConnection();
-                 final Statement statement = connection.createStatement()) {
+                final Statement statement = connection.createStatement()) {
                 for (final String createStatement : createStatements) {
                     statement.execute(createStatement);
                 }

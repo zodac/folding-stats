@@ -86,7 +86,7 @@ public final class DummyDataGenerator {
             hardwareName,
             HardwareMake.NVIDIA.toString(),
             HardwareType.GPU.toString(),
-            1.00D,
+            1.00d,
             1L
         );
     }
@@ -107,7 +107,7 @@ public final class DummyDataGenerator {
             hardwareName,
             hardwareMake.toString(),
             hardwareType.toString(),
-            1.00D,
+            1.00d,
             1L
         );
     }
@@ -326,11 +326,11 @@ public final class DummyDataGenerator {
     }
 
     private static UserRequest generateUserRequest(final String userName,
-                                                   final Category category,
-                                                   final @Nullable String liveStatsLink,
-                                                   final int hardwareId,
-                                                   final int teamId,
-                                                   final boolean isCaptain) {
+        final Category category,
+        final @Nullable String liveStatsLink,
+        final int hardwareId,
+        final int teamId,
+        final boolean isCaptain) {
         return new UserRequest(
             userName,
             userName,

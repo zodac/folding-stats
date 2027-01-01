@@ -31,7 +31,7 @@ import tools.jackson.databind.json.JsonMapper;
 public final class RestUtilConstants {
 
     /**
-     * Instance of {@link ObjectMapper} with:
+     * The {@link ObjectMapper} for JSON, which has the following settings.
      * <ul>
      *     <li>Pretty-printing enabled</li>
      *     <li>HTML escaping disabled</li>
@@ -46,7 +46,7 @@ public final class RestUtilConstants {
         .build();
 
     /**
-     * Instance of {@link HttpClient} with:
+     * The {@link HttpClient} for REST requests, which has the following settings.
      * <ul>
      *     <li>HTTP protocol of {@link HttpClient.Version#HTTP_2}</li>
      *     <li>A connection timeout of <b>10</b> {@link java.util.concurrent.TimeUnit#SECONDS}</li>

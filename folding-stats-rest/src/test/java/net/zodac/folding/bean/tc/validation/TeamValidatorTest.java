@@ -63,7 +63,7 @@ class TeamValidatorTest {
         final TeamRequest team = generateTeamRequest("existingName", "teamDescription", "https://www.google.com");
 
         final Team existingTeam = Team.create(
-            teamId++,
+            nextTeamId(),
             "anotherName",
             "teamDescription",
             "https://www.google.com"
@@ -85,7 +85,7 @@ class TeamValidatorTest {
         final TeamRequest team = generateTeamRequest("existingName", "teamDescription", "https://www.google.com");
 
         final Team existingTeam = Team.create(
-            teamId++,
+            nextTeamId(),
             "existingName",
             "teamDescription",
             "https://www.google.com"
@@ -146,7 +146,7 @@ class TeamValidatorTest {
     void whenValidatingUpdate_givenValidTeam_thenSuccessResponseIsReturned() {
         final TeamRequest team = generateTeamRequest("teamName", "teamDescription", "https://www.google.com");
         final Team existingTeam = Team.create(
-            teamId++,
+            nextTeamId(),
             "teamName",
             "teamDescription2",
             "https://www.google.com"
@@ -288,7 +288,7 @@ class TeamValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "userName",
             "userName",
             "DummyPasskey12345678901234567890",
@@ -331,7 +331,7 @@ class TeamValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "userName",
             "userName",
             "DummyPasskey12345678901234567890",
@@ -356,7 +356,7 @@ class TeamValidatorTest {
 
     private static Team generateTeam() {
         return Team.create(
-            teamId++,
+            nextTeamId(),
             "teamName",
             "teamDescription",
             "https://www.google.com"
@@ -365,17 +365,35 @@ class TeamValidatorTest {
 
     private static Hardware generateHardware() {
         return Hardware.create(
-            hardwareId++,
+            nextHardwareId(),
             "hardwareName",
             "displayName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
     }
 
     private static TeamRequest generateTeamRequest(final String teamName, final @Nullable String teamDescription, final @Nullable String forumLink) {
         return new TeamRequest(teamName, teamDescription, forumLink);
+    }
+
+    private static int nextHardwareId() {
+        final int next = hardwareId;
+        hardwareId++;
+        return next;
+    }
+
+    private static int nextTeamId() {
+        final int next = teamId;
+        teamId++;
+        return next;
+    }
+
+    private static int nextUserId() {
+        final int next = userId;
+        userId++;
+        return next;
     }
 }

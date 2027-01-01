@@ -44,9 +44,9 @@ public final class PostgresDataSource extends HikariDataSource {
      * @return the created {@link PostgresDataSource}
      */
     public static PostgresDataSource create(final String dataSourceUrl,
-                                            final String dataSourceDriver,
-                                            final String dataSourceUsername,
-                                            final String dataSourcePassword) {
+        final String dataSourceDriver,
+        final String dataSourceUsername,
+        final String dataSourcePassword) {
         final HikariConfig hikariConfig = new HikariConfig();
         hikariConfig.setJdbcUrl(dataSourceUrl);
         hikariConfig.setDriverClassName(dataSourceDriver);

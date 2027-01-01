@@ -69,7 +69,7 @@ public final class DateTimeConverterUtils {
      * @return the {@link LocalDateTime}
      */
     public static LocalDateTime getLocalDateTimeOf(final Year year, final Month month, final int day, final int hour, final int minute,
-                                                   final int second) {
+        final int second) {
         return LocalDateTime.of(year.getValue(), month.getValue(), day, hour, minute, second);
     }
 

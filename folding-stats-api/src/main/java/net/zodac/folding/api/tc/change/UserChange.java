@@ -33,11 +33,11 @@ import net.zodac.folding.api.util.DateTimeUtils;
  * @param state               the {@link UserChangeState}
  */
 public record UserChange(int id,
-                         LocalDateTime createdUtcTimestamp,
-                         LocalDateTime updatedUtcTimestamp,
-                         User previousUser,
-                         User newUser,
-                         UserChangeState state
+    LocalDateTime createdUtcTimestamp,
+    LocalDateTime updatedUtcTimestamp,
+    User previousUser,
+    User newUser,
+    UserChangeState state
 ) implements ResponsePojo {
 
     private static final int EMPTY_USER_CHANGE_ID = 0;
@@ -62,11 +62,11 @@ public record UserChange(int id,
      * @return the created {@link UserChange}
      */
     public static UserChange create(final int id,
-                                    final LocalDateTime createdUtcTimestamp,
-                                    final LocalDateTime updatedUtcTimestamp,
-                                    final User previousUser,
-                                    final User newUser,
-                                    final UserChangeState state) {
+        final LocalDateTime createdUtcTimestamp,
+        final LocalDateTime updatedUtcTimestamp,
+        final User previousUser,
+        final User newUser,
+        final UserChangeState state) {
         return new UserChange(id, createdUtcTimestamp.withNano(0), updatedUtcTimestamp.withNano(0), previousUser, newUser, state);
     }
 

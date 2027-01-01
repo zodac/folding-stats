@@ -87,10 +87,10 @@ public class TeamCompetitionStatsController implements TeamCompetitionStatsEndpo
      */
     @Autowired
     public TeamCompetitionStatsController(final FoldingRepository foldingRepository,
-                                          final LeaderboardStatsGenerator leaderboardStatsGenerator,
-                                          final StatsRepository statsRepository,
-                                          final UserStatsParser userStatsParser,
-                                          final UserStatsResetter userStatsResetter) {
+        final LeaderboardStatsGenerator leaderboardStatsGenerator,
+        final StatsRepository statsRepository,
+        final UserStatsParser userStatsParser,
+        final UserStatsResetter userStatsResetter) {
         this.foldingRepository = foldingRepository;
         this.leaderboardStatsGenerator = leaderboardStatsGenerator;
         this.statsRepository = statsRepository;
@@ -147,8 +147,8 @@ public class TeamCompetitionStatsController implements TeamCompetitionStatsEndpo
     @RolesAllowed("admin")
     @PatchMapping(path = "/users/{userId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Void> updateUserWithOffset(@PathVariable("userId") final int userId,
-                                                     @RequestBody final OffsetTcStatsRequest offsetTcStatsRequest,
-                                                     final HttpServletRequest request) {
+        @RequestBody final OffsetTcStatsRequest offsetTcStatsRequest,
+        final HttpServletRequest request) {
         AUDIT_LOGGER.info("PATCH request to offset user stats received at '{}' with request {}", request.getRequestURI(), offsetTcStatsRequest);
 
         final User user = foldingRepository.getUserWithPasskey(userId);

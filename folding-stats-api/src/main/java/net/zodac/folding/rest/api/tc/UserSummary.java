@@ -24,10 +24,10 @@ import net.zodac.folding.api.tc.User;
  * Summary of the stats of an active {@link User} in the {@code Team Competition}.
  */
 public record UserSummary(User user,
-                          long points,
-                          long multipliedPoints,
-                          int units,
-                          int rankInTeam
+    long points,
+    long multipliedPoints,
+    int units,
+    int rankInTeam
 ) implements RankableSummary {
 
     private static final int DEFAULT_RANK = 1;

@@ -66,7 +66,7 @@ public class StubbedUnitsEndpoint {
      */
     @GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Collection<UnitsResponse>> getUserUnits(@RequestParam("user") final String foldingUserName,
-                                                                  @RequestParam("passkey") final String passkey) {
+        @RequestParam("passkey") final String passkey) {
         LOGGER.debug("Getting units for '{}:{}'", foldingUserName, passkey);
         return ResponseEntity
             .ok()
@@ -90,8 +90,8 @@ public class StubbedUnitsEndpoint {
      */
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Void> updateUserUnits(@RequestParam("user") final String foldingUserName,
-                                                @RequestParam("passkey") final String passkey,
-                                                @RequestParam("units") final int units) {
+        @RequestParam("passkey") final String passkey,
+        @RequestParam("units") final int units) {
         LOGGER.debug("Adding {} units for '{}:{}'", units, foldingUserName, passkey);
         final String key = foldingUserName + passkey;
 

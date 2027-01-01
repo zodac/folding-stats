@@ -56,7 +56,7 @@ public class InitialisationConfiguration {
     }
 
     /**
-     * On system startup, we execute the following actions to initialise the system for requests:
+     * On system startup, we execute the following actions to initialise the system for requests.
      * <ol>
      *     <li>Initialise the {@link Hardware}, {@link User}, {@link Team},
      *     {@link OffsetTcStats} and initial {@link UserStats} caches</li>

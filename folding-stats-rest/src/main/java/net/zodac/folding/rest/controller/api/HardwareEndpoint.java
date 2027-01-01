@@ -110,20 +110,18 @@ public interface HardwareEndpoint {
     @RequestBody(
         description = "The new hardware to be created",
         required = true,
-        content = @Content(
-            schema = @Schema(implementation = HardwareRequest.class),
-            examples = @ExampleObject(
-                name = "An example request to create a hardware, with all required fields",
-                value = """
-                    {
-                      "hardwareName": "Hardware1",
-                      "displayName": "Hardware1",
-                      "hardwareMake": "NVIDIA",
-                      "hardwareType": "GPU",
-                      "multiplier": 21.33,
-                      "averagePpd": 1
-                    }"""
-            ))
+        content = @Content(schema = @Schema(implementation = HardwareRequest.class), examples = @ExampleObject(
+        name = "An example request to create a hardware, with all required fields",
+        value = """
+        {
+          "hardwareName": "Hardware1",
+          "displayName": "Hardware1",
+          "hardwareMake": "NVIDIA",
+          "hardwareType": "GPU",
+          "multiplier": 21.33,
+          "averagePpd": 1
+        }\
+        """))
     )
     ResponseEntity<Hardware> create(HardwareRequest hardwareRequest, HttpServletRequest request);
 
@@ -320,20 +318,18 @@ public interface HardwareEndpoint {
     @RequestBody(
         description = "The new hardware to be updated",
         required = true,
-        content = @Content(
-            schema = @Schema(implementation = HardwareRequest.class),
-            examples = @ExampleObject(
-                name = "An example request to update a hardware, with all required fields",
-                value = """
-                    {
-                      "hardwareName": "Hardware1",
-                      "displayName": "Hardware1 (Updated)",
-                      "hardwareMake": "NVIDIA",
-                      "hardwareType": "GPU",
-                      "multiplier": 15.33,
-                      "averagePpd": 1
-                    }"""
-            ))
+        content = @Content(schema = @Schema(implementation = HardwareRequest.class), examples = @ExampleObject(
+        name = "An example request to update a hardware, with all required fields",
+        value = """
+        {
+          "hardwareName": "Hardware1",
+          "displayName": "Hardware1 (Updated)",
+          "hardwareMake": "NVIDIA",
+          "hardwareType": "GPU",
+          "multiplier": 15.33,
+          "averagePpd": 1
+        }\
+        """))
     )
     @Parameter(name = "hardwareId", description = "The ID of the hardware to be updated")
     ResponseEntity<Hardware> updateById(int hardwareId, HardwareRequest hardwareRequest, HttpServletRequest request);

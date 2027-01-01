@@ -50,7 +50,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -70,17 +70,17 @@ class HardwareValidatorTest {
             "existingName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
         final Hardware existingHardware = Hardware.create(
-            hardwareId++,
+            nextHardwareId(),
             "anotherName",
             "displayName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -101,17 +101,17 @@ class HardwareValidatorTest {
             "existingName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
         final Hardware existingHardware = Hardware.create(
-            hardwareId++,
+            nextHardwareId(),
             "existingName",
             "displayName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -133,7 +133,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.INVALID,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -151,7 +151,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.INVALID,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -169,7 +169,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            -1.00D,
+            -1.00d,
             1L
         );
 
@@ -187,7 +187,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             -1L
         );
 
@@ -205,7 +205,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.INVALID,
             HardwareType.INVALID,
-            -1.00D,
+            -1.00d,
             -1L
         );
 
@@ -213,13 +213,12 @@ class HardwareValidatorTest {
 
         final HardwareValidator hardwareValidator = new HardwareValidator(foldingRepository);
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> hardwareValidator.create(hardware));
-        assertThat(e.getValidationFailure().errors())
-            .containsOnly(
-                "Field 'hardwareMake' must be one of: [AMD, INTEL, NVIDIA]",
-                "Field 'hardwareType' must be one of: [CPU, GPU]",
-                "Field 'multiplier' must be 1.00 or higher",
-                "Field 'averagePpd' must be 1 or higher"
-            );
+        assertThat(e.getValidationFailure().errors()).containsOnly(
+            "Field 'hardwareMake' must be one of: [AMD, INTEL, NVIDIA]",
+            "Field 'hardwareType' must be one of: [CPU, GPU]",
+            "Field 'multiplier' must be 1.00 or higher",
+            "Field 'averagePpd' must be 1 or higher"
+        );
     }
 
     @Test
@@ -228,7 +227,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            2.00D,
+            2.00d,
             1L
         );
 
@@ -250,7 +249,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -260,7 +259,7 @@ class HardwareValidatorTest {
             "displayName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -270,7 +269,7 @@ class HardwareValidatorTest {
             "displayName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -292,7 +291,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -302,7 +301,7 @@ class HardwareValidatorTest {
             "displayName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -312,7 +311,7 @@ class HardwareValidatorTest {
             "displayName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -333,7 +332,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.INVALID,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -353,7 +352,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.INVALID,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -373,7 +372,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            -1.00D,
+            -1.00d,
             1L
         );
 
@@ -393,7 +392,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             -1L
         );
 
@@ -413,7 +412,7 @@ class HardwareValidatorTest {
             "hardwareName",
             HardwareMake.INVALID,
             HardwareType.INVALID,
-            -1.00D,
+            -1.00d,
             -1L
         );
 
@@ -423,13 +422,12 @@ class HardwareValidatorTest {
 
         final HardwareValidator hardwareValidator = new HardwareValidator(foldingRepository);
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> hardwareValidator.update(hardware, existingHardware));
-        assertThat(e.getValidationFailure().errors())
-            .containsOnly(
-                "Field 'hardwareMake' must be one of: [AMD, INTEL, NVIDIA]",
-                "Field 'hardwareType' must be one of: [CPU, GPU]",
-                "Field 'multiplier' must be 1.00 or higher",
-                "Field 'averagePpd' must be 1 or higher"
-            );
+        assertThat(e.getValidationFailure().errors()).containsOnly(
+            "Field 'hardwareMake' must be one of: [AMD, INTEL, NVIDIA]",
+            "Field 'hardwareType' must be one of: [CPU, GPU]",
+            "Field 'multiplier' must be 1.00 or higher",
+            "Field 'averagePpd' must be 1 or higher"
+        );
     }
 
     @Test
@@ -450,7 +448,7 @@ class HardwareValidatorTest {
         final Hardware existingHardware = generateHardware();
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "userName",
             "userName",
             "DummyPasskey12345678901234567890",
@@ -485,12 +483,12 @@ class HardwareValidatorTest {
             "displayName2",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "userName",
             "userName",
             "DummyPasskey12345678901234567890",
@@ -515,19 +513,19 @@ class HardwareValidatorTest {
 
     private static Hardware generateHardware() {
         return Hardware.create(
-            hardwareId++,
+            nextHardwareId(),
             "hardwareName",
             "displayName",
             HardwareMake.AMD,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
     }
 
     private static Team generateTeam() {
         return Team.create(
-            teamId++,
+            nextTeamId(),
             "teamName",
             "teamDescription",
             null
@@ -535,10 +533,28 @@ class HardwareValidatorTest {
     }
 
     private static HardwareRequest generateHardwareRequest(final String hardwareName,
-                                                           final HardwareMake hardwareMake,
-                                                           final HardwareType hardwareType,
-                                                           final double multiplier,
-                                                           final long averagePpd) {
+        final HardwareMake hardwareMake,
+        final HardwareType hardwareType,
+        final double multiplier,
+        final long averagePpd) {
         return new HardwareRequest(hardwareName, "displayName", hardwareMake.toString(), hardwareType.toString(), multiplier, averagePpd);
+    }
+
+    private static int nextHardwareId() {
+        final int next = hardwareId;
+        hardwareId++;
+        return next;
+    }
+
+    private static int nextTeamId() {
+        final int next = teamId;
+        teamId++;
+        return next;
+    }
+
+    private static int nextUserId() {
+        final int next = userId;
+        userId++;
+        return next;
     }
 }

@@ -402,7 +402,7 @@ class TeamCompetitionStatsTest {
     @Test
     void whenTeamExistsWithOneUser_andUserHasHardwareMultiplier_thenUserPointsAreMultipliedCorrectly_andUserUnitsAreNotImpacted()
         throws FoldingRestException {
-        final double hardwareMultiplier = 2.00D;
+        final double hardwareMultiplier = 2.00d;
         final int hardwareId = HardwareUtils.create(generateHardwareWithMultiplier(hardwareMultiplier)).id();
         final Team team = TeamUtils.create(generateTeam());
 
@@ -463,7 +463,7 @@ class TeamCompetitionStatsTest {
             createdHardware.displayName(),
             createdHardware.hardwareMake().toString(),
             createdHardware.hardwareType().toString(),
-            2.00D,
+            2.00d,
             createdHardware.averagePpd()
         );
 
@@ -512,7 +512,7 @@ class TeamCompetitionStatsTest {
             .isEqualTo(firstPoints);
 
         // Update the user with a new hardware with a multiplier
-        final HardwareRequest hardwareWithMultiplier = generateHardwareWithMultiplier(2.00D);
+        final HardwareRequest hardwareWithMultiplier = generateHardwareWithMultiplier(2.00d);
         final int hardwareWithMultiplierId = HardwareUtils.create(hardwareWithMultiplier).id();
         final UserRequest userUpdatedWithMultiplier = new UserRequest(
             user.foldingUserName(),
@@ -1021,7 +1021,7 @@ class TeamCompetitionStatsTest {
     @Test
     void whenChangingHardwareMultiplier_givenUserIsUsingHardware_andUserHasAnOffsetApplied_andAnotherOffsetIsAdded_thenInitialOffsetShouldBeIgnored()
         throws FoldingRestException {
-        final Hardware hardware = HardwareUtils.create(generateHardwareWithMultiplier(1.00D));
+        final Hardware hardware = HardwareUtils.create(generateHardwareWithMultiplier(1.00d));
         final Team team = TeamUtils.create(generateTeam());
         final User user = UserUtils.create(generateUserWithHardwareIdAndTeamId(hardware.id(), team.id()));
 
@@ -1049,7 +1049,7 @@ class TeamCompetitionStatsTest {
             .isEqualTo(firstPoints + firstOffsetPoints);
 
         // Update hardware, should clear all offsets from the user
-        final double newMultiplier = 2.00D;
+        final double newMultiplier = 2.00d;
         final HardwareRequest updatedHardware = new HardwareRequest(
             hardware.hardwareName(),
             hardware.displayName(),

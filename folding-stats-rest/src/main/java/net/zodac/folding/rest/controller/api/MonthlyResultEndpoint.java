@@ -41,8 +41,8 @@ public interface MonthlyResultEndpoint {
      * @return {@link Responses#ok(Object)} with the {@link MonthlyResult}
      */
     ResponseEntity<MonthlyResult> getMonthlyResult(@PathVariable("year") String year,
-                                                   @PathVariable("month") String month,
-                                                   HttpServletRequest request);
+        @PathVariable("month") String month,
+        HttpServletRequest request);
 
     /**
      * {@link PostMapping} request that performs a manual save of the current {@link MonthlyResult}.

@@ -37,8 +37,8 @@ import net.zodac.folding.rest.api.tc.leaderboard.UserCategoryLeaderboardEntry;
  * @param utcTimestamp            the {@link java.time.ZoneOffset#UTC} {@link LocalDateTime} for the {@link MonthlyResult}
  */
 public record MonthlyResult(List<TeamLeaderboardEntry> teamLeaderboard,
-                            Map<Category, List<UserCategoryLeaderboardEntry>> userCategoryLeaderboard,
-                            LocalDateTime utcTimestamp
+    Map<Category, List<UserCategoryLeaderboardEntry>> userCategoryLeaderboard,
+    LocalDateTime utcTimestamp
 ) {
 
     private static final DateTimeUtils DATE_TIME_UTILS = DateTimeUtils.create();
@@ -52,8 +52,8 @@ public record MonthlyResult(List<TeamLeaderboardEntry> teamLeaderboard,
      * @return the created {@link MonthlyResult}
      */
     public static MonthlyResult create(final List<TeamLeaderboardEntry> teamLeaderboard,
-                                       final Map<Category, List<UserCategoryLeaderboardEntry>> userCategoryLeaderboard,
-                                       final LocalDateTime utcTimestamp) {
+        final Map<Category, List<UserCategoryLeaderboardEntry>> userCategoryLeaderboard,
+        final LocalDateTime utcTimestamp) {
         return new MonthlyResult(teamLeaderboard, userCategoryLeaderboard, utcTimestamp);
     }
 
@@ -68,7 +68,7 @@ public record MonthlyResult(List<TeamLeaderboardEntry> teamLeaderboard,
      * @return the created {@link MonthlyResult}
      */
     public static MonthlyResult createWithCurrentDateTime(final List<TeamLeaderboardEntry> teamLeaderboard,
-                                                          final Map<Category, List<UserCategoryLeaderboardEntry>> userCategoryLeaderboard) {
+        final Map<Category, List<UserCategoryLeaderboardEntry>> userCategoryLeaderboard) {
         return create(teamLeaderboard, userCategoryLeaderboard, DATE_TIME_UTILS.currentUtcLocalDateTime());
     }
 

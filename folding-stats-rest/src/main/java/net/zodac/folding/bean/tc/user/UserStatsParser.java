@@ -58,8 +58,8 @@ public class UserStatsParser {
      */
     @Autowired
     public UserStatsParser(final FoldingStatsRetriever foldingStatsRetriever,
-                           final StatsRepository statsRepository,
-                           final UserTcStatsCalculator userTcStatsCalculator) {
+        final StatsRepository statsRepository,
+        final UserTcStatsCalculator userTcStatsCalculator) {
         this.foldingStatsRetriever = foldingStatsRetriever;
         this.statsRepository = statsRepository;
         this.userTcStatsCalculator = userTcStatsCalculator;

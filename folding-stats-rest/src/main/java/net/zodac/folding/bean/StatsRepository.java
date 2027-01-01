@@ -45,7 +45,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
- * {@link Component} used for CRUD operations for {@code folding-stats} stats classes:
+ * {@link Component} used for CRUD operations for {@code folding-stats} stats classes.
  * <ul>
  *     <li>{@link AllTeamsSummary}</li>
  *     <li>{@link HistoricStats}</li>

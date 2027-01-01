@@ -87,7 +87,7 @@ class TeamLeaderboardEntryTest {
     }
 
     private static User createUser() {
-        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0D, 1L);
+        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0d, 1L);
         final Team team = Team.create(1, "team", "teamDescription", "https://google.com");
 
         return User.create(1, "user", "user", "passkey", Category.AMD_GPU, "", "", hardware, team, Role.CAPTAIN);

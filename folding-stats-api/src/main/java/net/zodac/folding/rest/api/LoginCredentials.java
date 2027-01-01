@@ -33,17 +33,14 @@ import net.zodac.folding.api.util.EncodingUtils;
 @Schema(name = "LoginCredentials",
     description = "The JSON representation of the login credentials for the /admin endpoint",
     example = """
-        {
-            "encodedUserNameAndPassword": "Basic dXNlcm5hbWU6cGFzc3dvcmQ="
-        }"""
+    {
+        "encodedUserNameAndPassword": "Basic dXNlcm5hbWU6cGFzc3dvcmQ="
+    }\
+    """
 )
 public record LoginCredentials(
-    @Schema(
-        description = "The Base64-encoded username/password",
-        example = "Basic dXNlcm5hbWU6cGFzc3dvcmQ=",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_ONLY
-    )
+    @Schema(description = "The Base64-encoded username/password", example = "Basic dXNlcm5hbWU6cGFzc3dvcmQ=",
+    requiredMode = Schema.RequiredMode.REQUIRED, accessMode = Schema.AccessMode.READ_ONLY)
     String encodedUserNameAndPassword
 ) {
 

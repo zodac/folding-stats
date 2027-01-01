@@ -324,7 +324,7 @@ class UserChangeTest {
 
         final HttpResponse<String> response =
             USER_CHANGE_REQUEST_SENDER.getAllWithPasskeys(List.of(UserChangeState.REJECTED, UserChangeState.APPROVED_NEXT_MONTH),
-                ADMIN_USER.userName(), ADMIN_USER.password());
+            ADMIN_USER.userName(), ADMIN_USER.password());
         assertThat(response.statusCode())
             .as("Did not receive a 200_OK HTTP response: %s", response.body())
             .isEqualTo(HttpURLConnection.HTTP_OK);

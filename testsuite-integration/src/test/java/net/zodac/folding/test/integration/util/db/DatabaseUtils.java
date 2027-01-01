@@ -58,7 +58,7 @@ public final class DatabaseUtils {
             final String truncateQuery = String.format("TRUNCATE TABLE %s;", tableName);
 
             try (final Connection connection = DriverManager.getConnection(JDBC_CONNECTION_URL, JDBC_CONNECTION_PROPERTIES);
-                 final PreparedStatement preparedStatement = connection.prepareStatement(truncateQuery)) {
+                final PreparedStatement preparedStatement = connection.prepareStatement(truncateQuery)) {
                 preparedStatement.execute();
             } catch (final SQLException e) {
                 throw new AssertionError(String.format("Error truncating table: '%s'", tableName), e);
@@ -76,7 +76,7 @@ public final class DatabaseUtils {
             final String truncateQuery = String.format("TRUNCATE TABLE %s RESTART IDENTITY CASCADE;", tableName);
 
             try (final Connection connection = DriverManager.getConnection(JDBC_CONNECTION_URL, JDBC_CONNECTION_PROPERTIES);
-                 final PreparedStatement preparedStatement = connection.prepareStatement(truncateQuery)) {
+                final PreparedStatement preparedStatement = connection.prepareStatement(truncateQuery)) {
                 preparedStatement.execute();
             } catch (final PSQLException e) {
                 if (e.getCause() instanceof ConnectException) {
@@ -100,7 +100,7 @@ public final class DatabaseUtils {
             Arrays.stream(stats).map(DummyStats::toString).collect(Collectors.joining(",")));
 
         try (final Connection connection = DriverManager.getConnection(JDBC_CONNECTION_URL, JDBC_CONNECTION_PROPERTIES);
-             final PreparedStatement preparedStatement = connection.prepareStatement(insertStatement)) {
+            final PreparedStatement preparedStatement = connection.prepareStatement(insertStatement)) {
             preparedStatement.execute();
         } catch (final SQLException e) {
             throw new AssertionError(String.format("Error inserting TC stats: '%s'", insertStatement), e);

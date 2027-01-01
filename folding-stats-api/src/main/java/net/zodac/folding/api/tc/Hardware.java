@@ -51,15 +51,16 @@ import net.zodac.folding.rest.api.tc.request.HardwareRequest;
 @Schema(name = "Hardware",
     description = "The JSON representation of a Hardware object",
     example = """
-        {
-          "id": 1,
-          "hardwareName": "GA106 [GeForce RTX 3060]",
-          "displayName": "GeForce RTX 3060",
-          "hardwareMake": "NVIDIA",
-          "hardwareType": "GPU",
-          "multiplier": 10.50,
-          "averagePpd": 555
-        }"""
+    {
+      "id": 1,
+      "hardwareName": "GA106 [GeForce RTX 3060]",
+      "displayName": "GeForce RTX 3060",
+      "hardwareMake": "NVIDIA",
+      "hardwareType": "GPU",
+      "multiplier": 10.50,
+      "averagePpd": 555
+    }\
+    """
 )
 public final class Hardware implements Comparable<Hardware>, ResponsePojo {
 
@@ -140,12 +141,12 @@ public final class Hardware implements Comparable<Hardware>, ResponsePojo {
      * @return the created {@link Hardware}
      */
     public static Hardware create(final int id,
-                                  final String hardwareName,
-                                  final String displayName,
-                                  final HardwareMake hardwareMake,
-                                  final HardwareType hardwareType,
-                                  final double multiplier,
-                                  final long averagePpd) {
+        final String hardwareName,
+        final String displayName,
+        final HardwareMake hardwareMake,
+        final HardwareType hardwareType,
+        final double multiplier,
+        final long averagePpd) {
         final String unescapedHardwareName = StringUtils.unescapeHtml(hardwareName);
         return new Hardware(id, unescapedHardwareName, displayName, hardwareMake, hardwareType, multiplier, averagePpd);
     }

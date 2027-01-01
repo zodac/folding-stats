@@ -29,7 +29,7 @@ class HardwareTest {
 
     @Test
     void testCreate() {
-        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0D, 1L);
+        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0d, 1L);
 
         assertThat(hardware.id())
             .isEqualTo(1);
@@ -42,14 +42,14 @@ class HardwareTest {
         assertThat(hardware.hardwareType())
             .isEqualTo(HardwareType.GPU);
         assertThat(hardware.multiplier())
-            .isEqualTo(1.0D);
+            .isEqualTo(1.0d);
         assertThat(hardware.averagePpd())
             .isEqualTo(1L);
     }
 
     @Test
     void testCreate_noId() {
-        final Hardware hardware = Hardware.create(Hardware.EMPTY_HARDWARE_ID, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0D, 1L);
+        final Hardware hardware = Hardware.create(Hardware.EMPTY_HARDWARE_ID, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0d, 1L);
 
         assertThat(hardware.id())
             .isEqualTo(Hardware.EMPTY_HARDWARE_ID);
@@ -57,13 +57,13 @@ class HardwareTest {
 
     @Test
     void testIsEqualRequest_valid() {
-        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0D, 1L);
+        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0d, 1L);
         final HardwareRequest hardwareRequest = new HardwareRequest(
             "hardware",
             "hardware",
             HardwareMake.AMD.toString(),
             HardwareType.GPU.toString(),
-            1.0D,
+            1.0d,
             1L
         );
 
@@ -73,13 +73,13 @@ class HardwareTest {
 
     @Test
     void testIsEqualRequest_invalid() {
-        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0D, 1L);
+        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0d, 1L);
         final HardwareRequest hardwareRequest = new HardwareRequest(
             "hardware2",
             "hardware",
             HardwareMake.AMD.toString(),
             HardwareType.GPU.toString(),
-            1.0D,
+            1.0d,
             1L
         );
 

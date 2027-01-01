@@ -74,7 +74,7 @@ class AllTeamSummaryTest {
     }
 
     private static UserSummary createUserSummary(final int units) {
-        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0D, 1L);
+        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0d, 1L);
         final Team team = Team.create(1, "team", "teamDescription", "https://google.com");
         final User user = User.create(1, "user", "user", "passkey", Category.AMD_GPU, "", "", hardware, team, Role.CAPTAIN);
 

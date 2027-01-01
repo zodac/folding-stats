@@ -35,66 +35,39 @@ import org.jspecify.annotations.Nullable;
 @Schema(name = "UserChangeRequest",
     description = "An example request to create a user change request, with all fields",
     example = """
-        {
-          "userId": 1,
-          "existingPasskey": "12345678912345678912345678912345",
-          "foldingUserName": "User1",
-          "passkey": "12345678912345678912345678912345",
-          "liveStatsLink": "https://www.google.com",
-          "hardwareId": 1,
-          "immediate": true
-        }"""
+    {
+      "userId": 1,
+      "existingPasskey": "12345678912345678912345678912345",
+      "foldingUserName": "User1",
+      "passkey": "12345678912345678912345678912345",
+      "liveStatsLink": "https://www.google.com",
+      "hardwareId": 1,
+      "immediate": true
+    }\
+    """
 )
 public record UserChangeRequest(
-    @Schema(
-        description = "The ID of the user for whom a change is being requested",
-        example = "1",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "The ID of the user for whom a change is being requested", example = "1", requiredMode = Schema.RequiredMode.REQUIRED,
+    accessMode = Schema.AccessMode.READ_WRITE)
     int userId,
-    @Schema(
-        description = "The current passkey for the user",
-        example = "12345678912345678912345678912345",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.WRITE_ONLY
-    )
+    @Schema(description = "The current passkey for the user", example = "12345678912345678912345678912345",
+    requiredMode = Schema.RequiredMode.REQUIRED, accessMode = Schema.AccessMode.WRITE_ONLY)
     String existingPasskey,
-    @Schema(
-        description = "The foldingUserName that the user will use (leave as existing value if no change is required)",
-        example = "User1",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "The foldingUserName that the user will use (leave as existing value if no change is required)", example = "User1",
+    requiredMode = Schema.RequiredMode.REQUIRED, accessMode = Schema.AccessMode.READ_WRITE)
     String foldingUserName,
-    @Schema(
-        description = "The passkey that the user will use (leave as existing value if no change is required)",
-        example = "12345678912345678912345678912345",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.WRITE_ONLY
-    )
+    @Schema(description = "The passkey that the user will use (leave as existing value if no change is required)",
+    example = "12345678912345678912345678912345", requiredMode = Schema.RequiredMode.REQUIRED, accessMode = Schema.AccessMode.WRITE_ONLY)
     String passkey,
-    @Schema(
-        description = "A link to the live stats for the user  (leave as existing value if no change is required)",
-        example = "https://www.google.com",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "A link to the live stats for the user  (leave as existing value if no change is required)",
+    example = "https://www.google.com", requiredMode = Schema.RequiredMode.REQUIRED, accessMode = Schema.AccessMode.READ_WRITE)
     @Nullable
     String liveStatsLink,
-    @Schema(
-        description = "The ID of the hardware that the user will use (leave as existing value if no change is required)",
-        example = "4",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "The ID of the hardware that the user will use (leave as existing value if no change is required)", example = "4",
+    requiredMode = Schema.RequiredMode.REQUIRED, accessMode = Schema.AccessMode.READ_WRITE)
     int hardwareId,
-    @Schema(
-        description = "Whether the change should be applied immediately, or for the next month's competition",
-        example = "true",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "Whether the change should be applied immediately, or for the next month's competition", example = "true",
+    requiredMode = Schema.RequiredMode.REQUIRED, accessMode = Schema.AccessMode.READ_WRITE)
     boolean immediate
 ) implements RequestPojo {
 
@@ -113,10 +86,10 @@ public record UserChangeRequest(
      */
     public void validate() {
         final Collection<String> failureMessages = Stream.of(
-                validateFoldingUserName(),
-                validatePasskey(),
-                validateLiveStatsLink()
-            )
+            validateFoldingUserName(),
+            validatePasskey(),
+            validateLiveStatsLink()
+        )
             .filter(s -> !s.isEmpty())
             .toList();
         if (!failureMessages.isEmpty()) {

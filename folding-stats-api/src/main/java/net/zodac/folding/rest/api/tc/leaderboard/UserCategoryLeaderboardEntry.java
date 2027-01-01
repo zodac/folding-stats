@@ -33,12 +33,12 @@ import net.zodac.folding.rest.api.tc.UserSummary;
  * @param diffToNext       the number of {@code multipliedPoints} this {@link User} is away from next highest ranked {@link User}
  */
 public record UserCategoryLeaderboardEntry(User user,
-                                           long points,
-                                           long multipliedPoints,
-                                           int units,
-                                           int rank,
-                                           long diffToLeader,
-                                           long diffToNext
+    long points,
+    long multipliedPoints,
+    int units,
+    int rank,
+    long diffToLeader,
+    long diffToNext
 ) {
 
     private static final long DEFAULT_DIFF = 0L;

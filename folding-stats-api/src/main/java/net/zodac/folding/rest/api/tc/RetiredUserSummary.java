@@ -26,11 +26,11 @@ import net.zodac.folding.api.util.StringUtils;
  * Summary of the stats of a retired {@link User} in the {@code Team Competition}.
  */
 public record RetiredUserSummary(int id,
-                                 String displayName,
-                                 long points,
-                                 long multipliedPoints,
-                                 int units,
-                                 int rankInTeam
+    String displayName,
+    long points,
+    long multipliedPoints,
+    int units,
+    int rankInTeam
 ) implements RankableSummary {
 
     private static final int DEFAULT_USER_RANK = 1;
@@ -48,11 +48,11 @@ public record RetiredUserSummary(int id,
      * @throws IllegalArgumentException thrown if {@code displayName} {@link StringUtils#isBlank(String)}
      */
     public static RetiredUserSummary create(final int id,
-                                            final String displayName,
-                                            final long points,
-                                            final long multipliedPoints,
-                                            final int units,
-                                            final int rankInTeam) {
+        final String displayName,
+        final long points,
+        final long multipliedPoints,
+        final int units,
+        final int rankInTeam) {
         if (StringUtils.isBlank(displayName)) {
             throw new IllegalArgumentException("'displayName' must not be null or blank");
         }

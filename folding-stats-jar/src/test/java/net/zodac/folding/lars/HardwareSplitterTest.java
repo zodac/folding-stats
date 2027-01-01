@@ -50,10 +50,7 @@ class HardwareSplitterTest {
 
         assertThat(names)
             .hasSize(2)
-            .contains(
-                "Test2",
-                "Test3"
-            );
+            .contains("Test2", "Test3");
     }
 
     @Test
@@ -72,24 +69,22 @@ class HardwareSplitterTest {
 
         assertThat(names)
             .hasSize(1)
-            .contains(
-                "Test1"
-            );
+            .contains("Test1");
     }
 
     @Test
     void testToUpdate() {
         final Collection<Hardware> lars = Set.of(
-            createHardwareWithMultiplier("Test1", 1.00D),
-            createHardwareWithMultiplier("Test2", 1.00D),
-            createHardwareWithMultiplier("Test3", 1.00D),
-            createHardwareWithMultiplier("Test4", 1.00D),
-            createHardwareWithMultiplier("Test4", 2.00D) // Duplicate value, should be ignored
+            createHardwareWithMultiplier("Test1", 1.00d),
+            createHardwareWithMultiplier("Test2", 1.00d),
+            createHardwareWithMultiplier("Test3", 1.00d),
+            createHardwareWithMultiplier("Test4", 1.00d),
+            createHardwareWithMultiplier("Test4", 2.00d) // Duplicate value, should be ignored
         );
         final Collection<Hardware> existing = Set.of(
-            createHardwareWithMultiplier("Test1", 2.00D),
-            createHardwareWithMultiplier("Test2", 2.00D),
-            createHardwareWithMultiplier("Test3", 1.00D)
+            createHardwareWithMultiplier("Test1", 2.00d),
+            createHardwareWithMultiplier("Test2", 2.00d),
+            createHardwareWithMultiplier("Test3", 1.00d)
         );
 
         final Map<Hardware, Hardware> toUpdate = HardwareSplitter.toUpdate(lars, existing);
@@ -97,14 +92,11 @@ class HardwareSplitterTest {
 
         assertThat(names)
             .hasSize(2)
-            .contains(
-                "Test1",
-                "Test2"
-            );
+            .contains("Test1", "Test2");
     }
 
     private static Hardware createHardware(final String hardwareName) {
-        return createHardwareWithMultiplier(hardwareName, 1.00D);
+        return createHardwareWithMultiplier(hardwareName, 1.00d);
     }
 
     private static Hardware createHardwareWithMultiplier(final String hardwareName, final double multiplier) {
@@ -112,6 +104,6 @@ class HardwareSplitterTest {
     }
 
     private static Hardware createHardwareWithAveragePpd(final String hardwareName, final long averagePpd) {
-        return Hardware.create(Hardware.EMPTY_HARDWARE_ID, hardwareName, "", HardwareMake.AMD, HardwareType.GPU, 1.00D, averagePpd);
+        return Hardware.create(Hardware.EMPTY_HARDWARE_ID, hardwareName, "", HardwareMake.AMD, HardwareType.GPU, 1.00d, averagePpd);
     }
 }

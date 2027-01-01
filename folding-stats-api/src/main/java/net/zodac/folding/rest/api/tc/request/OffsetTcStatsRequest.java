@@ -30,36 +30,25 @@ import net.zodac.folding.api.tc.stats.OffsetTcStats;
  */
 @Schema(name = "OffsetTcStatsRequest",
     description = "A JSON request to offset the stats for a user through the /stats endpoint "
-        + "(at least one of 'pointsOffset' or 'multipliedPointsOffset' must be non-zero)",
+    + "(at least one of 'pointsOffset' or 'multipliedPointsOffset' must be non-zero)",
     example = """
-        {
-          "pointsOffset": 150,
-          "multipliedPointsOffset": 1500,
-          "unitsOffset": 15
-        }"""
+    {
+      "pointsOffset": 150,
+      "multipliedPointsOffset": 1500,
+      "unitsOffset": 15
+    }\
+    """
 )
 // TODO: Replace with OffsetTcStats
 public record OffsetTcStatsRequest(
-    @Schema(
-        description = "The points offset (positive of negative) to be applied to a user's TC stats",
-        example = "150",
-        requiredMode = Schema.RequiredMode.NOT_REQUIRED,
-        accessMode = Schema.AccessMode.WRITE_ONLY
-    )
+    @Schema(description = "The points offset (positive of negative) to be applied to a user's TC stats", example = "150",
+    requiredMode = Schema.RequiredMode.NOT_REQUIRED, accessMode = Schema.AccessMode.WRITE_ONLY)
     long pointsOffset,
-    @Schema(
-        description = "The multiplied points offset (positive of negative) to be applied to a user's TC stats",
-        example = "1500",
-        requiredMode = Schema.RequiredMode.NOT_REQUIRED,
-        accessMode = Schema.AccessMode.WRITE_ONLY
-    )
+    @Schema(description = "The multiplied points offset (positive of negative) to be applied to a user's TC stats", example = "1500",
+    requiredMode = Schema.RequiredMode.NOT_REQUIRED, accessMode = Schema.AccessMode.WRITE_ONLY)
     long multipliedPointsOffset,
-    @Schema(
-        description = "The units offset (positive of negative) to be applied to a user's TC stats",
-        example = "15",
-        requiredMode = Schema.RequiredMode.NOT_REQUIRED,
-        accessMode = Schema.AccessMode.WRITE_ONLY
-    )
+    @Schema(description = "The units offset (positive of negative) to be applied to a user's TC stats", example = "15",
+    requiredMode = Schema.RequiredMode.NOT_REQUIRED, accessMode = Schema.AccessMode.WRITE_ONLY)
     int unitsOffset
 ) implements RequestPojo {
 

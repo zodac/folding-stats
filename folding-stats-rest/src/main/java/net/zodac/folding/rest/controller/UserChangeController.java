@@ -77,8 +77,8 @@ public class UserChangeController implements UserChangeEndpoint {
      */
     @Autowired
     public UserChangeController(final FoldingRepository foldingRepository,
-                                final UserChangeApplier userChangeApplier,
-                                final UserChangeValidator userChangeValidator) {
+        final UserChangeApplier userChangeApplier,
+        final UserChangeValidator userChangeValidator) {
         this.foldingRepository = foldingRepository;
         this.userChangeApplier = userChangeApplier;
         this.userChangeValidator = userChangeValidator;
@@ -89,7 +89,7 @@ public class UserChangeController implements UserChangeEndpoint {
     @WriteRequired
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<UserChange> create(@RequestBody final UserChangeRequest userChangeRequest,
-                                             final HttpServletRequest request) {
+        final HttpServletRequest request) {
         AUDIT_LOGGER.info("POST request for user change received at '{}' with request: {}", request.getRequestURI(), userChangeRequest);
 
         final UserChange validatedUserChange = userChangeValidator.validate(userChangeRequest);

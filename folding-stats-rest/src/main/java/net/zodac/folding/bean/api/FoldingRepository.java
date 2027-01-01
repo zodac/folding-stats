@@ -34,7 +34,7 @@ import net.zodac.folding.rest.exception.NotFoundException;
 import net.zodac.folding.state.ParsingStateManager;
 
 /**
- * Interface used for CRUD operations for {@code folding-stats} classes:
+ * Interface used for CRUD operations for {@code folding-stats} classes.
  * <ul>
  *     <li>{@link Hardware}</li>
  *     <li>{@link Team}</li>

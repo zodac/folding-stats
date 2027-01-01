@@ -85,9 +85,9 @@ public class TeamCompetitionScheduler {
      */
     @Autowired
     public TeamCompetitionScheduler(final LarsHardwareUpdater larsHardwareUpdater,
-                                    final UserChangeApplier userChangeApplier,
-                                    final UserStatsResetter userStatsResetter,
-                                    final UserStatsStorer userStatsStorer) {
+        final UserChangeApplier userChangeApplier,
+        final UserStatsResetter userStatsResetter,
+        final UserStatsStorer userStatsStorer) {
         this.larsHardwareUpdater = larsHardwareUpdater;
         this.userChangeApplier = userChangeApplier;
         this.userStatsResetter = userStatsResetter;

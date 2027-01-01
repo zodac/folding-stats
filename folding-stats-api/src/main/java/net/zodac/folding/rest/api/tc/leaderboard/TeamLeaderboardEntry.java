@@ -27,12 +27,12 @@ import net.zodac.folding.rest.api.tc.TeamSummary;
  * Available at the {@code folding/stats/leaderboard} REST endpoint.
  */
 public record TeamLeaderboardEntry(Team team,
-                                   long teamPoints,
-                                   long teamMultipliedPoints,
-                                   int teamUnits,
-                                   int rank,
-                                   long diffToLeader,
-                                   long diffToNext
+    long teamPoints,
+    long teamMultipliedPoints,
+    int teamUnits,
+    int rank,
+    long diffToLeader,
+    long diffToNext
 ) {
 
     private static final long DEFAULT_DIFF = 0L;

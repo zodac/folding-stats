@@ -91,7 +91,7 @@ public record UserChangeRequestSender(String requestUrl) {
      * @throws FoldingRestException thrown if an error occurs sending the {@link HttpRequest}
      */
     public HttpResponse<String> getAllWithPasskeys(final Collection<UserChangeState> userChangeStates, final String userName,
-                                                   final String password) throws FoldingRestException {
+        final String password) throws FoldingRestException {
         final String commaSeparatedStates = userChangeStates
             .stream()
             .map(UserChangeState::toString)

@@ -47,50 +47,50 @@ class MonthlyResultTest {
         final List<TeamLeaderboardEntry> teamLeaderboardEntries = new ArrayList<>();
         teamLeaderboardEntries.add(
             TeamLeaderboardEntry.create(
-                TeamSummary.createWithDefaultRank(
-                    Team.create(
-                        Team.EMPTY_TEAM_ID,
-                        "Team",
-                        "",
-                        ""
-                    ),
-                    "captain",
-                    List.of(
-                        UserSummary.createWithDefaultRank(
-                            User.create(
-                                User.EMPTY_USER_ID,
-                                "foldingUserName",
-                                "displayName",
-                                "passkey",
-                                Category.AMD_GPU,
-                                "",
-                                "",
-                                Hardware.create(
-                                    Hardware.EMPTY_HARDWARE_ID,
-                                    "hardwareName",
-                                    "displayName",
-                                    HardwareMake.AMD,
-                                    HardwareType.GPU,
-                                    1.0D,
-                                    1L
-                                ),
-                                Team.create(
-                                    Team.EMPTY_TEAM_ID,
-                                    "Team",
-                                    "",
-                                    ""
-                                ),
-                                Role.CAPTAIN
-                            ),
-                            5L,
-                            500L,
-                            1
-                        )
-                    ),
-                    List.of()
-                ),
-                0L, 0L
-            )
+            TeamSummary.createWithDefaultRank(
+            Team.create(
+            Team.EMPTY_TEAM_ID,
+            "Team",
+            "",
+            ""
+        ),
+            "captain",
+            List.of(
+            UserSummary.createWithDefaultRank(
+            User.create(
+            User.EMPTY_USER_ID,
+            "foldingUserName",
+            "displayName",
+            "passkey",
+            Category.AMD_GPU,
+            "",
+            "",
+            Hardware.create(
+            Hardware.EMPTY_HARDWARE_ID,
+            "hardwareName",
+            "displayName",
+            HardwareMake.AMD,
+            HardwareType.GPU,
+            1.0d,
+            1L
+        ),
+            Team.create(
+            Team.EMPTY_TEAM_ID,
+            "Team",
+            "",
+            ""
+        ),
+            Role.CAPTAIN
+        ),
+            5L,
+            500L,
+            1
+        )
+        ),
+            List.of()
+        ),
+            0L, 0L
+        )
         );
 
         final MonthlyResult monthlyResult = MonthlyResult.createWithCurrentDateTime(

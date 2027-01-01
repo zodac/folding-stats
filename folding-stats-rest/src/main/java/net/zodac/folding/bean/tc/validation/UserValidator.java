@@ -137,7 +137,7 @@ public class UserValidator {
      * @throws ValidationException thrown if the input fails validation
      */
     public User update(final UserRequest userRequest,
-                       final User existingUser) {
+        final User existingUser) {
         // The foldingUserName and passkey must be unique, unless replacing the same user
         final Optional<User> matchingUser = getUserWithFoldingUserNameAndPasskey(userRequest);
         if (matchingUser.isPresent() && matchingUser.get().id() != existingUser.id()) {
@@ -205,9 +205,9 @@ public class UserValidator {
     }
 
     private void validateUpdatedUserDoesNotExceedTeamLimits(final UserRequest userRequest,
-                                                            final User existingUser,
-                                                            final Team teamForUser,
-                                                            final Category category) {
+        final User existingUser,
+        final Team teamForUser,
+        final Category category) {
         final boolean userIsChangingTeams = userRequest.teamId() != existingUser.team().id();
         final Collection<User> usersOnTeam = foldingRepository.getUsersOnTeam(teamForUser);
 

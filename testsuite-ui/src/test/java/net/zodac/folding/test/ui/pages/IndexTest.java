@@ -137,11 +137,10 @@ class IndexTest {
             final WebElement mainDiv2 = mainDivs.get(1);
             assertThat(mainDiv2.getDomAttribute(Attribute.ID))
                 .isEqualTo("leaderboard_div");
-            assertThat(mainDiv2.getDomAttribute(Attribute.CLASS))
-                .contains(
-                    "collapse",
-                    "show"
-                );
+            assertThat(mainDiv2.getDomAttribute(Attribute.CLASS)).contains(
+                "collapse",
+                "show"
+            );
 
             final WebElement mainDiv3 = mainDivs.get(2);
             assertThat(mainDiv3.getDomAttribute(Attribute.ID))
@@ -191,11 +190,10 @@ class IndexTest {
             assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
                 .contains("btn-success")
                 .doesNotContain("btn-primary");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS))
-                .contains(
-                    "collapse",
-                    "show"
-                );
+            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS)).contains(
+                "collapse",
+                "show"
+            );
             assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
                 .contains("btn-primary")
                 .doesNotContain("btn-success");
@@ -255,11 +253,10 @@ class IndexTest {
             assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
                 .contains("btn-success")
                 .doesNotContain("btn-primary");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains(
-                    "collapse",
-                    "show"
-                );
+            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS)).contains(
+                "collapse",
+                "show"
+            );
             assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
                 .contains("btn-primary")
                 .doesNotContain("btn-success");
@@ -337,11 +334,10 @@ class IndexTest {
             assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
                 .contains("btn-success")
                 .doesNotContain("btn-primary");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS))
-                .contains(
-                    "collapse",
-                    "show"
-                );
+            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS)).contains(
+                "collapse",
+                "show"
+            );
             assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
                 .contains("btn-primary")
                 .doesNotContain("btn-success");
@@ -413,11 +409,10 @@ class IndexTest {
             assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
                 .contains("btn-success")
                 .doesNotContain("btn-primary");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS))
-                .contains(
-                    "collapse",
-                    "show"
-                );
+            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS)).contains(
+                "collapse",
+                "show"
+            );
 
             // Click 4th button to disable it and close its div
             viewingButtons.get(3).click();
@@ -471,11 +466,10 @@ class IndexTest {
             assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
                 .contains("btn-success")
                 .doesNotContain("btn-primary");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS))
-                .contains(
-                    "collapse",
-                    "show"
-                );
+            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS)).contains(
+                "collapse",
+                "show"
+            );
             assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
                 .contains("btn-primary")
                 .doesNotContain("btn-success");
@@ -515,11 +509,10 @@ class IndexTest {
             driver.navigate().to(FRONTEND_LINK.url());
 
             final WebElement leaderboardDiv = driver.findElement(By.id("leaderboard_div"));
-            assertThat(leaderboardDiv.getDomAttribute(Attribute.CLASS))
-                .contains(
-                    "collapse",
-                    "show"
-                );
+            assertThat(leaderboardDiv.getDomAttribute(Attribute.CLASS)).contains(
+                "collapse",
+                "show"
+            );
         });
     }
 

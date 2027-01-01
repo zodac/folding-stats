@@ -297,7 +297,7 @@ class UserValidatorTest {
         final Team otherTeam = generateTeam();
 
         final User otherUser = User.create(
-            userId++,
+            nextUserId(),
             "user1",
             "user1",
             "DummyPasskey12345678901234567891",
@@ -344,7 +344,7 @@ class UserValidatorTest {
         final Team otherTeam = generateTeam();
 
         final User otherUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -379,11 +379,10 @@ class UserValidatorTest {
 
         final UserValidator userValidator = new UserValidator(foldingRepository, new ValidFoldingStatsRetriever());
         final ConflictException e = catchThrowableOfType(ConflictException.class, () -> userValidator.create(user));
-        assertThat(e.getConflictFailure().conflictingAttributes())
-            .containsOnly(
-                "foldingUserName",
-                "passkey"
-            );
+        assertThat(e.getConflictFailure().conflictingAttributes()).containsOnly(
+            "foldingUserName",
+            "passkey"
+        );
 
         assertThat(e.getConflictFailure().conflictingObject())
             .isNotNull();
@@ -413,18 +412,18 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.create(user));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Category '%s' cannot be filled by hardware of make '%s', must be one of: %s", Category.AMD_GPU,
-                hardware.hardwareMake(), Category.AMD_GPU.supportedHardwareMakes()));
+            hardware.hardwareMake(), Category.AMD_GPU.supportedHardwareMakes()));
     }
 
     @Test
     void whenValidatingCreate_givenUserWithMisMatchingHardwareTypeAndCategory_thenFailureResponseIsReturned() {
         final Hardware hardware = Hardware.create(
-            hardwareId++,
+            nextHardwareId(),
             "hardwareName",
             "displayName",
             HardwareMake.AMD,
             HardwareType.CPU,
-            1.00D,
+            1.00d,
             1L
         );
         final Team team = generateTeam();
@@ -448,7 +447,7 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.create(user));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Category '%s' cannot be filled by hardware of type '%s', must be one of: %s", Category.AMD_GPU,
-                hardware.hardwareType(), Category.AMD_GPU.supportedHardwareTypes()));
+            hardware.hardwareType(), Category.AMD_GPU.supportedHardwareTypes()));
     }
 
     @Test
@@ -459,7 +458,7 @@ class UserValidatorTest {
             "displayName",
             HardwareMake.NVIDIA,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
         final Team team = generateTeam();
@@ -570,7 +569,7 @@ class UserValidatorTest {
         final Team team = generateTeam();
 
         final User currentCaptain = User.create(
-            userId++,
+            nextUserId(),
             "user1",
             "user1",
             "DummyPasskey12345678901234567891",
@@ -612,7 +611,7 @@ class UserValidatorTest {
         final Team team = generateTeam();
 
         final User currentCaptain = User.create(
-            userId++,
+            nextUserId(),
             "user1",
             "user1",
             "DummyPasskey12345678901234567891",
@@ -671,17 +670,17 @@ class UserValidatorTest {
         for (int i = 0; i < Category.maximumPermittedAmountForAllCategories(); i++) {
             foldingRepository.createUser(
                 User.create(
-                    userId++,
-                    "user" + i,
-                    "user" + i,
-                    "DummyPasskey12345678901234567891",
-                    Category.WILDCARD,
-                    VALID_PROFILE_LINK,
-                    VALID_LIVE_STATS_LINK,
-                    hardware,
-                    team,
-                    Role.MEMBER
-                )
+                nextUserId(),
+                "user" + i,
+                "user" + i,
+                "DummyPasskey12345678901234567891",
+                Category.WILDCARD,
+                VALID_PROFILE_LINK,
+                VALID_LIVE_STATS_LINK,
+                hardware,
+                team,
+                Role.MEMBER
+            )
             );
         }
 
@@ -689,7 +688,7 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.create(user));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Team '%1$s' has %2$s users, maximum permitted is %2$s", team.teamName(),
-                Category.maximumPermittedAmountForAllCategories()));
+            Category.maximumPermittedAmountForAllCategories()));
     }
 
     @Test
@@ -715,17 +714,17 @@ class UserValidatorTest {
         for (int i = 0; i < Category.AMD_GPU.permittedUsers(); i++) {
             foldingRepository.createUser(
                 User.create(
-                    userId++,
-                    "user" + i,
-                    "user" + i,
-                    "DummyPasskey12345678901234567891",
-                    Category.AMD_GPU,
-                    VALID_PROFILE_LINK,
-                    VALID_LIVE_STATS_LINK,
-                    hardware,
-                    team,
-                    Role.MEMBER
-                )
+                nextUserId(),
+                "user" + i,
+                "user" + i,
+                "DummyPasskey12345678901234567891",
+                Category.AMD_GPU,
+                VALID_PROFILE_LINK,
+                VALID_LIVE_STATS_LINK,
+                hardware,
+                team,
+                Role.MEMBER
+            )
             );
         }
 
@@ -760,17 +759,17 @@ class UserValidatorTest {
         for (int i = 0; i < Category.NVIDIA_GPU.permittedUsers(); i++) {
             foldingRepository.createUser(
                 User.create(
-                    userId++,
-                    "user" + i,
-                    "user" + i,
-                    "DummyPasskey12345678901234567891",
-                    Category.NVIDIA_GPU,
-                    VALID_PROFILE_LINK,
-                    VALID_LIVE_STATS_LINK,
-                    hardware,
-                    team,
-                    Role.MEMBER
-                )
+                nextUserId(),
+                "user" + i,
+                "user" + i,
+                "DummyPasskey12345678901234567891",
+                Category.NVIDIA_GPU,
+                VALID_PROFILE_LINK,
+                VALID_LIVE_STATS_LINK,
+                hardware,
+                team,
+                Role.MEMBER
+            )
             );
         }
 
@@ -778,8 +777,8 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.create(user));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(
-                String.format("Team '%1$s' already has %3$s users in category '%2$s', only %3$s permitted", team.teamName(), Category.NVIDIA_GPU,
-                    Category.NVIDIA_GPU.permittedUsers()));
+            String.format("Team '%1$s' already has %3$s users in category '%2$s', only %3$s permitted", team.teamName(), Category.NVIDIA_GPU,
+            Category.NVIDIA_GPU.permittedUsers()));
     }
 
     @Test
@@ -804,11 +803,10 @@ class UserValidatorTest {
 
         final UserValidator userValidator = new UserValidator(foldingRepository, new NoUnitsFoldingStatsRetriever());
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.create(user));
-        assertThat(e.getValidationFailure().errors())
-            .containsOnly(
-                String.format("User '%s' has 0 Work Units with passkey '%s', there must be at least one completed Work Unit before adding the user",
-                    user.displayName(), user.passkey())
-            );
+        assertThat(e.getValidationFailure().errors()).containsOnly(
+            String.format("User '%s' has 0 Work Units with passkey '%s', there must be at least one completed Work Unit before adding the user",
+            user.displayName(), user.passkey())
+        );
     }
 
     @Test
@@ -835,7 +833,7 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.create(user));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Unable to connect to 'https://www.google.com' to check stats for user '%s': Error connecting",
-                user.displayName())
+            user.displayName())
             );
     }
 
@@ -887,14 +885,13 @@ class UserValidatorTest {
 
         final UserValidator userValidator = new UserValidator(foldingRepository, new ValidFoldingStatsRetriever());
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.create(user));
-        assertThat(e.getValidationFailure().errors())
-            .containsOnly(
-                "Field 'foldingUserName' must have at least one alphanumeric character, or an underscore, period or hyphen",
-                "Field 'passkey' must be 32 characters long and include only alphanumeric characters",
-                "Field 'category' must be one of: [AMD_GPU, NVIDIA_GPU, WILDCARD]",
-                "Field 'profileLink' is not a valid link: 'invalidUrl'",
-                "Field 'liveStatsLink' is not a valid link: 'invalidUrl'"
-            );
+        assertThat(e.getValidationFailure().errors()).containsOnly(
+            "Field 'foldingUserName' must have at least one alphanumeric character, or an underscore, period or hyphen",
+            "Field 'passkey' must be 32 characters long and include only alphanumeric characters",
+            "Field 'category' must be one of: [AMD_GPU, NVIDIA_GPU, WILDCARD]",
+            "Field 'profileLink' is not a valid link: 'invalidUrl'",
+            "Field 'liveStatsLink' is not a valid link: 'invalidUrl'"
+        );
     }
 
     @Test
@@ -914,7 +911,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -956,7 +953,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -996,7 +993,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1036,7 +1033,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1076,7 +1073,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1116,7 +1113,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1158,7 +1155,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1198,7 +1195,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1240,7 +1237,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1269,7 +1266,7 @@ class UserValidatorTest {
         final Team otherTeam = generateTeam();
 
         final User otherUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1296,7 +1293,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "differentUser",
             "user",
             DUMMY_PASSKEY,
@@ -1318,11 +1315,10 @@ class UserValidatorTest {
 
         final UserValidator userValidator = new UserValidator(foldingRepository, new ValidFoldingStatsRetriever());
         final ConflictException e = catchThrowableOfType(ConflictException.class, () -> userValidator.update(user, existingUser));
-        assertThat(e.getConflictFailure().conflictingAttributes())
-            .containsOnly(
-                "foldingUserName",
-                "passkey"
-            );
+        assertThat(e.getConflictFailure().conflictingAttributes()).containsOnly(
+            "foldingUserName",
+            "passkey"
+        );
 
         assertThat(e.getConflictFailure().conflictingObject())
             .isNotNull();
@@ -1332,7 +1328,7 @@ class UserValidatorTest {
     void whenValidatingUpdate_givenUserWithFoldingUserNameAndPasskeyExists_andExistingUserIsTheOneBeingUpdated_thenSuccessResponseIsReturned() {
         final Hardware hardware = generateHardware();
         final Team team = generateTeam();
-        final int commonUserId = userId++;
+        final int commonUserId = nextUserId();
 
         final UserRequest user = generateUserRequest(
             "user",
@@ -1557,7 +1553,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1601,7 +1597,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1621,17 +1617,17 @@ class UserValidatorTest {
         for (int i = 0; i < Category.maximumPermittedAmountForAllCategories(); i++) {
             foldingRepository.createUser(
                 User.create(
-                    userId++,
-                    "user" + i,
-                    "user" + i,
-                    "DummyPasskey12345678901234567891",
-                    Category.WILDCARD,
-                    VALID_PROFILE_LINK,
-                    VALID_LIVE_STATS_LINK,
-                    hardware,
-                    team,
-                    Role.MEMBER
-                )
+                nextUserId(),
+                "user" + i,
+                "user" + i,
+                "DummyPasskey12345678901234567891",
+                Category.WILDCARD,
+                VALID_PROFILE_LINK,
+                VALID_LIVE_STATS_LINK,
+                hardware,
+                team,
+                Role.MEMBER
+            )
             );
         }
 
@@ -1639,7 +1635,7 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.update(user, existingUser));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Team '%1$s' has %2$s users, maximum permitted is %2$s", team.teamName(),
-                Category.maximumPermittedAmountForAllCategories())
+            Category.maximumPermittedAmountForAllCategories())
             );
     }
 
@@ -1661,7 +1657,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1681,17 +1677,17 @@ class UserValidatorTest {
         for (int i = 0; i < Category.NVIDIA_GPU.permittedUsers(); i++) {
             foldingRepository.createUser(
                 User.create(
-                    userId++,
-                    "user" + i,
-                    "user" + i,
-                    "DummyPasskey12345678901234567891",
-                    Category.NVIDIA_GPU,
-                    VALID_PROFILE_LINK,
-                    VALID_LIVE_STATS_LINK,
-                    hardware,
-                    team,
-                    Role.MEMBER
-                )
+                nextUserId(),
+                "user" + i,
+                "user" + i,
+                "DummyPasskey12345678901234567891",
+                Category.NVIDIA_GPU,
+                VALID_PROFILE_LINK,
+                VALID_LIVE_STATS_LINK,
+                hardware,
+                team,
+                Role.MEMBER
+            )
             );
         }
 
@@ -1699,7 +1695,7 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.update(user, existingUser));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Team '%1$s' already has %3$s users in category '%2$s', only %3$s permitted", team.teamName(),
-                Category.NVIDIA_GPU, Category.NVIDIA_GPU.permittedUsers())
+            Category.NVIDIA_GPU, Category.NVIDIA_GPU.permittedUsers())
             );
     }
 
@@ -1720,7 +1716,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1740,17 +1736,17 @@ class UserValidatorTest {
         for (int i = 0; i < Category.NVIDIA_GPU.permittedUsers(); i++) {
             foldingRepository.createUser(
                 User.create(
-                    userId++,
-                    "user" + i,
-                    "user" + i,
-                    "DummyPasskey12345678901234567891",
-                    Category.NVIDIA_GPU,
-                    VALID_PROFILE_LINK,
-                    VALID_LIVE_STATS_LINK,
-                    hardware,
-                    team,
-                    Role.MEMBER
-                )
+                nextUserId(),
+                "user" + i,
+                "user" + i,
+                "DummyPasskey12345678901234567891",
+                Category.NVIDIA_GPU,
+                VALID_PROFILE_LINK,
+                VALID_LIVE_STATS_LINK,
+                hardware,
+                team,
+                Role.MEMBER
+            )
             );
         }
 
@@ -1758,7 +1754,7 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.update(user, existingUser));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Team '%1$s' already has %3$s users in category '%2$s', only %3$s permitted", team.teamName(),
-                Category.NVIDIA_GPU, Category.NVIDIA_GPU.permittedUsers())
+            Category.NVIDIA_GPU, Category.NVIDIA_GPU.permittedUsers())
             );
     }
 
@@ -1779,7 +1775,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1800,19 +1796,19 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.update(user, existingUser));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Category '%s' cannot be filled by hardware of make '%s', must be one of: %s", Category.AMD_GPU,
-                hardware.hardwareMake(), Category.AMD_GPU.supportedHardwareMakes())
+            hardware.hardwareMake(), Category.AMD_GPU.supportedHardwareMakes())
             );
     }
 
     @Test
     void whenValidatingUpdate_givenUserWithMisMatchingHardwareTypeAndCategory_thenFailureResponseIsReturned() {
         final Hardware hardware = Hardware.create(
-            hardwareId++,
+            nextHardwareId(),
             "hardwareName",
             "displayName",
             HardwareMake.AMD,
             HardwareType.CPU,
-            1.00D,
+            1.00d,
             1L
         );
         final Team team = generateTeam();
@@ -1829,7 +1825,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1850,7 +1846,7 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.update(user, existingUser));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Category '%s' cannot be filled by hardware of type '%s', must be one of: %s", Category.AMD_GPU,
-                hardware.hardwareType(), Category.AMD_GPU.supportedHardwareTypes())
+            hardware.hardwareType(), Category.AMD_GPU.supportedHardwareTypes())
             );
     }
 
@@ -1862,7 +1858,7 @@ class UserValidatorTest {
             "displayName",
             HardwareMake.NVIDIA,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
 
@@ -1880,7 +1876,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1919,7 +1915,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -1963,7 +1959,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -2002,7 +1998,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -2041,7 +2037,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -2083,7 +2079,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "oldUserName",
             "user",
             DUMMY_PASSKEY,
@@ -2104,8 +2100,8 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.update(user, existingUser));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format(
-                "User '%s' has 0 Work Units with passkey '%s', there must be at least one completed Work Unit before adding the user",
-                user.displayName(), user.passkey())
+            "User '%s' has 0 Work Units with passkey '%s', there must be at least one completed Work Unit before adding the user",
+            user.displayName(), user.passkey())
             );
     }
 
@@ -2126,7 +2122,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "oldUserName",
             "user",
             DUMMY_PASSKEY,
@@ -2147,7 +2143,7 @@ class UserValidatorTest {
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.update(user, existingUser));
         assertThat(e.getValidationFailure().errors())
             .containsOnly(String.format("Unable to connect to 'https://www.google.com' to check stats for user '%s': Error connecting",
-                user.displayName())
+            user.displayName())
             );
     }
 
@@ -2168,7 +2164,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "oldUserName",
             "user",
             DUMMY_PASSKEY,
@@ -2208,7 +2204,7 @@ class UserValidatorTest {
         );
 
         final User existingUser = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -2227,14 +2223,13 @@ class UserValidatorTest {
 
         final UserValidator userValidator = new UserValidator(foldingRepository, new ValidFoldingStatsRetriever());
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userValidator.update(user, existingUser));
-        assertThat(e.getValidationFailure().errors())
-            .containsOnly(
-                "Field 'foldingUserName' must have at least one alphanumeric character, or an underscore, period or hyphen",
-                "Field 'passkey' must be 32 characters long and include only alphanumeric characters",
-                "Field 'category' must be one of: [AMD_GPU, NVIDIA_GPU, WILDCARD]",
-                "Field 'profileLink' is not a valid link: 'invalidUrl'",
-                "Field 'liveStatsLink' is not a valid link: 'invalidUrl'"
-            );
+        assertThat(e.getValidationFailure().errors()).containsOnly(
+            "Field 'foldingUserName' must have at least one alphanumeric character, or an underscore, period or hyphen",
+            "Field 'passkey' must be 32 characters long and include only alphanumeric characters",
+            "Field 'category' must be one of: [AMD_GPU, NVIDIA_GPU, WILDCARD]",
+            "Field 'profileLink' is not a valid link: 'invalidUrl'",
+            "Field 'liveStatsLink' is not a valid link: 'invalidUrl'"
+        );
     }
 
     @Test
@@ -2243,7 +2238,7 @@ class UserValidatorTest {
         final Team team = generateTeam();
 
         final User userToDelete = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -2271,7 +2266,7 @@ class UserValidatorTest {
         final Team team = generateTeam();
 
         final User userToDelete = User.create(
-            userId++,
+            nextUserId(),
             "user",
             "user",
             DUMMY_PASSKEY,
@@ -2293,19 +2288,19 @@ class UserValidatorTest {
 
     private static Hardware generateHardware() {
         return Hardware.create(
-            hardwareId++,
+            nextHardwareId(),
             "hardwareName",
             "displayName",
             HardwareMake.NVIDIA,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
     }
 
     private static Team generateTeam() {
         return Team.create(
-            teamId++,
+            nextTeamId(),
             "teamName",
             "teamDescription",
             "https://www.google.com"
@@ -2313,13 +2308,13 @@ class UserValidatorTest {
     }
 
     private static UserRequest generateUserRequest(final String foldingUserName,
-                                                   final String passkey,
-                                                   final Category category,
-                                                   final @Nullable String profileLink,
-                                                   final @Nullable String liveStatsLink,
-                                                   final int hardwareId,
-                                                   final int teamId,
-                                                   final boolean isCaptain) {
+        final String passkey,
+        final Category category,
+        final @Nullable String profileLink,
+        final @Nullable String liveStatsLink,
+        final int hardwareId,
+        final int teamId,
+        final boolean isCaptain) {
         return new UserRequest(
             foldingUserName,
             "user",
@@ -2331,5 +2326,23 @@ class UserValidatorTest {
             teamId,
             isCaptain
         );
+    }
+
+    private static int nextHardwareId() {
+        final int next = hardwareId;
+        hardwareId++;
+        return next;
+    }
+
+    private static int nextTeamId() {
+        final int next = teamId;
+        teamId++;
+        return next;
+    }
+
+    private static int nextUserId() {
+        final int next = userId;
+        userId++;
+        return next;
     }
 }

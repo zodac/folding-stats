@@ -353,7 +353,7 @@ public record TeamCompetitionStatsRequestSender(String statsUrl) {
      * @throws FoldingRestException thrown if an error occurs sending the {@link HttpRequest}
      */
     public HttpResponse<Void> offset(final int userId, final long pointsOffset, final long multipliedPointsOffset, final int unitsOffset,
-                                     final String userName, final String password) throws FoldingRestException {
+        final String userName, final String password) throws FoldingRestException {
         final OffsetTcStatsRequest offsetTcStatsRequest = new OffsetTcStatsRequest(pointsOffset, multipliedPointsOffset, unitsOffset);
 
         final HttpRequest request = HttpRequest.newBuilder()

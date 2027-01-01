@@ -66,7 +66,7 @@ public class StubbedPointsEndpoint {
      */
     @GetMapping(value = "/{foldingUserName}/stats", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<PointsResponse> getUserPoints(@PathVariable("foldingUserName") final String foldingUserName,
-                                                        @RequestParam("passkey") final String passkey) {
+        @RequestParam("passkey") final String passkey) {
         LOGGER.debug("Getting points for '{}:{}'", foldingUserName, passkey);
         return ResponseEntity
             .ok()
@@ -90,8 +90,8 @@ public class StubbedPointsEndpoint {
      */
     @PostMapping(value = "/{foldingUserName}/stats", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Void> updateUserPoints(@PathVariable("foldingUserName") final String foldingUserName,
-                                                 @RequestParam("passkey") final String passkey,
-                                                 @RequestParam("points") final long points) {
+        @RequestParam("passkey") final String passkey,
+        @RequestParam("points") final long points) {
         LOGGER.debug("Adding {} points for '{}:{}'", points, foldingUserName, passkey);
         final String key = foldingUserName + passkey;
 

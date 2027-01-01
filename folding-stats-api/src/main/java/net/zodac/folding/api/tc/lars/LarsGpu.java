@@ -52,9 +52,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * @see <a href="https://folding.lar.systems/api/gpu_ppd/gpu_rank_list.json">LARS GPU PPD database API</a>
  */
 public record LarsGpu(@JsonProperty("gpu_name") String name,
-                      @JsonProperty("fah_client_description") String detailedName,
-                      @JsonProperty("make") String make,
-                      @JsonProperty("gpu_rank") int rank,
-                      @JsonProperty("gpu_handicap") double multiplier,
-                      @JsonProperty("ppd_average_overall") long ppdAverageOverall) {
+    @JsonProperty("fah_client_description") String detailedName,
+    @JsonProperty("make") String make,
+    @JsonProperty("gpu_rank") int rank,
+    @JsonProperty("gpu_handicap") double multiplier,
+    @JsonProperty("ppd_average_overall") long ppdAverageOverall) {
 }

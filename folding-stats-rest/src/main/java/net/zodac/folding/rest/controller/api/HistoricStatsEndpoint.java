@@ -45,10 +45,10 @@ public interface HistoricStatsEndpoint {
      * @return {@link Responses#cachedOk(Collection, long)} containing the {@link User}'s hourly {@link HistoricStats}
      */
     ResponseEntity<Collection<HistoricStats>> getUserHistoricStatsHourly(@PathVariable("userId") int userId,
-                                                                         @PathVariable("year") String year,
-                                                                         @PathVariable("month") String month,
-                                                                         @PathVariable("day") String day,
-                                                                         HttpServletRequest request);
+        @PathVariable("year") String year,
+        @PathVariable("month") String month,
+        @PathVariable("day") String day,
+        HttpServletRequest request);
 
     /**
      * {@link GetMapping} request to retrieve a {@link User}'s daily {@link HistoricStats} for a single {@link Month}.
@@ -60,9 +60,9 @@ public interface HistoricStatsEndpoint {
      * @return {@link Responses#cachedOk(Collection, long)} containing the {@link User}'s daily {@link HistoricStats}
      */
     ResponseEntity<Collection<HistoricStats>> getUserHistoricStatsDaily(@PathVariable("userId") int userId,
-                                                                        @PathVariable("year") String year,
-                                                                        @PathVariable("month") String month,
-                                                                        HttpServletRequest request);
+        @PathVariable("year") String year,
+        @PathVariable("month") String month,
+        HttpServletRequest request);
 
     /**
      * {@link GetMapping} request to retrieve a {@link User}'s monthly {@link HistoricStats} for a single {@link Year}.
@@ -73,8 +73,8 @@ public interface HistoricStatsEndpoint {
      * @return {@link Responses#cachedOk(Collection, long)} containing the {@link User}'s monthly {@link HistoricStats}
      */
     ResponseEntity<Collection<HistoricStats>> getUserHistoricStatsMonthly(@PathVariable("userId") int userId,
-                                                                          @PathVariable("year") String year,
-                                                                          HttpServletRequest request);
+        @PathVariable("year") String year,
+        HttpServletRequest request);
 
     /**
      * {@link GetMapping} request to retrieve a {@link Team}'s hourly {@link HistoricStats} for a single {@code day}.
@@ -87,10 +87,10 @@ public interface HistoricStatsEndpoint {
      * @return {@link Responses#cachedOk(Collection, long)} containing the {@link Team}'s hourly {@link HistoricStats}
      */
     ResponseEntity<Collection<HistoricStats>> getTeamHistoricStatsHourly(@PathVariable("teamId") int teamId,
-                                                                         @PathVariable("year") String year,
-                                                                         @PathVariable("month") String month,
-                                                                         @PathVariable("day") String day,
-                                                                         HttpServletRequest request);
+        @PathVariable("year") String year,
+        @PathVariable("month") String month,
+        @PathVariable("day") String day,
+        HttpServletRequest request);
 
     /**
      * {@link GetMapping} request to retrieve a {@link Team}'s daily {@link HistoricStats} for a single {@link Month}.
@@ -102,9 +102,9 @@ public interface HistoricStatsEndpoint {
      * @return {@link Responses#cachedOk(Collection, long)} containing the {@link Team}'s daily {@link HistoricStats}
      */
     ResponseEntity<Collection<HistoricStats>> getTeamHistoricStatsDaily(@PathVariable("teamId") int teamId,
-                                                                        @PathVariable("year") String year,
-                                                                        @PathVariable("month") String month,
-                                                                        HttpServletRequest request);
+        @PathVariable("year") String year,
+        @PathVariable("month") String month,
+        HttpServletRequest request);
 
     /**
      * {@link GetMapping} request to retrieve a {@link Team}'s monthly {@link HistoricStats} for a single {@link Year}.
@@ -115,6 +115,6 @@ public interface HistoricStatsEndpoint {
      * @return {@link Responses#cachedOk(Collection, long)} containing the {@link Team}'s monthly {@link HistoricStats}
      */
     ResponseEntity<Collection<HistoricStats>> getTeamHistoricStatsMonthly(@PathVariable("teamId") int teamId,
-                                                                          @PathVariable("year") String year,
-                                                                          HttpServletRequest request);
+        @PathVariable("year") String year,
+        HttpServletRequest request);
 }

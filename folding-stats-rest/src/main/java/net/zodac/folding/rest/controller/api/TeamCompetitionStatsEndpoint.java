@@ -74,8 +74,8 @@ public interface TeamCompetitionStatsEndpoint {
      * @return {@link Responses#ok()}
      */
     ResponseEntity<Void> updateUserWithOffset(@PathVariable("userId") int userId,
-                                              @RequestBody OffsetTcStatsRequest offsetTcStatsRequest,
-                                              HttpServletRequest request);
+        @RequestBody OffsetTcStatsRequest offsetTcStatsRequest,
+        HttpServletRequest request);
 
     /**
      * {@link GetMapping} request to retrieve the {@code Team Competition} {@link TeamLeaderboardEntry}s.

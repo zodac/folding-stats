@@ -92,15 +92,15 @@ public final class User implements ResponsePojo {
      * @throws IllegalArgumentException thrown if {@code hardware} or {@code team} is null
      */
     public static User create(final int userId,
-                              final String foldingUserName,
-                              final String displayName,
-                              final String passkey,
-                              final Category category,
-                              final @Nullable String profileLink,
-                              final @Nullable String liveStatsLink,
-                              final Hardware hardware,
-                              final Team team,
-                              final Role role) {
+        final String foldingUserName,
+        final String displayName,
+        final String passkey,
+        final Category category,
+        final @Nullable String profileLink,
+        final @Nullable String liveStatsLink,
+        final Hardware hardware,
+        final Team team,
+        final Role role) {
         final String unescapedDisplayName = StringUtils.unescapeHtml(displayName);
         final String profileLinkOrNull = StringUtils.isBlank(profileLink) ? null : profileLink;
         final String liveStatsLinkOrNull = StringUtils.isBlank(liveStatsLink) ? null : liveStatsLink;

@@ -32,7 +32,7 @@ public final class RequestParameterExtractor {
     }
 
     /**
-     * Extracts the parameters from the supplied {@link ServletRequest} and returns them as a comma-separated {@link String} in the form:
+     * Extracts the parameters from the supplied {@link ServletRequest} and returns them as a comma-separated {@link String}, in the following form.
      * <pre>
      *     paramName1=paramValue1,paramName2=paramValue2
      * </pre>

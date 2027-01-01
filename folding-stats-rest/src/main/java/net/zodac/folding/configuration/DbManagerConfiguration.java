@@ -55,10 +55,10 @@ public class DbManagerConfiguration {
      */
     @Bean
     public DbManager getDbManager(@Value("${spring.datasource.url}") final String dataSourceUrl,
-                                  @Value("${spring.datasource.driver}") final String dataSourceDriver,
-                                  @Value("${spring.datasource.username}") final String dataSourceUsername,
-                                  @Value("${spring.datasource.password}") final String dataSourcePassword,
-                                  @Value("${spring.datasource.database.type}") final String dataSourceDatabaseType) {
+        @Value("${spring.datasource.driver}") final String dataSourceDriver,
+        @Value("${spring.datasource.username}") final String dataSourceUsername,
+        @Value("${spring.datasource.password}") final String dataSourcePassword,
+        @Value("${spring.datasource.database.type}") final String dataSourceDatabaseType) {
         final DatabaseType databaseType = DatabaseType.get(dataSourceDatabaseType);
 
         if (databaseType == DatabaseType.POSTGRESQL) {

@@ -53,7 +53,7 @@ public class SwaggerConfiguration {
      */
     @Bean
     public GroupedOpenApi projectInfo(@Value("${application.name}") final String applicationName,
-                                      @Value("${application.version}") final String applicationVersion) {
+        @Value("${application.version}") final String applicationVersion) {
         final String contactName = EnvironmentVariableUtils.get("CONTACT_NAME");
         final String forumLink = EnvironmentVariableUtils.get("FORUM_LINK");
         final String restEndpointUrl = EnvironmentVariableUtils.get("REST_ENDPOINT_URL");

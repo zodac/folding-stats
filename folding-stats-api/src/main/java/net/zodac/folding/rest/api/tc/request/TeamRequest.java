@@ -34,34 +34,23 @@ import org.jspecify.annotations.Nullable;
 @Schema(name = "TeamRequest",
     description = "An example request to create a team, with all fields",
     example = """
-        {
-          "teamName": "Team1",
-          "teamDescription": "The greatest team in the world!",
-          "forumLink": "https://extremehw.net/forum/125-extreme-team-folding/"
-        }"""
+    {
+      "teamName": "Team1",
+      "teamDescription": "The greatest team in the world!",
+      "forumLink": "https://extremehw.net/forum/125-extreme-team-folding/"
+    }\
+    """
 )
 public record TeamRequest(
-    @Schema(
-        description = "The unique name of the team",
-        example = "Team1",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "The unique name of the team", example = "Team1", requiredMode = Schema.RequiredMode.REQUIRED,
+    accessMode = Schema.AccessMode.READ_WRITE)
     String teamName,
-    @Schema(
-        description = "A description or motto for the team",
-        example = "The greatest team in the world!",
-        requiredMode = Schema.RequiredMode.NOT_REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "A description or motto for the team", example = "The greatest team in the world!",
+    requiredMode = Schema.RequiredMode.NOT_REQUIRED, accessMode = Schema.AccessMode.READ_WRITE)
     @Nullable
     String teamDescription,
-    @Schema(
-        description = "A link to the team on the forum",
-        example = "https://extremehw.net/forum/125-extreme-team-folding/",
-        requiredMode = Schema.RequiredMode.NOT_REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "A link to the team on the forum", example = "https://extremehw.net/forum/125-extreme-team-folding/",
+    requiredMode = Schema.RequiredMode.NOT_REQUIRED, accessMode = Schema.AccessMode.READ_WRITE)
     @Nullable
     String forumLink
 ) implements RequestPojo {
@@ -77,9 +66,9 @@ public record TeamRequest(
      */
     public void validate() {
         final Collection<String> failureMessages = Stream.of(
-                validateTeamName(),
-                validateForumLink()
-            )
+            validateTeamName(),
+            validateForumLink()
+        )
             .filter(s -> !s.isEmpty())
             .toList();
         if (!failureMessages.isEmpty()) {

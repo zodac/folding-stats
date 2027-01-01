@@ -94,12 +94,11 @@ class PageLoadTest {
                 .map(footerLink -> footerLink.getDomAttribute(Attribute.HREF))
                 .toList();
 
-            assertThat(footerHrefAttributes)
-                .contains(
-                    "https://stats.foldingathome.org/donor/",
-                    "https://folding.lar.systems/",
-                    "https://chrome.google.com/webstore/detail/folding-at-home-in-the-da/alpjkkbjnbkddolgnicglknicbgfahoe/"
-                );
+            assertThat(footerHrefAttributes).contains(
+                "https://stats.foldingathome.org/donor/",
+                "https://folding.lar.systems/",
+                "https://chrome.google.com/webstore/detail/folding-at-home-in-the-da/alpjkkbjnbkddolgnicglknicbgfahoe/"
+            );
         });
     }
 

@@ -146,12 +146,12 @@ public class LarsHardwareUpdater {
         foldingRepository.updateHardware(updatedHardwareWithId, existingHardware);
 
         LARS_LOGGER.info("""
-                LARS updated GPU hardware:
-                {}
-                ID: {}
-                Multiplier: {} -> {}
-                Average PPD: {} -> {}
-                """,
+            LARS updated GPU hardware:
+            {}
+            ID: {}
+            Multiplier: {} -> {}
+            Average PPD: {} -> {}
+            """,
             updatedHardware.hardwareName(),
             existingHardware.id(),
             existingHardware.multiplier(),

@@ -134,19 +134,19 @@ class TeamSummaryTest {
         final Team team = userSummary1.user().team();
         final TeamSummary teamSummary = TeamSummary.createWithDefaultRank(team, "captain",
             List.of(
-                userSummary1,
-                userSummary2,
-                userSummary3,
-                userSummary4,
-                userSummary5
-            ),
+            userSummary1,
+            userSummary2,
+            userSummary3,
+            userSummary4,
+            userSummary5
+        ),
             List.of(
-                retiredUserSummary1,
-                retiredUserSummary2,
-                retiredUserSummary3,
-                retiredUserSummary4,
-                retiredUserSummary5
-            )
+            retiredUserSummary1,
+            retiredUserSummary2,
+            retiredUserSummary3,
+            retiredUserSummary4,
+            retiredUserSummary5
+        )
         );
 
         final Collection<Integer> activeUserRanks = teamSummary.activeUsers()
@@ -194,7 +194,7 @@ class TeamSummaryTest {
     }
 
     private static UserSummary createUserSummary(final int rank, final int units) {
-        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0D, 1L);
+        final Hardware hardware = Hardware.create(1, "hardware", "hardware", HardwareMake.AMD, HardwareType.GPU, 1.0d, 1L);
         final Team team = Team.create(1, "team", "teamDescription", "https://google.com");
         final User user = User.create(1, "user", "user", "passkey", Category.AMD_GPU, "", "", hardware, team, Role.CAPTAIN);
 

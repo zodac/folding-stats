@@ -411,17 +411,17 @@ class UserChangeValidatorTest {
         final UserChange existingUserChange = UserChange.createNow(
             user,
             User.create(
-                user.id(),
-                user.foldingUserName(),
-                user.displayName(),
-                user.passkey(),
-                user.category(),
-                user.profileLink(),
-                VALID_LIVE_STATS_LINK,
-                user.hardware(),
-                user.team(),
-                user.role()
-            ),
+            user.id(),
+            user.foldingUserName(),
+            user.displayName(),
+            user.passkey(),
+            user.category(),
+            user.profileLink(),
+            VALID_LIVE_STATS_LINK,
+            user.hardware(),
+            user.team(),
+            user.role()
+        ),
             UserChangeState.APPROVED_NEXT_MONTH
         );
 
@@ -432,13 +432,12 @@ class UserChangeValidatorTest {
 
         final UserChangeValidator userChangeValidator = new UserChangeValidator(foldingRepository, new ValidFoldingStatsRetriever());
         final ConflictException e = catchThrowableOfType(ConflictException.class, () -> userChangeValidator.validate(userChange));
-        assertThat(e.getConflictFailure().conflictingAttributes())
-            .containsOnly(
-                "foldingUserName",
-                "passkey",
-                "liveStatsLink",
-                "hardwareId"
-            );
+        assertThat(e.getConflictFailure().conflictingAttributes()).containsOnly(
+            "foldingUserName",
+            "passkey",
+            "liveStatsLink",
+            "hardwareId"
+        );
 
         assertThat(e.getConflictFailure().conflictingObject())
             .isNotNull();
@@ -462,17 +461,17 @@ class UserChangeValidatorTest {
         final UserChange existingUserChange = UserChange.createNow(
             user,
             User.create(
-                user.id(),
-                user.foldingUserName(),
-                user.displayName(),
-                user.passkey(),
-                user.category(),
-                user.profileLink(),
-                "https://www.google.com",
-                user.hardware(),
-                user.team(),
-                user.role()
-            ),
+            user.id(),
+            user.foldingUserName(),
+            user.displayName(),
+            user.passkey(),
+            user.category(),
+            user.profileLink(),
+            "https://www.google.com",
+            user.hardware(),
+            user.team(),
+            user.role()
+        ),
             UserChangeState.APPROVED_NEXT_MONTH
         );
 
@@ -506,17 +505,17 @@ class UserChangeValidatorTest {
         final UserChange existingUserChange = UserChange.createNow(
             user,
             User.create(
-                99,
-                user.foldingUserName(),
-                user.displayName(),
-                user.passkey(),
-                user.category(),
-                user.profileLink(),
-                VALID_LIVE_STATS_LINK,
-                user.hardware(),
-                user.team(),
-                user.role()
-            ),
+            99,
+            user.foldingUserName(),
+            user.displayName(),
+            user.passkey(),
+            user.category(),
+            user.profileLink(),
+            VALID_LIVE_STATS_LINK,
+            user.hardware(),
+            user.team(),
+            user.role()
+        ),
             UserChangeState.APPROVED_NOW
         );
 
@@ -553,12 +552,11 @@ class UserChangeValidatorTest {
 
         final UserChangeValidator userChangeValidator = new UserChangeValidator(foldingRepository, new NoUnitsFoldingStatsRetriever());
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userChangeValidator.validate(userChange));
-        assertThat(e.getValidationFailure().errors())
-            .containsOnly(
-                String.format(
-                    "User '%s' has 0 Work Units with passkey '%s', there must be at least one completed Work Unit before adding the user",
-                    userChange.foldingUserName(), userChange.passkey())
-            );
+        assertThat(e.getValidationFailure().errors()).containsOnly(
+            String.format(
+            "User '%s' has 0 Work Units with passkey '%s', there must be at least one completed Work Unit before adding the user",
+            userChange.foldingUserName(), userChange.passkey())
+        );
     }
 
     @Test
@@ -582,12 +580,11 @@ class UserChangeValidatorTest {
 
         final UserChangeValidator userChangeValidator = new UserChangeValidator(foldingRepository, new NoUnitsFoldingStatsRetriever());
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userChangeValidator.validate(userChange));
-        assertThat(e.getValidationFailure().errors())
-            .containsOnly(
-                String.format(
-                    "User '%s' has 0 Work Units with passkey '%s', there must be at least one completed Work Unit before adding the user",
-                    userChange.foldingUserName(), userChange.passkey())
-            );
+        assertThat(e.getValidationFailure().errors()).containsOnly(
+            String.format(
+            "User '%s' has 0 Work Units with passkey '%s', there must be at least one completed Work Unit before adding the user",
+            userChange.foldingUserName(), userChange.passkey())
+        );
     }
 
     @Test
@@ -611,11 +608,10 @@ class UserChangeValidatorTest {
 
         final UserChangeValidator userChangeValidator = new UserChangeValidator(foldingRepository, new ExternalConnectionFoldingStatsRetriever());
         final ValidationException e = catchThrowableOfType(ValidationException.class, () -> userChangeValidator.validate(userChange));
-        assertThat(e.getValidationFailure().errors())
-            .containsOnly(
-                String.format("Unable to connect to 'https://www.google.com' to check stats for user '%s': Error connecting",
-                    userChange.foldingUserName())
-            );
+        assertThat(e.getValidationFailure().errors()).containsOnly(
+            String.format("Unable to connect to 'https://www.google.com' to check stats for user '%s': Error connecting",
+            userChange.foldingUserName())
+        );
     }
 
     @Test
@@ -645,19 +641,19 @@ class UserChangeValidatorTest {
 
     private static Hardware generateHardware() {
         return Hardware.create(
-            hardwareId++,
+            nextHardwareId(),
             "hardwareName",
             "displayName",
             HardwareMake.NVIDIA,
             HardwareType.GPU,
-            1.00D,
+            1.00d,
             1L
         );
     }
 
     private static Team generateTeam() {
         return Team.create(
-            teamId++,
+            nextTeamId(),
             "teamName",
             "teamDescription",
             "https://www.google.com"
@@ -666,7 +662,7 @@ class UserChangeValidatorTest {
 
     private static User generateUser(final Hardware hardware) {
         return User.create(
-            userId++,
+            nextUserId(),
             "-folding.Name_1",
             "user",
             "DummyPasskey12345678901234567890",
@@ -680,12 +676,30 @@ class UserChangeValidatorTest {
     }
 
     private static UserChangeRequest generateUserChangeRequest(final int userId,
-                                                               final String existingPasskey,
-                                                               final String foldingUserName,
-                                                               final String passkey,
-                                                               final @Nullable String liveStatsLink,
-                                                               final int hardwareId,
-                                                               final boolean immediate) {
+        final String existingPasskey,
+        final String foldingUserName,
+        final String passkey,
+        final @Nullable String liveStatsLink,
+        final int hardwareId,
+        final boolean immediate) {
         return new UserChangeRequest(userId, existingPasskey, foldingUserName, passkey, liveStatsLink, hardwareId, immediate);
+    }
+
+    private static int nextHardwareId() {
+        final int next = hardwareId;
+        hardwareId++;
+        return next;
+    }
+
+    private static int nextTeamId() {
+        final int next = teamId;
+        teamId++;
+        return next;
+    }
+
+    private static int nextUserId() {
+        final int next = userId;
+        userId++;
+        return next;
     }
 }

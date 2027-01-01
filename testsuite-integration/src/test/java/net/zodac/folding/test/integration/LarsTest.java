@@ -68,7 +68,7 @@ class LarsTest {
             .isEmpty();
 
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00D)
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00d)
         );
 
         LarsUtils.manualLarsUpdate();
@@ -82,7 +82,7 @@ class LarsTest {
     @Test
     void whenUpdatingHardwareFromLars_givenLarsHasNoNewHardware_thenSystemIsNotUpdated() throws FoldingRestException {
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00D)
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00d)
         );
 
         LarsUtils.manualLarsUpdate();
@@ -103,7 +103,7 @@ class LarsTest {
     @Test
     void whenUpdatingHardwareFromLars_givenLarsHasChangesToExistingHardware_thenExistingHardwareIsUpdated() throws FoldingRestException {
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00D)
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00d)
         );
 
         LarsUtils.manualLarsUpdate();
@@ -120,7 +120,7 @@ class LarsTest {
             .containsExactly("Hardware #1", HardwareMake.NVIDIA, 1_000L);
 
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.AMD, "Hardware #1", 1, 1_500L, 1.00D)
+            create("Hardware1", HardwareMake.AMD, "Hardware #1", 1, 1_500L, 1.00d)
         );
         LarsUtils.manualLarsUpdate();
 
@@ -139,8 +139,8 @@ class LarsTest {
     @Test
     void whenUpdatingHardwareFromLars_givenLarsHasRemovedSomeExistingHardware_thenThatExistingHardwareIsDeleted() throws FoldingRestException {
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00D),
-            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 900L, 1.11D)
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00d),
+            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 900L, 1.11d)
         );
 
         LarsUtils.manualLarsUpdate();
@@ -152,7 +152,7 @@ class LarsTest {
 
         LarsUtils.deleteAllGpusFromLarsDb();
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00D)
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00d)
         );
         LarsUtils.manualLarsUpdate();
 
@@ -173,8 +173,8 @@ class LarsTest {
         final int numberOfInitialHardware = initialHardware.size();
 
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00D),
-            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 900L, 1.11D)
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00d),
+            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 900L, 1.11d)
         );
 
         LarsUtils.manualLarsUpdate();
@@ -185,7 +185,7 @@ class LarsTest {
             .hasSize(numberOfInitialHardware + 2);
 
         LarsUtils.addGpusToLarsDb(
-            create("Hardware3", HardwareMake.AMD, "Hardware #3", 3, 750L, 1.33D)
+            create("Hardware3", HardwareMake.AMD, "Hardware #3", 3, 750L, 1.33d)
         );
         LarsUtils.manualLarsUpdate();
 
@@ -198,8 +198,8 @@ class LarsTest {
     @Test
     void whenUpdatingHardwareFromLars_givenNewLarsEntryHasNoPpd_thenNewHardwareIsIgnored() throws FoldingRestException {
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00D),
-            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 900L, 1.11D)
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 1_000L, 1.00d),
+            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 900L, 1.11d)
         );
 
         LarsUtils.manualLarsUpdate();
@@ -210,7 +210,7 @@ class LarsTest {
             .hasSize(2);
 
         LarsUtils.addGpusToLarsDb(
-            create("Hardware3", HardwareMake.NVIDIA, "Hardware #3", 3, 0L, 0.00D)
+            create("Hardware3", HardwareMake.NVIDIA, "Hardware #3", 3, 0L, 0.00d)
         );
         LarsUtils.manualLarsUpdate();
 
@@ -223,9 +223,9 @@ class LarsTest {
     @Test
     void whenUpdatingHardwareFromLars_givenBestHardwareHasNewPpdValue_thenAllOtherHardwareMultipliersAreUpdated() throws FoldingRestException {
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 10_000L, 1.00D),
-            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 5_000L, 2.00D),
-            create("Hardware3", HardwareMake.NVIDIA, "Hardware #3", 3, 1_000L, 10.00D)
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 10_000L, 1.00d),
+            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 5_000L, 2.00d),
+            create("Hardware3", HardwareMake.NVIDIA, "Hardware #3", 3, 1_000L, 10.00d)
         );
 
         LarsUtils.manualLarsUpdate();
@@ -238,21 +238,21 @@ class LarsTest {
         assertThat(allHardwareAfterFirstUpdate.getFirst())
             .as("Expected first hardware to have correct multiplier after first update: %s", allHardwareAfterFirstUpdate)
             .extracting("hardwareName", "multiplier")
-            .containsExactly("Hardware #1", 1.0D);
+            .containsExactly("Hardware #1", 1.0d);
         assertThat(allHardwareAfterFirstUpdate.get(1))
             .as("Expected second hardware to have correct multiplier after first update: %s", allHardwareAfterFirstUpdate)
             .extracting("hardwareName", "multiplier")
-            .containsExactly("Hardware #2", 2.0D);
+            .containsExactly("Hardware #2", 2.0d);
         assertThat(allHardwareAfterFirstUpdate.get(2))
             .as("Expected third hardware to have correct multiplier after first update: %s", allHardwareAfterFirstUpdate)
             .extracting("hardwareName", "multiplier")
-            .containsExactly("Hardware #3", 10.0D);
+            .containsExactly("Hardware #3", 10.0d);
 
         LarsUtils.deleteAllGpusFromLarsDb();
         LarsUtils.addGpusToLarsDb(
-            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 20_000L, 1.00D),
-            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 5_000L, 4.00D),
-            create("Hardware3", HardwareMake.NVIDIA, "Hardware #3", 3, 1_000L, 20.00D)
+            create("Hardware1", HardwareMake.NVIDIA, "Hardware #1", 1, 20_000L, 1.00d),
+            create("Hardware2", HardwareMake.NVIDIA, "Hardware #2", 2, 5_000L, 4.00d),
+            create("Hardware3", HardwareMake.NVIDIA, "Hardware #3", 3, 1_000L, 20.00d)
         );
         LarsUtils.manualLarsUpdate();
 
@@ -264,23 +264,23 @@ class LarsTest {
         assertThat(allHardwareAfterSecondUpdate.getFirst())
             .as("Expected first hardware to have an unchanged multiplier after second update")
             .extracting("hardwareName", "multiplier")
-            .containsExactly("Hardware #1", 1.0D);
+            .containsExactly("Hardware #1", 1.0d);
         assertThat(allHardwareAfterSecondUpdate.get(1))
             .as("Expected second hardware to have an updated multiplier after second update")
             .extracting("hardwareName", "multiplier")
-            .containsExactly("Hardware #2", 4.0D);
+            .containsExactly("Hardware #2", 4.0d);
         assertThat(allHardwareAfterSecondUpdate.get(2))
             .as("Expected third hardware to have an updated multiplier after second update")
             .extracting("hardwareName", "multiplier")
-            .containsExactly("Hardware #3", 20.0D);
+            .containsExactly("Hardware #3", 20.0d);
     }
 
     private static LarsGpu create(final String displayName,
-                                  final HardwareMake hardwareMake,
-                                  final String modelInfo,
-                                  final int rank,
-                                  final long averagePpd,
-                                  final double multiplier) {
+        final HardwareMake hardwareMake,
+        final String modelInfo,
+        final int rank,
+        final long averagePpd,
+        final double multiplier) {
         return new LarsGpu(
             displayName,
             modelInfo,

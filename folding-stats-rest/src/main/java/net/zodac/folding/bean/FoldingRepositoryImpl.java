@@ -46,7 +46,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
- * {@link Component} used for CRUD operations for {@code folding-stats} classes:
+ * {@link Component} used for CRUD operations for {@code folding-stats} classes.
  * <ul>
  *     <li>{@link Hardware}</li>
  *     <li>{@link Team}</li>
@@ -79,9 +79,9 @@ public class FoldingRepositoryImpl implements FoldingRepository {
      */
     @Autowired
     public FoldingRepositoryImpl(final FoldingStatsRetriever foldingStatsRetriever,
-                                 final StatsRepository statsRepository,
-                                 final Storage storage,
-                                 final UserStatsParser userStatsParser) {
+        final StatsRepository statsRepository,
+        final Storage storage,
+        final UserStatsParser userStatsParser) {
         this.foldingStatsRetriever = foldingStatsRetriever;
         this.statsRepository = statsRepository;
         this.storage = storage;

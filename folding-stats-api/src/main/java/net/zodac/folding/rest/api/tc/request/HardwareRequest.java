@@ -41,66 +41,39 @@ import net.zodac.folding.api.tc.HardwareType;
 @Schema(name = "HardwareRequest",
     description = "A JSON request to create a hardware through the /hardware endpoint, with all fields",
     example = """
-        {
-          "hardwareName": "GA106 [GeForce RTX 3060]",
-          "displayName": "GeForce RTX 3060",
-          "hardwareMake": "NVIDIA",
-          "hardwareType": "GPU",
-          "multiplier": 10.50,
-          "averagePpd": 555
-        }"""
+    {
+      "hardwareName": "GA106 [GeForce RTX 3060]",
+      "displayName": "GeForce RTX 3060",
+      "hardwareMake": "NVIDIA",
+      "hardwareType": "GPU",
+      "multiplier": 10.50,
+      "averagePpd": 555
+    }\
+    """
 )
 public record HardwareRequest(
-    @Schema(
-        description = "The internal, unique name of the hardware",
-        example = "GA106 [GeForce RTX 3060]",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "The internal, unique name of the hardware", example = "GA106 [GeForce RTX 3060]",
+    requiredMode = Schema.RequiredMode.REQUIRED, accessMode = Schema.AccessMode.READ_WRITE)
     String hardwareName,
-    @Schema(
-        description = "The user-friendly display name of the hardware",
-        example = "GeForce RTX 3060",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "The user-friendly display name of the hardware", example = "GeForce RTX 3060", requiredMode = Schema.RequiredMode.REQUIRED,
+    accessMode = Schema.AccessMode.READ_WRITE)
     String displayName,
-    @Schema(
-        description = "The manufacturer of the hardware (case-sensitive)",
-        example = "NVIDIA",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE,
-        enumAsRef = true
-    )
+    @Schema(description = "The manufacturer of the hardware (case-sensitive)", example = "NVIDIA", requiredMode = Schema.RequiredMode.REQUIRED,
+    accessMode = Schema.AccessMode.READ_WRITE, enumAsRef = true)
     String hardwareMake,
-    @Schema(
-        description = "The type of the hardware (case-sensitive)",
-        example = "GPU",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE,
-        enumAsRef = true
-    )
+    @Schema(description = "The type of the hardware (case-sensitive)", example = "GPU", requiredMode = Schema.RequiredMode.REQUIRED,
+    accessMode = Schema.AccessMode.READ_WRITE, enumAsRef = true)
     String hardwareType,
-    @Schema(
-        description = "The multiplier of the hardware, compared to the best performing hardware of the same type",
-        example = "10.50",
-        minimum = "1.00",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "The multiplier of the hardware, compared to the best performing hardware of the same type", example = "10.50",
+    minimum = "1.00", requiredMode = Schema.RequiredMode.REQUIRED, accessMode = Schema.AccessMode.READ_WRITE)
     double multiplier,
-    @Schema(
-        description = "The average PPD of the hardware",
-        example = "555",
-        minimum = "1",
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        accessMode = Schema.AccessMode.READ_WRITE
-    )
+    @Schema(description = "The average PPD of the hardware", example = "555", minimum = "1", requiredMode = Schema.RequiredMode.REQUIRED,
+    accessMode = Schema.AccessMode.READ_WRITE)
     long averagePpd
 ) implements RequestPojo {
 
     // The hardware with the highest PPD will have a multiplier of <b>1.00</b>, and all others will be based on that
-    private static final double MINIMUM_MULTIPLIER_VALUE = 1.00D;
+    private static final double MINIMUM_MULTIPLIER_VALUE = 1.00d;
     private static final long MINIMUM_AVERAGE_PPD_VALUE = 1L;
 
     /**
@@ -118,13 +91,13 @@ public record HardwareRequest(
      */
     public void validate() {
         final Collection<String> failureMessages = Stream.of(
-                validateHardwareName(),
-                validateDisplayName(),
-                validateHardwareMake(),
-                validateHardwareType(),
-                validateMultiplier(),
-                validateAveragePpd()
-            )
+            validateHardwareName(),
+            validateDisplayName(),
+            validateHardwareMake(),
+            validateHardwareType(),
+            validateMultiplier(),
+            validateAveragePpd()
+        )
             .filter(s -> !s.isEmpty())
             .toList();
         if (!failureMessages.isEmpty()) {

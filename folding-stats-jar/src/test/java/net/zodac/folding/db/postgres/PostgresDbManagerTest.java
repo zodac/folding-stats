@@ -385,7 +385,7 @@ class PostgresDbManagerTest {
         final int currentDayFirstUnits = 10;
         final UserTcStats currentDayFirstUserTcStats = UserTcStats
             .create(userId, DateTimeConverterUtils.getFirstTimestampOf(year, month, yesterday), currentDayFirstPoints,
-                currentDayFirstMultipliedPoints, currentDayFirstUnits);
+            currentDayFirstMultipliedPoints, currentDayFirstUnits);
         POSTGRES_DB_MANAGER.createHourlyTcStats(currentDayFirstUserTcStats);
 
         final long currentDaySecondPoints = 300L;
@@ -393,7 +393,7 @@ class PostgresDbManagerTest {
         final int currentDaySecondUnits = 15;
         final UserTcStats currentDaySecondUserTcStats = UserTcStats
             .create(userId, DateTimeConverterUtils.getLastTimestampOf(year, month, yesterday), currentDaySecondPoints,
-                currentDaySecondMultipliedPoints, currentDaySecondUnits);
+            currentDaySecondMultipliedPoints, currentDaySecondUnits);
         POSTGRES_DB_MANAGER.createHourlyTcStats(currentDaySecondUserTcStats);
 
         final long currentDayThirdPoints = 300L;
@@ -401,7 +401,7 @@ class PostgresDbManagerTest {
         final int currentDayThirdUnits = 15;
         final UserTcStats currentDayThirdUserTcStats = UserTcStats
             .create(userId, DateTimeConverterUtils.getFirstTimestampOf(year, month, day), currentDayThirdPoints, currentDayThirdMultipliedPoints,
-                currentDayThirdUnits);
+            currentDayThirdUnits);
         POSTGRES_DB_MANAGER.createHourlyTcStats(currentDayThirdUserTcStats);
 
         assertThat(POSTGRES_DB_MANAGER.getHistoricStatsHourly(userId, year, month, yesterday))
@@ -418,30 +418,30 @@ class PostgresDbManagerTest {
         final Month firstResultMonth = Month.APRIL;
         final MonthlyResult firstResult = MonthlyResult.create(
             List.of(
-                TeamLeaderboardEntry.create(
-                    TeamSummary.createWithDefaultRank(
-                        generateTeam(),
-                        "Captain1",
-                        List.of(),
-                        List.of()
-                    ),
-                    0L, 0L
-                )
-            ),
+            TeamLeaderboardEntry.create(
+            TeamSummary.createWithDefaultRank(
+            generateTeam(),
+            "Captain1",
+            List.of(),
+            List.of()
+        ),
+            0L, 0L
+        )
+        ),
             Map.of(Category.AMD_GPU, List.of(
-                    UserCategoryLeaderboardEntry.create(
-                        UserSummary.createWithDefaultRank(
-                            generateUser(),
-                            0L,
-                            0L,
-                            0
-                        ),
-                        1, 0L, 0L
-                    )
-                ),
-                Category.NVIDIA_GPU, List.of(),
-                Category.WILDCARD, List.of()
-            ),
+            UserCategoryLeaderboardEntry.create(
+            UserSummary.createWithDefaultRank(
+            generateUser(),
+            0L,
+            0L,
+            0
+        ),
+            1, 0L, 0L
+        )
+        ),
+            Category.NVIDIA_GPU, List.of(),
+            Category.WILDCARD, List.of()
+        ),
             DateTimeConverterUtils.getLocalDateTimeOf(firstResultYear, firstResultMonth)
         );
         POSTGRES_DB_MANAGER.createMonthlyResult(firstResult);
@@ -450,30 +450,30 @@ class PostgresDbManagerTest {
         final Month secondResultMonth = Month.SEPTEMBER;
         final MonthlyResult secondResult = MonthlyResult.create(
             List.of(
-                TeamLeaderboardEntry.create(
-                    TeamSummary.createWithDefaultRank(
-                        generateTeam(),
-                        "Captain2",
-                        List.of(),
-                        List.of()
-                    ),
-                    0L, 0L
-                )
-            ),
+            TeamLeaderboardEntry.create(
+            TeamSummary.createWithDefaultRank(
+            generateTeam(),
+            "Captain2",
+            List.of(),
+            List.of()
+        ),
+            0L, 0L
+        )
+        ),
             Map.of(Category.NVIDIA_GPU, List.of(
-                    UserCategoryLeaderboardEntry.create(
-                        UserSummary.createWithDefaultRank(
-                            generateUser(),
-                            0L,
-                            0L,
-                            0
-                        ),
-                        1, 0L, 0L
-                    )
-                ),
-                Category.AMD_GPU, List.of(),
-                Category.WILDCARD, List.of()
-            ),
+            UserCategoryLeaderboardEntry.create(
+            UserSummary.createWithDefaultRank(
+            generateUser(),
+            0L,
+            0L,
+            0
+        ),
+            1, 0L, 0L
+        )
+        ),
+            Category.AMD_GPU, List.of(),
+            Category.WILDCARD, List.of()
+        ),
             DateTimeConverterUtils.getLocalDateTimeOf(secondResultYear, secondResultMonth)
         );
         POSTGRES_DB_MANAGER.createMonthlyResult(secondResult);
@@ -569,7 +569,7 @@ class PostgresDbManagerTest {
     }
 
     private static Hardware generateHardware() {
-        return Hardware.create(Hardware.EMPTY_HARDWARE_ID, nextHardwareName(), "hardware", HardwareMake.NVIDIA, HardwareType.GPU, 1.00D, 1L);
+        return Hardware.create(Hardware.EMPTY_HARDWARE_ID, nextHardwareName(), "hardware", HardwareMake.NVIDIA, HardwareType.GPU, 1.00d, 1L);
     }
 
     private static Hardware createHardware() {
