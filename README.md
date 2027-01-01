@@ -96,11 +96,11 @@ hostname of your site, and the links for your own team.
 The `frontend` container is the only one that can be accessed from outside, and only on port **443**. It serves the UI, and forwards any requests for
 `/folding` to the `backend` container. It is also responsible for HTTPS, and the certificate is configured by `TLS_MODE` in the `.env` file:
 
-| `TLS_MODE` | Description                                                                                                                                                                                                        |
-|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `TLS_MODE` | Description                                                                                                                                                                                                         |
+|------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | *auto*     | The default. Gets a certificate from [Let's Encrypt](https://letsencrypt.org/) and renews it automatically. The DNS for `SITE_HOST` must point to your host, and port **443** must be accessible from the internet. |
-| *files*    | Uses your own certificate. Set `TLS_CERT_DIR` to a directory containing `tls.crt` (the full certificate chain) and `tls.key`. These must be files, not symbolic links to another directory.                        |
-| *internal* | Generates a certificate from a private certificate authority, unique to your deployment. Browsers will show a warning unless you choose to trust it. Useful for private networks, or for testing.                  |
+| *files*    | Uses your own certificate. Set `TLS_CERT_DIR` to a directory containing `tls.crt` (the full certificate chain) and `tls.key`. These must be files, not symbolic links to another directory.                         |
+| *internal* | Generates a certificate from a private certificate authority, unique to your deployment. Browsers will show a warning unless you choose to trust it. Useful for private networks, or for testing.                   |
 
 When using *files*, load a renewed certificate by running:
 
