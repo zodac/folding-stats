@@ -38,6 +38,8 @@ step_java() {
     if [[ -n "${SONARQUBE_HOST_URL:-}" && -n "${SONARQUBE_PAT:-}" ]]; then
         # By name, so that the token isn't in the arguments of a process
         DOCKER_ARGS+=(-e SONARQUBE_HOST_URL -e SONARQUBE_PAT)
+        # The scanner's cache: by default in the user's home, which only root can write to in the container
+        DOCKER_ARGS+=(-e SONAR_USER_HOME=/tmp/.sonar)
         goals+=(-Dsonarqube)
     fi
     run_image "maven:${maven}-eclipse-temurin-${java}" mvn --batch-mode --no-transfer-progress -Duser.home=/var/maven "${goals[@]}"
