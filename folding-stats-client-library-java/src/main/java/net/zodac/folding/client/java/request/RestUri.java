@@ -18,6 +18,8 @@
 package net.zodac.folding.client.java.request;
 
 import java.net.URI;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 /**
  * Utility class used to create {@link URI}s for REST requests.
@@ -86,7 +88,8 @@ public final class RestUri {
      * @return the {@link URI}
      */
     public static URI createWithFields(final String baseUrl, final String fieldName, final String fieldValue) {
-        return URI.create(baseUrl + REST_URI_PATH_SEPARATOR + FIELDS_ATTRIBUTE + fieldName + REST_URI_NAME_VALUE_SEPARATOR + fieldValue);
+        return URI.create(baseUrl + REST_URI_PATH_SEPARATOR + FIELDS_ATTRIBUTE + fieldName + REST_URI_NAME_VALUE_SEPARATOR
+            + URLEncoder.encode(fieldValue, StandardCharsets.UTF_8));
     }
 
     /**

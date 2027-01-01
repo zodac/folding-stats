@@ -29,7 +29,6 @@ import java.util.Collection;
 import net.zodac.folding.api.state.SystemState;
 import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.util.LoggerName;
-import net.zodac.folding.api.util.StringUtils;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.bean.tc.validation.TeamValidator;
 import net.zodac.folding.rest.api.tc.request.TeamRequest;
@@ -119,13 +118,11 @@ public class TeamController implements TeamEndpoint {
     @GetMapping(path = "/fields", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Team> getByTeamName(@RequestParam("teamName") final String teamName, final HttpServletRequest request) {
         AUDIT_LOGGER.debug("GET request for team received at '{}?{}'", request.getRequestURI(), extractParameters(request));
-        final String unescapedTeamName = StringUtils.unescapeHtml(teamName);
-
         final Team retrievedTeam = foldingRepository.getAllTeams()
             .stream()
-            .filter(team -> team.teamName().equalsIgnoreCase(unescapedTeamName))
+            .filter(team -> team.teamName().equalsIgnoreCase(teamName))
             .findAny()
-            .orElseThrow(() -> new NotFoundException(Team.class, unescapedTeamName));
+            .orElseThrow(() -> new NotFoundException(Team.class, teamName));
 
         return cachedOk(retrievedTeam);
     }

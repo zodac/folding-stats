@@ -29,7 +29,7 @@ function populateHardwareUpdate() {
 
     show('loader')
 
-    const url = encodeURI(`${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${hardwareName}`)
+    const url = `${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${encodeURIComponent(hardwareName)}`
     fetch(url)
         .then(response => {
             return response.json()
@@ -66,7 +66,7 @@ function populateHardwareDelete() {
 
     show('loader')
 
-    const url = encodeURI(`${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${hardwareName}`)
+    const url = `${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${encodeURIComponent(hardwareName)}`
     fetch(url)
         .then(response => {
             return response.json()
@@ -103,7 +103,7 @@ function populateTeamUpdate() {
 
     show('loader')
 
-    const url = encodeURI(`${REST_ENDPOINT_URL}/teams/fields?teamName=${teamName}`)
+    const url = `${REST_ENDPOINT_URL}/teams/fields?teamName=${encodeURIComponent(teamName)}`
     fetch(url)
         .then(response => {
             return response.json()
@@ -142,7 +142,7 @@ function populateTeamDelete() {
 
     show('loader')
 
-    const url = encodeURI(`${REST_ENDPOINT_URL}/teams/fields?teamName=${teamName}`)
+    const url = `${REST_ENDPOINT_URL}/teams/fields?teamName=${encodeURIComponent(teamName)}`
     fetch(url)
         .then(response => {
             return response.json()

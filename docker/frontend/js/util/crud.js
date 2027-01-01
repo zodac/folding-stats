@@ -342,7 +342,7 @@ function createUser() {
     const teamName = document.getElementById('user_create_team_selector_input').value.trim()
     const isCaptain = document.getElementById('user_create_is_captain').checked
 
-    const hardwareUrl = encodeURI(`${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${hardwareName}`)
+    const hardwareUrl = `${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${encodeURIComponent(hardwareName)}`
     fetch(hardwareUrl)
         .then(response => {
             return response.json()
@@ -350,7 +350,7 @@ function createUser() {
         .then(function (jsonResponse) {
             const hardwareId = jsonResponse.id
 
-            const teamUrl = encodeURI(`${REST_ENDPOINT_URL}/teams/fields?teamName=${teamName}`)
+            const teamUrl = `${REST_ENDPOINT_URL}/teams/fields?teamName=${encodeURIComponent(teamName)}`
             fetch(teamUrl)
                 .then(response => {
                     return response.json()
@@ -428,7 +428,7 @@ function updateUser() {
     const teamName = document.getElementById('user_update_team_selector_input').value.trim()
     const isCaptain = document.getElementById('user_update_is_captain').checked
 
-    const hardwareUrl = encodeURI(`${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${hardwareName}`)
+    const hardwareUrl = `${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${encodeURIComponent(hardwareName)}`
     fetch(hardwareUrl)
         .then(response => {
             return response.json()
@@ -436,7 +436,7 @@ function updateUser() {
         .then(function (jsonResponse) {
             const hardwareId = jsonResponse.id
 
-            const teamUrl = encodeURI(`${REST_ENDPOINT_URL}/teams/fields?teamName=${teamName}`)
+            const teamUrl = `${REST_ENDPOINT_URL}/teams/fields?teamName=${encodeURIComponent(teamName)}`
             fetch(teamUrl)
                 .then(response => {
                     return response.json()
@@ -643,7 +643,7 @@ function createUserChange() {
     const hardwareName = document.getElementById('user_change_create_hardware_selector_input').value.trim()
     const when = document.getElementById('user_change_create_when_input').value.trim()
 
-    const hardwareUrl = encodeURI(`${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${hardwareName}`)
+    const hardwareUrl = `${REST_ENDPOINT_URL}/hardware/fields?hardwareName=${encodeURIComponent(hardwareName)}`
     fetch(hardwareUrl)
         .then(response => {
             return response.json()

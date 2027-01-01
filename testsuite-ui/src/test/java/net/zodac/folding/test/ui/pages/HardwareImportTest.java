@@ -53,7 +53,7 @@ class HardwareImportTest {
     @EnumSource(BrowserType.class)
     void testImportHardware(final BrowserType browserType) throws FoldingRestException, IOException {
         log("Loading '%s' browser at '%s'", browserType.displayName(), FrontendLink.ADMIN_URL.url());
-        final String hardwareName = "ImportedBy" + browserType.name();
+        final String hardwareName = "Imported by " + browserType.displayName() + " (C++ & 100%)";
         final Path validFile = Files.writeString(directory.resolve("valid.json"), String.format("""
             [{"hardwareName": "%1$s", "displayName": "%1$s", "hardwareMake": "AMD", "hardwareType": "GPU", "multiplier": 2, "averagePpd": 100}]
             """, hardwareName));

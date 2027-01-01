@@ -30,7 +30,6 @@ import net.zodac.folding.api.state.SystemState;
 import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.ppd.PpdUpdateResult;
 import net.zodac.folding.api.util.LoggerName;
-import net.zodac.folding.api.util.StringUtils;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.bean.tc.ppd.PpdHardwareUpdater;
 import net.zodac.folding.bean.tc.validation.HardwareValidator;
@@ -141,13 +140,11 @@ public class HardwareController implements HardwareEndpoint {
     @GetMapping(path = "/fields", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Hardware> getByHardwareName(@RequestParam("hardwareName") final String hardwareName, final HttpServletRequest request) {
         AUDIT_LOGGER.debug("GET request for hardware received at '{}?{}'", request.getRequestURI(), extractParameters(request));
-        final String unescapedHardwareName = StringUtils.unescapeHtml(hardwareName);
-
         final Hardware retrievedHardware = foldingRepository.getAllHardware()
             .stream()
-            .filter(hardware -> hardware.hardwareName().equalsIgnoreCase(unescapedHardwareName))
+            .filter(hardware -> hardware.hardwareName().equalsIgnoreCase(hardwareName))
             .findAny()
-            .orElseThrow(() -> new NotFoundException(Hardware.class, unescapedHardwareName));
+            .orElseThrow(() -> new NotFoundException(Hardware.class, hardwareName));
 
         return cachedOk(retrievedHardware);
     }

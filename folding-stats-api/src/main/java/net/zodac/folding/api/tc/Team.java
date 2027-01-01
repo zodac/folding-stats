@@ -69,11 +69,10 @@ public final class Team implements ResponsePojo {
      * @return the created {@link Team}
      */
     public static Team create(final int teamId, final String teamName, final @Nullable String teamDescription, final @Nullable String forumLink) {
-        final String unescapedTeamName = StringUtils.unescapeHtml(teamName);
         final String teamDescriptionOrNull = StringUtils.isBlank(teamDescription) ? null : teamDescription;
         final String forumLinkOrNull = StringUtils.isBlank(forumLink) ? null : forumLink;
 
-        return new Team(teamId, unescapedTeamName, teamDescriptionOrNull, forumLinkOrNull);
+        return new Team(teamId, teamName, teamDescriptionOrNull, forumLinkOrNull);
     }
 
     /**

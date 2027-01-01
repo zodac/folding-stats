@@ -19,8 +19,6 @@ package net.zodac.folding.api.util;
 
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.URLDecoder;
-import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.Set;
 import org.jspecify.annotations.Nullable;
@@ -94,22 +92,5 @@ public final class StringUtils {
         } catch (final URISyntaxException e) {
             return false;
         }
-    }
-
-    /**
-     * Unescapes a HTML {@link String}.
-     *
-     * <p>
-     * For example, {@code hello%20world} becomes {@code hello world}.
-     *
-     * @param input the {@link String} to unescape
-     * @return the unescaped {@link String}, or a blank {@link String} if the input is {@code null}
-     */
-    public static String unescapeHtml(final @Nullable String input) {
-        if (input == null) {
-            return "";
-        }
-
-        return URLDecoder.decode(input, StandardCharsets.UTF_8);
     }
 }

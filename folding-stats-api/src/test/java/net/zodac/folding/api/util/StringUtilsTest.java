@@ -80,16 +80,4 @@ class StringUtilsTest {
         assertThat(result)
             .isEqualTo(expected);
     }
-
-    @ParameterizedTest
-    @CsvSource({
-        "hello%20world,hello world",    // Escaped HTML
-        "hello world,hello world",      // Unescaped HTML
-        ",''",                          // Null
-    })
-    void testUnescapeHtml(final String input, final String expected) {
-        final String result = StringUtils.unescapeHtml(input);
-        assertThat(result)
-            .isEqualTo(expected);
-    }
 }

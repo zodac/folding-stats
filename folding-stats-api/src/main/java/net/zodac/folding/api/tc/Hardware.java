@@ -26,7 +26,6 @@ import lombok.Getter;
 import lombok.ToString;
 import lombok.experimental.Accessors;
 import net.zodac.folding.api.ResponsePojo;
-import net.zodac.folding.api.util.StringUtils;
 import net.zodac.folding.rest.api.tc.request.HardwareRequest;
 
 /**
@@ -146,8 +145,7 @@ public final class Hardware implements Comparable<Hardware>, ResponsePojo {
         final HardwareType hardwareType,
         final double multiplier,
         final long averagePpd) {
-        final String unescapedHardwareName = StringUtils.unescapeHtml(hardwareName);
-        return new Hardware(id, unescapedHardwareName, displayName, hardwareMake, hardwareType, multiplier, averagePpd);
+        return new Hardware(id, hardwareName, displayName, hardwareMake, hardwareType, multiplier, averagePpd);
     }
 
     /**
