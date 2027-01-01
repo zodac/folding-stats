@@ -62,7 +62,7 @@ public class SwaggerConfiguration {
             .title(String.format("The '%s' REST API", applicationName))
             .description(String.format("REST API for the '%s' project", applicationName))
             .contact(new Contact().name(contactName).url(forumLink))
-            .license(new License().name("0BSD License").url("https://github.com/zodac-personal/folding-stats/blob/master/LICENSE/"))
+            .license(new License().name("0BSD License").url("https://github.com/zodac/folding-stats/blob/master/LICENSE/"))
             .version(applicationVersion);
 
         return GroupedOpenApi.builder()

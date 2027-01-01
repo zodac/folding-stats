@@ -6,10 +6,8 @@ on:
     paths-ignore:
       - '.github/workflows/doc.yml'
       - '.github/workflows/license_update.yml'
-      - '.github/workflows/other.yml'
       - '.github/workflows/version_update.yml'
       - 'ci/doc/**'
-      - 'ci/other/**'
       - 'CONTRIBUTING.md'
       - 'LICENSE'
       - 'README.md'
@@ -61,6 +59,6 @@ jobs:
           DEPENDENCY_CHECK_OSS_USERNAME: ${{ secrets.DEPENDENCY_CHECK_OSS_USERNAME }}
           DEPENDENCY_CHECK_OSS_PASSWORD: ${{ secrets.DEPENDENCY_CHECK_OSS_PASSWORD }}
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-          SONARQUBE_PAT: ${{ secrets.SONARQUBE_PAT }}
+          SONAR_HOST_URL: ${{ secrets.SONARQUBE_HOST_URL }}
+          SONARQUBE_PAT: ${{ secrets.SONARQUBE_RW_PAT }}
         run: mvn clean install -Dall -Dsonarqube
