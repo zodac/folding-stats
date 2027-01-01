@@ -108,7 +108,7 @@ services:
     restart: "no"
 
   selenium-chrome:
-    image: selenium/standalone-chrome:145.0  # https://hub.docker.com/r/selenium/standalone-chrome/tags
+    image: selenium/standalone-chrome:4.55.0  # https://hub.docker.com/r/selenium/standalone-chrome/tags
     container_name: selenium-chrome
     hostname: selenium-chrome
     shm_size: 2g # Docker's default of 64 MB is too little for a browser, which then crashes or loses its page
@@ -121,7 +121,7 @@ services:
     restart: "no"
 
   selenium-firefox:
-    image: selenium/standalone-firefox:148.0-20260222  # https://hub.docker.com/r/selenium/standalone-firefox/tags
+    image: selenium/standalone-firefox:4.55.0  # https://hub.docker.com/r/selenium/standalone-firefox/tags
     container_name: selenium-firefox
     hostname: selenium-firefox
     shm_size: 2g # Docker's default of 64 MB is too little for a browser, which then crashes or loses its page
