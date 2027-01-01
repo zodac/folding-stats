@@ -19,7 +19,7 @@ The lists of part 1 come from the current code. Those of part 2 are checked agai
 ### 1. Useless UI tests
 
 - [x] 1.1 Remove the nine navigation bar tests, which are the same test nine times
-- [ ] 1.2 Remove `IndexTest`
+- [x] 1.2 Remove `IndexTest`
 - [ ] 1.3 Remove `SwaggerUiTest` and `SwaggerLink`
 - [ ] 1.4 Remove `NewUiTest`, and its mention in `.claude/CLAUDE.md`
 

@@ -27,7 +27,6 @@ public final class NavigationBar { // NOPMD: DataClass - Happy to break encapsul
 
     // Expected values
     public static final String EXPECTED_NAVIGATION_BAR_TITLE = "Extreme Team Folding";
-    public static final String EXPECTED_ACTIVE_LINK_CLASS = "active";
     public static final int EXPECTED_NUMBER_OF_LINKS = 6;
 
     // Elements
