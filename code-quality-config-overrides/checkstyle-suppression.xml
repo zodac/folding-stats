@@ -6,14 +6,4 @@
 <suppressions>
     <!-- Spring Boot's entry point -->
     <suppress checks="UncommentedMain" files="FoldingStatsApplication\.java$" />
-
-    <!-- Comparisons of every field, one per line -->
-    <suppress checks="BooleanExpressionComplexity" files="(Hardware|HttpLarsRetriever|User|UserChangeValidator)\.java$" />
-
-    <!-- Existing classes and tests that are longer than the shared limits. To be split up, rather than added to -->
-    <suppress checks="JavaNCSS" files="(IndexTest|PostgresDbManager)\.java$" />
-    <suppress checks="ExecutableStatementCount"
-              files="(IndexTest|MonthlyResultTest|ResetTest|TeamCompetitionLeaderboardTest|TeamCompetitionStatsTest)\.java$" />
-    <suppress checks="MethodLength" files="IndexTest\.java$" />
-    <suppress checks="FileLength" files="UserValidatorTest\.java$" />
 </suppressions>

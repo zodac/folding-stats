@@ -57,7 +57,6 @@ import net.zodac.folding.rest.api.header.ContentType;
 import net.zodac.folding.rest.api.header.RestHeader;
 import net.zodac.folding.rest.api.tc.AllTeamsSummary;
 import net.zodac.folding.rest.api.tc.CompetitionSummary;
-import net.zodac.folding.rest.api.tc.RetiredUserSummary;
 import net.zodac.folding.rest.api.tc.TeamSummary;
 import net.zodac.folding.rest.api.tc.UserSummary;
 import net.zodac.folding.rest.api.tc.request.HardwareRequest;
@@ -149,57 +148,7 @@ class TeamCompetitionStatsTest {
 
         final AllTeamsSummary resultBeforeStats = TeamCompetitionStatsUtils.getStats();
 
-        assertThat(resultBeforeStats.competitionSummary().totalPoints())
-            .as("Expected no points: %s", resultBeforeStats)
-            .isZero();
-
-        assertThat(resultBeforeStats.competitionSummary().totalMultipliedPoints())
-            .as("Expected no multiplied points: %s", resultBeforeStats)
-            .isZero();
-
-        assertThat(resultBeforeStats.competitionSummary().totalUnits())
-            .as("Expected no units: %s", resultBeforeStats)
-            .isZero();
-
-        assertThat(resultBeforeStats.teams())
-            .as("Expected exactly 1 team: %s", resultBeforeStats)
-            .hasSize(1);
-
-        final TeamSummary teamSummaryBeforeStats = getTeamFromCompetition(resultBeforeStats, team.teamName());
-
-        assertThat(teamSummaryBeforeStats.teamPoints())
-            .as("Expected no points for team: %s", teamSummaryBeforeStats)
-            .isZero();
-
-        assertThat(teamSummaryBeforeStats.teamMultipliedPoints())
-            .as("Expected no multiplied points for team: %s", teamSummaryBeforeStats)
-            .isZero();
-
-        assertThat(teamSummaryBeforeStats.teamUnits())
-            .as("Expected no units for team: %s", teamSummaryBeforeStats)
-            .isZero();
-
-        assertThat(teamSummaryBeforeStats.activeUsers())
-            .as("Expected exactly 1 active user: %s", teamSummaryBeforeStats)
-            .hasSize(1);
-
-        assertThat(teamSummaryBeforeStats.retiredUsers())
-            .as("Expected no retired users: %s", teamSummaryBeforeStats)
-            .isEmpty();
-
-        final UserSummary userSummaryBeforeStats = getActiveUserFromTeam(teamSummaryBeforeStats, user.displayName());
-
-        assertThat(userSummaryBeforeStats.points())
-            .as("Expected no points for user: %s", userSummaryBeforeStats)
-            .isZero();
-
-        assertThat(userSummaryBeforeStats.multipliedPoints())
-            .as("Expected no multiplied points for user: %s", userSummaryBeforeStats)
-            .isZero();
-
-        assertThat(userSummaryBeforeStats.units())
-            .as("Expected no units for user: %s", userSummaryBeforeStats)
-            .isZero();
+        assertStatsOfOnlyUser(resultBeforeStats, team, user, 0L, 0);
 
         final long newPoints = 10_000L;
         StubbedFoldingEndpointUtils.addPoints(user, newPoints);
@@ -214,57 +163,7 @@ class TeamCompetitionStatsTest {
 
         final AllTeamsSummary resultAfterStats = TeamCompetitionStatsUtils.getStats();
 
-        assertThat(resultAfterStats.competitionSummary().totalPoints())
-            .as("Expected updated points: %s", resultAfterStats)
-            .isEqualTo(newPoints);
-
-        assertThat(resultAfterStats.competitionSummary().totalMultipliedPoints())
-            .as("Expected updated multiplied points: %s", resultAfterStats)
-            .isEqualTo(newPoints);
-
-        assertThat(resultAfterStats.competitionSummary().totalUnits())
-            .as("Expected updated units: %s", resultAfterStats)
-            .isEqualTo(newUnits);
-
-        assertThat(resultAfterStats.teams())
-            .as("Expected exactly 1 team: %s", resultAfterStats)
-            .hasSize(1);
-
-        final TeamSummary teamSummaryAfterStats = getTeamFromCompetition(resultAfterStats, team.teamName());
-
-        assertThat(teamSummaryAfterStats.teamPoints())
-            .as("Expected updated points for team: %s", teamSummaryAfterStats)
-            .isEqualTo(newPoints);
-
-        assertThat(teamSummaryAfterStats.teamMultipliedPoints())
-            .as("Expected updated multiplied points for team: %s", teamSummaryAfterStats)
-            .isEqualTo(newPoints);
-
-        assertThat(teamSummaryAfterStats.teamUnits())
-            .as("Expected updated units for team: %s", teamSummaryAfterStats)
-            .isEqualTo(newUnits);
-
-        assertThat(teamSummaryAfterStats.activeUsers())
-            .as("Expected exactly 1 active user: %s", teamSummaryAfterStats)
-            .hasSize(1);
-
-        assertThat(teamSummaryAfterStats.retiredUsers())
-            .as("Expected no retired users: %s", teamSummaryAfterStats)
-            .isEmpty();
-
-        final UserSummary userSummaryAfterStats = getActiveUserFromTeam(teamSummaryAfterStats, user.displayName());
-
-        assertThat(userSummaryAfterStats.points())
-            .as("Expected updated points for user: %s", userSummaryAfterStats)
-            .isEqualTo(newPoints);
-
-        assertThat(userSummaryAfterStats.multipliedPoints())
-            .as("Expected updated multiplied points for user: %s", userSummaryAfterStats)
-            .isEqualTo(newPoints);
-
-        assertThat(userSummaryAfterStats.units())
-            .as("Expected updated units for user: %s", userSummaryAfterStats)
-            .isEqualTo(newUnits);
+        assertStatsOfOnlyUser(resultAfterStats, team, user, newPoints, newUnits);
     }
 
     @Test
@@ -342,48 +241,24 @@ class TeamCompetitionStatsTest {
             .as("Expected exactly 2 teams: %s", result)
             .hasSize(2);
 
-        final TeamSummary firstTeamSummary = getTeamFromCompetition(result, firstTeam.teamName());
-        final TeamSummary secondTeamSummary = getTeamFromCompetition(result, secondTeam.teamName());
-
-        assertThat(firstTeamSummary.rank())
-            .as("Expected first team to be rank 1: %s", firstTeamSummary)
-            .isEqualTo(1);
-
-        assertThat(secondTeamSummary.rank())
-            .as("Expected second team to be rank 1: %s", secondTeamSummary)
-            .isEqualTo(1);
+        assertRank(result, firstTeam, 1);
+        assertRank(result, secondTeam, 1);
 
         StubbedFoldingEndpointUtils.addPoints(firstUser, 10_000L);
         StubbedFoldingEndpointUtils.addUnits(firstUser, 10);
         manuallyUpdateStats();
 
         final AllTeamsSummary resultAfterFirstUpdate = TeamCompetitionStatsUtils.getStats();
-        final TeamSummary firstTeamSummaryAfterFirstUpdate = getTeamFromCompetition(resultAfterFirstUpdate, firstTeam.teamName());
-        final TeamSummary secondTeamSummaryAfterFirstUpdate = getTeamFromCompetition(resultAfterFirstUpdate, secondTeam.teamName());
-
-        assertThat(firstTeamSummaryAfterFirstUpdate.rank())
-            .as("Expected first team to be rank 1: %s", resultAfterFirstUpdate)
-            .isEqualTo(1);
-
-        assertThat(secondTeamSummaryAfterFirstUpdate.rank())
-            .as("Expected second team to be rank 2: %s", resultAfterFirstUpdate)
-            .isEqualTo(2);
+        assertRank(resultAfterFirstUpdate, firstTeam, 1);
+        assertRank(resultAfterFirstUpdate, secondTeam, 2);
 
         StubbedFoldingEndpointUtils.addPoints(secondUser, 20_000L);
         StubbedFoldingEndpointUtils.addUnits(secondUser, 20);
         manuallyUpdateStats();
 
         final AllTeamsSummary resultAfterSecondUpdate = TeamCompetitionStatsUtils.getStats();
-        final TeamSummary firstTeamSummaryAfterSecondUpdate = getTeamFromCompetition(resultAfterSecondUpdate, firstTeam.teamName());
-        final TeamSummary secondTeamSummaryAfterSecondUpdate = getTeamFromCompetition(resultAfterSecondUpdate, secondTeam.teamName());
-
-        assertThat(firstTeamSummaryAfterSecondUpdate.rank())
-            .as("Expected first team to be rank 2: %s", firstTeamSummaryAfterSecondUpdate)
-            .isEqualTo(2);
-
-        assertThat(secondTeamSummaryAfterSecondUpdate.rank())
-            .as("Expected second team to be rank 1: %s", secondTeamSummaryAfterSecondUpdate)
-            .isEqualTo(1);
+        assertRank(resultAfterSecondUpdate, firstTeam, 2);
+        assertRank(resultAfterSecondUpdate, secondTeam, 1);
 
         final HttpResponse<String> summaryResultAfterSecondUpdate = TEAM_COMPETITION_REQUEST_SENDER.getSummaryStats();
         final CompetitionSummary summaryResult = TeamCompetitionStatsResponseParser.getSummaryStats(summaryResultAfterSecondUpdate);
@@ -555,30 +430,17 @@ class TeamCompetitionStatsTest {
         final User createdUserToRetire = UserUtils.create(userToRetire);
 
         final long firstPoints = 10_000L;
-        StubbedFoldingEndpointUtils.addPoints(firstUser, firstPoints);
-        StubbedFoldingEndpointUtils.addPoints(createdUserToRetire, firstPoints);
-        manuallyUpdateStats();
+        earnPoints(firstPoints, firstUser, createdUserToRetire);
 
         final AllTeamsSummary result = TeamCompetitionStatsUtils.getStats();
         final TeamSummary teamSummary = getTeamFromCompetition(result, team.teamName());
 
-        assertThat(teamSummary.activeUsers())
-            .as("Expected team to have 2 active users for first update: %s", teamSummary)
-            .hasSize(2);
+        assertNumberOfUsers(teamSummary, 2, 0);
 
-        assertThat(teamSummary.retiredUsers())
-            .as("Expected team to have no retired user for first update: %s", teamSummary)
-            .isEmpty();
-
-        final HttpResponse<Void> response = USER_REQUEST_SENDER.delete(createdUserToRetire.id(), ADMIN_USER.userName(), ADMIN_USER.password());
-        assertThat(response.statusCode())
-            .as("Expected user to be deleted: %s", response)
-            .isEqualTo(HttpURLConnection.HTTP_OK);
+        deleteUser(createdUserToRetire);
 
         final long secondPoints = 8_000L;
-        StubbedFoldingEndpointUtils.addPoints(firstUser, secondPoints);
-        StubbedFoldingEndpointUtils.addPoints(createdUserToRetire, secondPoints);
-        manuallyUpdateStats();
+        earnPoints(secondPoints, firstUser, createdUserToRetire);
 
         final AllTeamsSummary resultAfterRetirement = TeamCompetitionStatsUtils.getStats();
         final TeamSummary teamSummaryAfterRetirement = getTeamFromCompetition(resultAfterRetirement, team.teamName());
@@ -588,30 +450,14 @@ class TeamCompetitionStatsTest {
                 teamSummaryAfterRetirement)
             .isEqualTo(firstPoints + firstPoints + secondPoints);
 
-        assertThat(teamSummaryAfterRetirement.activeUsers())
-            .as("Expected team to have only 1 active user after other user was retired: %s", teamSummaryAfterRetirement)
-            .hasSize(1);
+        assertNumberOfUsers(teamSummaryAfterRetirement, 1, 1);
 
-        assertThat(teamSummaryAfterRetirement.retiredUsers())
-            .as("Expected team to have 1 retired user after user was retired: %s", teamSummaryAfterRetirement)
-            .hasSize(1);
-
-        final UserSummary firstUserSummary = getActiveUserFromTeam(teamSummaryAfterRetirement, firstUser.displayName());
-        final RetiredUserSummary secondUserResult = getRetiredUserFromTeam(teamSummaryAfterRetirement, userToRetire.displayName());
-
-        assertThat(firstUserSummary.multipliedPoints())
-            .as("Expected user to have points from both updates: %s", firstUserSummary)
-            .isEqualTo(firstPoints + secondPoints);
-
-        assertThat(secondUserResult.multipliedPoints())
-            .as("Expected retired user to have points from first update only: %s", secondUserResult)
-            .isEqualTo(firstPoints);
+        assertActiveUserPoints(teamSummaryAfterRetirement, firstUser.displayName(), firstPoints + secondPoints);
+        assertRetiredUserPoints(teamSummaryAfterRetirement, userToRetire.displayName(), firstPoints);
 
         UserUtils.create(userToRetire);
         final long thirdPoints = 14_000L;
-        StubbedFoldingEndpointUtils.addPoints(firstUser, thirdPoints);
-        StubbedFoldingEndpointUtils.addPoints(createdUserToRetire, thirdPoints);
-        manuallyUpdateStats();
+        earnPoints(thirdPoints, firstUser, createdUserToRetire);
 
         final AllTeamsSummary resultAfterUnretirement = TeamCompetitionStatsUtils.getStats();
         final TeamSummary teamSummaryAfterUnretirement = getTeamFromCompetition(resultAfterUnretirement, team.teamName());
@@ -621,30 +467,10 @@ class TeamCompetitionStatsTest {
                 teamSummaryAfterUnretirement)
             .isEqualTo(firstPoints + firstPoints + secondPoints + thirdPoints + thirdPoints);
 
-        assertThat(teamSummaryAfterUnretirement.activeUsers())
-            .as("Expected team to have 2 active users after unretirement: %s", teamSummaryAfterUnretirement)
-            .hasSize(2);
-
-        assertThat(teamSummaryAfterUnretirement.retiredUsers())
-            .as("Expected team to have 1 retired user after user was unretired: %s", teamSummaryAfterUnretirement)
-            .hasSize(1);
-
-        final UserSummary firstUserSummaryAfterUnretirement = getActiveUserFromTeam(teamSummaryAfterUnretirement, firstUser.displayName());
-        final UserSummary secondUserSummaryAfterUnretirement = getActiveUserFromTeam(teamSummaryAfterUnretirement, userToRetire.displayName());
-
-        assertThat(firstUserSummaryAfterUnretirement.multipliedPoints())
-            .as("Expected user to have points from all three updates: %s", firstUserSummaryAfterUnretirement)
-            .isEqualTo(firstPoints + secondPoints + thirdPoints);
-
-        assertThat(secondUserSummaryAfterUnretirement.multipliedPoints())
-            .as("Expected user to have points from third updates only: %s", secondUserSummaryAfterUnretirement)
-            .isEqualTo(thirdPoints);
-
-        final RetiredUserSummary retiredUserAfterUnretirement = getRetiredUserFromTeam(teamSummaryAfterRetirement, userToRetire.displayName());
-
-        assertThat(retiredUserAfterUnretirement.multipliedPoints())
-            .as("Expected retired user to have points from first update only: %s", retiredUserAfterUnretirement)
-            .isEqualTo(firstPoints);
+        assertNumberOfUsers(teamSummaryAfterUnretirement, 2, 1);
+        assertActiveUserPoints(teamSummaryAfterUnretirement, firstUser.displayName(), firstPoints + secondPoints + thirdPoints);
+        assertActiveUserPoints(teamSummaryAfterUnretirement, userToRetire.displayName(), thirdPoints);
+        assertRetiredUserPoints(teamSummaryAfterUnretirement, userToRetire.displayName(), firstPoints);
     }
 
     @Test
@@ -660,37 +486,19 @@ class TeamCompetitionStatsTest {
         UserUtils.create(generateUserWithTeamIdAndCategory(newTeam.id(), Category.NVIDIA_GPU));
 
         final long firstPoints = 10_000L;
-        StubbedFoldingEndpointUtils.addPoints(createdUserToRetire, firstPoints);
-        manuallyUpdateStats();
+        earnPoints(firstPoints, createdUserToRetire);
 
         final AllTeamsSummary result = TeamCompetitionStatsUtils.getStats();
         final TeamSummary originalTeamSummary = getTeamFromCompetition(result, originalTeam.teamName());
         final TeamSummary newTeamSummary = getTeamFromCompetition(result, newTeam.teamName());
 
-        assertThat(originalTeamSummary.activeUsers())
-            .as("Expected original team to have 2 active users at the start: %s", originalTeamSummary)
-            .hasSize(2);
+        assertNumberOfUsers(originalTeamSummary, 2, 0);
+        assertNumberOfUsers(newTeamSummary, 1, 0);
 
-        assertThat(originalTeamSummary.retiredUsers())
-            .as("Expected original team to have no retired users at the start: %s", originalTeamSummary)
-            .isEmpty();
-
-        assertThat(newTeamSummary.activeUsers())
-            .as("Expected new team to have 1 active user at the start: %s", newTeamSummary)
-            .hasSize(1);
-
-        assertThat(newTeamSummary.retiredUsers())
-            .as("Expected new team to have no retired users at the start: %s", newTeamSummary)
-            .isEmpty();
-
-        final HttpResponse<Void> response = USER_REQUEST_SENDER.delete(createdUserToRetire.id(), ADMIN_USER.userName(), ADMIN_USER.password());
-        assertThat(response.statusCode())
-            .as("Expected user to be deleted: %s", response)
-            .isEqualTo(HttpURLConnection.HTTP_OK);
+        deleteUser(createdUserToRetire);
 
         final long secondPoints = 8_000L;
-        StubbedFoldingEndpointUtils.addPoints(createdUserToRetire, secondPoints);
-        manuallyUpdateStats();
+        earnPoints(secondPoints, createdUserToRetire);
 
         final UserRequest userToRetireWithNewTeamId = new UserRequest(
             userToRetire.foldingUserName(),
@@ -706,49 +514,25 @@ class TeamCompetitionStatsTest {
         UserUtils.create(userToRetireWithNewTeamId);
 
         final long thirdPoints = 14_000L;
-        StubbedFoldingEndpointUtils.addPoints(createdUserToRetire, thirdPoints);
-        manuallyUpdateStats();
+        earnPoints(thirdPoints, createdUserToRetire);
 
         final AllTeamsSummary resultAfterUnretirement = TeamCompetitionStatsUtils.getStats();
         final TeamSummary originalTeamSummaryAfterUnretirement = getTeamFromCompetition(resultAfterUnretirement, originalTeam.teamName());
         final TeamSummary newTeamSummaryAfterUnretirement = getTeamFromCompetition(resultAfterUnretirement, newTeam.teamName());
 
-        assertThat(originalTeamSummaryAfterUnretirement.activeUsers())
-            .as("Expected original team to have 1 active user after unretirement: %s", originalTeamSummaryAfterUnretirement)
-            .hasSize(1);
-
-        assertThat(originalTeamSummaryAfterUnretirement.retiredUsers())
-            .as("Expected original team to have 1 retired user after unretirement: %s", originalTeamSummaryAfterUnretirement)
-            .hasSize(1);
+        assertNumberOfUsers(originalTeamSummaryAfterUnretirement, 1, 1);
+        assertNumberOfUsers(newTeamSummaryAfterUnretirement, 2, 0);
 
         assertThat(originalTeamSummaryAfterUnretirement.teamMultipliedPoints())
             .as("Expected original team to points from before retirement only: %s", originalTeamSummaryAfterUnretirement)
             .isEqualTo(firstPoints);
 
-        assertThat(newTeamSummaryAfterUnretirement.activeUsers())
-            .as("Expected new team to have 1 active user after unretirement: %s", newTeamSummaryAfterUnretirement)
-            .hasSize(2);
-
-        assertThat(newTeamSummaryAfterUnretirement.retiredUsers())
-            .as("Expected new team to have no retired users after unretirement: %s", newTeamSummaryAfterUnretirement)
-            .isEmpty();
-
         assertThat(newTeamSummaryAfterUnretirement.teamMultipliedPoints())
             .as("Expected new team to points from after unretirement only: %s", originalTeamSummaryAfterUnretirement)
             .isEqualTo(thirdPoints);
 
-        final RetiredUserSummary retiredUserSummaryAfterUnretirement =
-            getRetiredUserFromTeam(originalTeamSummaryAfterUnretirement, userToRetireWithNewTeamId.displayName());
-        final UserSummary activeUserSummaryAfterUnretirement =
-            getActiveUserFromTeam(newTeamSummaryAfterUnretirement, userToRetireWithNewTeamId.displayName());
-
-        assertThat(retiredUserSummaryAfterUnretirement.multipliedPoints())
-            .as("Expected retired user to have points from before retirement only: %s", retiredUserSummaryAfterUnretirement)
-            .isEqualTo(firstPoints);
-
-        assertThat(activeUserSummaryAfterUnretirement.multipliedPoints())
-            .as("Expected unretired user to have points from after unretirement only: %s", activeUserSummaryAfterUnretirement)
-            .isEqualTo(thirdPoints);
+        assertRetiredUserPoints(originalTeamSummaryAfterUnretirement, userToRetireWithNewTeamId.displayName(), firstPoints);
+        assertActiveUserPoints(newTeamSummaryAfterUnretirement, userToRetireWithNewTeamId.displayName(), thirdPoints);
     }
 
     @Test
@@ -1029,9 +813,7 @@ class TeamCompetitionStatsTest {
         StubbedFoldingEndpointUtils.addPoints(user, firstPoints);
         manuallyUpdateStats();
 
-        final AllTeamsSummary resultAfterFirstUpdate = TeamCompetitionStatsUtils.getStats();
-        final TeamSummary teamAfterFirstUpdate = getTeamFromCompetition(resultAfterFirstUpdate, team.teamName());
-        final UserSummary userAfterFirstUpdate = getActiveUserFromTeam(teamAfterFirstUpdate, user.displayName());
+        final UserSummary userAfterFirstUpdate = getCurrentStats(team, user);
 
         assertThat(userAfterFirstUpdate.points())
             .as("Expected initial points for user: %s", userAfterFirstUpdate)
@@ -1040,9 +822,7 @@ class TeamCompetitionStatsTest {
         final long firstOffsetPoints = 2_000L;
         offsetUserPoints(user, firstOffsetPoints);
 
-        final AllTeamsSummary resultAfterSecondUpdate = TeamCompetitionStatsUtils.getStats();
-        final TeamSummary teamAfterSecondUpdate = getTeamFromCompetition(resultAfterSecondUpdate, team.teamName());
-        final UserSummary userAfterSecondUpdate = getActiveUserFromTeam(teamAfterSecondUpdate, user.displayName());
+        final UserSummary userAfterSecondUpdate = getCurrentStats(team, user);
 
         assertThat(userAfterSecondUpdate.points())
             .as("Expected initial points, plus first offset points for user: %s", userAfterSecondUpdate)
@@ -1068,9 +848,7 @@ class TeamCompetitionStatsTest {
         StubbedFoldingEndpointUtils.addPoints(user, secondPoints);
         manuallyUpdateStats();
 
-        final AllTeamsSummary resultAfterThirdUpdate = TeamCompetitionStatsUtils.getStats();
-        final TeamSummary teamAfterThirdUpdate = getTeamFromCompetition(resultAfterThirdUpdate, team.teamName());
-        final UserSummary userAfterThirdUpdate = getActiveUserFromTeam(teamAfterThirdUpdate, user.displayName());
+        final UserSummary userAfterThirdUpdate = getCurrentStats(team, user);
 
         assertThat(userAfterThirdUpdate.points())
             .as("Expected initial points, plus first offset points, plus second points for user: %s", userAfterThirdUpdate)
@@ -1079,9 +857,7 @@ class TeamCompetitionStatsTest {
         final long secondOffsetPoints = 95L;
         offsetUserPoints(user, secondOffsetPoints);
 
-        final AllTeamsSummary resultAfterFourthUpdate = TeamCompetitionStatsUtils.getStats();
-        final TeamSummary teamAfterFourthUpdate = getTeamFromCompetition(resultAfterFourthUpdate, team.teamName());
-        final UserSummary userAfterFourthUpdate = getActiveUserFromTeam(teamAfterFourthUpdate, user.displayName());
+        final UserSummary userAfterFourthUpdate = getCurrentStats(team, user);
 
         assertThat(userAfterFourthUpdate.points())
             .as("Expected initial points, plus first offset points, plus second points for user: %s", userAfterFourthUpdate)
@@ -1107,19 +883,9 @@ class TeamCompetitionStatsTest {
         final TeamSummary firstTeamSummaryAfterFirstUpdate = getTeamFromCompetition(resultAfterFirstUpdate, firstTeam.teamName());
         final TeamSummary secondTeamSummaryAfterFirstUpdate = getTeamFromCompetition(resultAfterFirstUpdate, secondTeam.teamName());
 
-        assertThat(firstTeamSummaryAfterFirstUpdate.teamMultipliedPoints())
-            .as("Expected first team to have points of first and second user: %s", resultAfterFirstUpdate)
-            .isEqualTo(15_000L);
-        assertThat(firstTeamSummaryAfterFirstUpdate.retiredUsers())
-            .as("Expected first team to have no retired users: %s", resultAfterFirstUpdate)
-            .isEmpty();
-
-        assertThat(secondTeamSummaryAfterFirstUpdate.teamMultipliedPoints())
-            .as("Expected second team to have points of third user: %s", resultAfterFirstUpdate)
-            .isEqualTo(1_000L);
-        assertThat(secondTeamSummaryAfterFirstUpdate.activeUsers())
-            .as("Expected second team to have one active user: %s", resultAfterFirstUpdate)
-            .hasSize(1);
+        // The first team has the points of the first and second users, the second team has those of the third
+        assertPointsAndNumberOfUsers(firstTeamSummaryAfterFirstUpdate, 15_000L, 2, 0);
+        assertPointsAndNumberOfUsers(secondTeamSummaryAfterFirstUpdate, 1_000L, 1, 0);
 
         final UserRequest updatedFirstUserRequest = new UserRequest(
             firstUser.foldingUserName(),
@@ -1139,19 +905,9 @@ class TeamCompetitionStatsTest {
         final TeamSummary firstTeamSummaryAfterSecondUpdate = getTeamFromCompetition(resultAfterSecondUpdate, firstTeam.teamName());
         final TeamSummary secondTeamSummaryAfterSecondUpdate = getTeamFromCompetition(resultAfterSecondUpdate, secondTeam.teamName());
 
-        assertThat(firstTeamSummaryAfterSecondUpdate.teamMultipliedPoints())
-            .as("Expected first team to have no change to points: %s", resultAfterSecondUpdate)
-            .isEqualTo(15_000L);
-        assertThat(firstTeamSummaryAfterSecondUpdate.retiredUsers())
-            .as("Expected first team to have one retired user: %s", resultAfterSecondUpdate)
-            .hasSize(1);
-
-        assertThat(secondTeamSummaryAfterSecondUpdate.teamMultipliedPoints())
-            .as("Expected second team to have no change to points: %s", resultAfterSecondUpdate)
-            .isEqualTo(1_000L);
-        assertThat(secondTeamSummaryAfterSecondUpdate.activeUsers())
-            .as("Expected second team to have two active users: %s", resultAfterSecondUpdate)
-            .hasSize(2);
+        // The user has moved, but the points have not
+        assertPointsAndNumberOfUsers(firstTeamSummaryAfterSecondUpdate, 15_000L, 1, 1);
+        assertPointsAndNumberOfUsers(secondTeamSummaryAfterSecondUpdate, 1_000L, 2, 0);
 
         StubbedFoldingEndpointUtils.addPoints(updatedFirstUser, 10_000L);
         manuallyUpdateStats();
@@ -1160,15 +916,88 @@ class TeamCompetitionStatsTest {
         final TeamSummary firstTeamSummaryAfterThirdUpdate = getTeamFromCompetition(resultAfterThirdUpdate, firstTeam.teamName());
         final TeamSummary secondTeamSummaryAfterThirdUpdate = getTeamFromCompetition(resultAfterThirdUpdate, secondTeam.teamName());
 
-        assertThat(firstTeamSummaryAfterThirdUpdate.teamMultipliedPoints())
-            .as("Expected first team to have no change to points: %s", resultAfterThirdUpdate)
-            .isEqualTo(15_000L);
-        assertThat(firstTeamSummaryAfterThirdUpdate.retiredUsers())
-            .as("Expected first team to have one retired user: %s", resultAfterThirdUpdate)
+        // Only the second team has the new points of the moved user
+        assertPointsAndNumberOfUsers(firstTeamSummaryAfterThirdUpdate, 15_000L, 1, 1);
+        assertPointsAndNumberOfUsers(secondTeamSummaryAfterThirdUpdate, 11_000L, 2, 0);
+    }
+
+    private static UserSummary getCurrentStats(final Team team, final User user) throws FoldingRestException {
+        final TeamSummary teamSummary = getTeamFromCompetition(TeamCompetitionStatsUtils.getStats(), team.teamName());
+        return getActiveUserFromTeam(teamSummary, user.displayName());
+    }
+
+    private static void earnPoints(final long points, final User... users) throws FoldingRestException {
+        for (final User user : users) {
+            StubbedFoldingEndpointUtils.addPoints(user, points);
+        }
+        manuallyUpdateStats();
+    }
+
+    private static void deleteUser(final User user) throws FoldingRestException {
+        final HttpResponse<Void> response = USER_REQUEST_SENDER.delete(user.id(), ADMIN_USER.userName(), ADMIN_USER.password());
+        assertThat(response.statusCode())
+            .as("Expected user to be deleted: %s", response)
+            .isEqualTo(HttpURLConnection.HTTP_OK);
+    }
+
+    // The multiplier of the user's hardware is 1, so the multiplied points are the same as the points
+    private static void assertStatsOfOnlyUser(final AllTeamsSummary result, final Team team, final User user, final long points, final int units)
+        throws FoldingRestException {
+        assertThat(result.competitionSummary())
+            .as("Unexpected stats for competition: %s", result)
+            .extracting(CompetitionSummary::totalPoints, CompetitionSummary::totalMultipliedPoints, CompetitionSummary::totalUnits)
+            .containsExactly(points, points, units);
+        assertThat(result.teams())
+            .as("Expected exactly 1 team: %s", result)
             .hasSize(1);
 
-        assertThat(secondTeamSummaryAfterThirdUpdate.teamMultipliedPoints())
-            .as("Expected second team to have new points from the moved user: %s", resultAfterThirdUpdate)
-            .isEqualTo(11_000L);
+        final TeamSummary teamSummary = getTeamFromCompetition(result, team.teamName());
+        assertThat(teamSummary)
+            .as("Unexpected stats for team")
+            .extracting(TeamSummary::teamPoints, TeamSummary::teamMultipliedPoints, TeamSummary::teamUnits)
+            .containsExactly(points, points, units);
+        assertNumberOfUsers(teamSummary, 1, 0);
+
+        assertThat(getActiveUserFromTeam(teamSummary, user.displayName()))
+            .as("Unexpected stats for user")
+            .extracting(UserSummary::points, UserSummary::multipliedPoints, UserSummary::units)
+            .containsExactly(points, points, units);
+    }
+
+    private static void assertRank(final AllTeamsSummary result, final Team team, final int expectedRank) throws FoldingRestException {
+        assertThat(getTeamFromCompetition(result, team.teamName()).rank())
+            .as("Unexpected rank for team '%s': %s", team.teamName(), result)
+            .isEqualTo(expectedRank);
+    }
+
+    private static void assertPointsAndNumberOfUsers(final TeamSummary teamSummary, final long multipliedPoints, final int active,
+        final int retired) {
+        assertThat(teamSummary.teamMultipliedPoints())
+            .as("Unexpected points for team: %s", teamSummary)
+            .isEqualTo(multipliedPoints);
+        assertNumberOfUsers(teamSummary, active, retired);
+    }
+
+    private static void assertNumberOfUsers(final TeamSummary teamSummary, final int active, final int retired) {
+        assertThat(teamSummary.activeUsers())
+            .as("Unexpected number of active users: %s", teamSummary)
+            .hasSize(active);
+        assertThat(teamSummary.retiredUsers())
+            .as("Unexpected number of retired users: %s", teamSummary)
+            .hasSize(retired);
+    }
+
+    private static void assertActiveUserPoints(final TeamSummary teamSummary, final String displayName, final long multipliedPoints)
+        throws FoldingRestException {
+        assertThat(getActiveUserFromTeam(teamSummary, displayName).multipliedPoints())
+            .as("Unexpected points for active user '%s': %s", displayName, teamSummary)
+            .isEqualTo(multipliedPoints);
+    }
+
+    private static void assertRetiredUserPoints(final TeamSummary teamSummary, final String displayName, final long multipliedPoints)
+        throws FoldingRestException {
+        assertThat(getRetiredUserFromTeam(teamSummary, displayName).multipliedPoints())
+            .as("Unexpected points for retired user '%s': %s", displayName, teamSummary)
+            .isEqualTo(multipliedPoints);
     }
 }

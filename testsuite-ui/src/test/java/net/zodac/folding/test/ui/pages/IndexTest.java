@@ -23,6 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Objects;
 import net.zodac.folding.test.ui.model.Attribute;
 import net.zodac.folding.test.ui.model.NavigationBar;
 import net.zodac.folding.test.ui.model.Tag;
@@ -31,6 +32,7 @@ import net.zodac.folding.test.ui.util.FrontendLink;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
 /**
@@ -40,6 +42,8 @@ class IndexTest {
 
     private static final int PAGE_INDEX_IN_NAVIGATION_BAR = 0;
     private static final FrontendLink FRONTEND_LINK = FrontendLink.INDEX_URL;
+    private static final int LEADERBOARD_INDEX = 1;
+    private static final int NONE = -1;
 
     @ParameterizedTest
     @EnumSource(BrowserType.class)
@@ -75,86 +79,18 @@ class IndexTest {
                 }
             }
 
-            // Verifying viewing tabs exist and the leaderboard is loaded by default
-            final By viewingButtonDivBy = By.id("view_buttons");
-            final WebElement viewingButtonsDiv = driver.findElement(viewingButtonDivBy);
-
-            final String buttonsTagValue = "button";
-            final By buttons = By.tagName(buttonsTagValue);
-            final List<WebElement> viewingButtons = viewingButtonsDiv.findElements(buttons);
-
+            // Verifying viewing tabs and content divs exist, and the leaderboard is loaded by default
+            final List<WebElement> viewingButtons = findViewingButtons(driver);
             assertThat(viewingButtons)
-                .hasSize(4);
+                .extracting(WebElement::getText)
+                .containsExactly("Summary", "Leaderboard", "Team Stats", "Category Leaderboard");
 
-            final WebElement viewingButton1 = viewingButtons.getFirst();
-            assertThat(viewingButton1.getText())
-                .isEqualTo("Summary");
-            assertThat(viewingButton1.getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-
-            // Active button
-            final WebElement viewingButton2 = viewingButtons.get(1);
-            assertThat(viewingButton2.getText())
-                .isEqualTo("Leaderboard");
-            assertThat(viewingButton2.getDomAttribute(Attribute.CLASS))
-                .contains("btn-success")
-                .doesNotContain("btn-primary");
-
-            final WebElement viewingButton3 = viewingButtons.get(2);
-            assertThat(viewingButton3.getText())
-                .isEqualTo("Team Stats");
-            assertThat(viewingButton3.getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-
-            final WebElement viewingButton4 = viewingButtons.get(3);
-            assertThat(viewingButton4.getText())
-                .isEqualTo("Category Leaderboard");
-            assertThat(viewingButton4.getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-
-            // Verifying content divs exist and only leaderboard is shown
-            final By mainDivBy = By.id("main_parent");
-            final WebElement mainParent = driver.findElement(mainDivBy);
-
-            final String divTagValue = "div";
-            final By divs = By.tagName(divTagValue);
-            final List<WebElement> mainDivs = mainParent.findElements(divs);
-
+            final List<WebElement> mainDivs = findMainDivs(driver);
             assertThat(mainDivs)
-                .hasSize(4);
+                .extracting(mainDiv -> mainDiv.getDomAttribute(Attribute.ID))
+                .containsExactly("summary_div", "leaderboard_div", "stats_div", "category_div");
 
-            final WebElement mainDiv1 = mainDivs.getFirst();
-            assertThat(mainDiv1.getDomAttribute(Attribute.ID))
-                .isEqualTo("summary_div");
-            assertThat(mainDiv1.getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-
-            // Active div
-            final WebElement mainDiv2 = mainDivs.get(1);
-            assertThat(mainDiv2.getDomAttribute(Attribute.ID))
-                .isEqualTo("leaderboard_div");
-            assertThat(mainDiv2.getDomAttribute(Attribute.CLASS)).contains(
-                "collapse",
-                "show"
-            );
-
-            final WebElement mainDiv3 = mainDivs.get(2);
-            assertThat(mainDiv3.getDomAttribute(Attribute.ID))
-                .isEqualTo("stats_div");
-            assertThat(mainDiv3.getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-
-            final WebElement mainDiv4 = mainDivs.get(3);
-            assertThat(mainDiv4.getDomAttribute(Attribute.ID))
-                .isEqualTo("category_div");
-            assertThat(mainDiv4.getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
+            assertOnlyOneIsShown(viewingButtons, mainDivs, LEADERBOARD_INDEX);
         });
     }
 
@@ -166,322 +102,26 @@ class IndexTest {
         executeWithDriver(browserType, driver -> {
             driver.navigate().to(FRONTEND_LINK.url());
 
-            final By viewingButtonDivBy = By.id("view_buttons");
-            final WebElement viewingButtonsDiv = driver.findElement(viewingButtonDivBy);
+            final List<WebElement> viewingButtons = findViewingButtons(driver);
+            final List<WebElement> mainDivs = findMainDivs(driver);
+            assertOnlyOneIsShown(viewingButtons, mainDivs, LEADERBOARD_INDEX);
 
-            final String buttonsTagValue = "button";
-            final By buttons = By.tagName(buttonsTagValue);
-            final List<WebElement> viewingButtons = viewingButtonsDiv.findElements(buttons);
+            // Click the button of the open div, to disable it and close its div
+            click(viewingButtons.get(LEADERBOARD_INDEX));
+            assertOnlyOneIsShown(viewingButtons, mainDivs, NONE);
 
-            final By mainDivBy = By.id("main_parent");
-            final WebElement mainParent = driver.findElement(mainDivBy);
+            // Click each of the other buttons, to enable it and open its div, then again to disable it and close its div
+            for (final int index : List.of(0, 2, 3)) {
+                click(viewingButtons.get(index));
+                assertOnlyOneIsShown(viewingButtons, mainDivs, index);
 
-            final String divTagValue = "div";
-            final By divs = By.tagName(divTagValue);
-            final List<WebElement> mainDivs = mainParent.findElements(divs);
-
-            // Default state - off/on/off/off
-            assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("btn-success")
-                .doesNotContain("btn-primary");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS)).contains(
-                "collapse",
-                "show"
-            );
-            assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-
-            // Click 2nd button to disable it and close its div
-            viewingButtons.get(1).click();
-            try {
-                Thread.sleep(Duration.ofSeconds(1L));
-            } catch (final InterruptedException e) {
-                Thread.currentThread().interrupt();
+                click(viewingButtons.get(index));
+                assertOnlyOneIsShown(viewingButtons, mainDivs, NONE);
             }
 
-            // New state - off/off/off/off
-            assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-
-            // Click 1st button to enable it and open its div
-            viewingButtons.getFirst().click();
-            try {
-                Thread.sleep(Duration.ofSeconds(1L));
-            } catch (final InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-
-            // New state - on/off/off/off
-            assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("btn-success")
-                .doesNotContain("btn-primary");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS)).contains(
-                "collapse",
-                "show"
-            );
-            assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-
-            // Click 1st button to disable it and close its div
-            viewingButtons.getFirst().click();
-            try {
-                Thread.sleep(Duration.ofSeconds(1L));
-            } catch (final InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-
-            // New state - off/off/off/off
-            assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-
-            // Click 3rd button to enable it and open its div
-            viewingButtons.get(2).click();
-            try {
-                Thread.sleep(Duration.ofSeconds(1L));
-            } catch (final InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-
-            // New state - off/off/on/off
-            assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("btn-success")
-                .doesNotContain("btn-primary");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS)).contains(
-                "collapse",
-                "show"
-            );
-            assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-
-            // Click 3rd button to disable it and close its div
-            viewingButtons.get(2).click();
-            try {
-                Thread.sleep(Duration.ofSeconds(1L));
-            } catch (final InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-
-            // New state - off/off/off/off
-            assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-
-            // Click 4th button to enable it and open its div
-            viewingButtons.get(3).click();
-            try {
-                Thread.sleep(Duration.ofSeconds(1L));
-            } catch (final InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-
-            // New state - off/off/off/on
-            assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("btn-success")
-                .doesNotContain("btn-primary");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS)).contains(
-                "collapse",
-                "show"
-            );
-
-            // Click 4th button to disable it and close its div
-            viewingButtons.get(3).click();
-            try {
-                Thread.sleep(Duration.ofSeconds(1L));
-            } catch (final InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-
-            // New state - off/off/off/off
-            assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-
-            // Click 2nd button to enable it and open its div
-            viewingButtons.get(1).click();
-            try {
-                Thread.sleep(Duration.ofSeconds(1L));
-            } catch (final InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-
-            // Default state - off/on/off/off
-            assertThat(viewingButtons.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.getFirst().getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(1).getDomAttribute(Attribute.CLASS))
-                .contains("btn-success")
-                .doesNotContain("btn-primary");
-            assertThat(mainDivs.get(1).getDomAttribute(Attribute.CLASS)).contains(
-                "collapse",
-                "show"
-            );
-            assertThat(viewingButtons.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(2).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
-            assertThat(viewingButtons.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("btn-primary")
-                .doesNotContain("btn-success");
-            assertThat(mainDivs.get(3).getDomAttribute(Attribute.CLASS))
-                .contains("collapse")
-                .doesNotContain("show");
+            // Back to the default state
+            click(viewingButtons.get(LEADERBOARD_INDEX));
+            assertOnlyOneIsShown(viewingButtons, mainDivs, LEADERBOARD_INDEX);
         });
     }
 
@@ -544,5 +184,40 @@ class IndexTest {
                 .contains("collapse")
                 .doesNotContain("show");
         });
+    }
+
+    private static List<WebElement> findViewingButtons(final WebDriver driver) {
+        return driver.findElement(By.id("view_buttons")).findElements(By.tagName("button"));
+    }
+
+    private static List<WebElement> findMainDivs(final WebDriver driver) {
+        return driver.findElement(By.id("main_parent")).findElements(By.tagName("div"));
+    }
+
+    private static void click(final WebElement viewingButton) {
+        viewingButton.click();
+        try {
+            Thread.sleep(Duration.ofSeconds(1L)); // For the animation of the div
+        } catch (final InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private static void assertOnlyOneIsShown(final List<? extends WebElement> viewingButtons, final List<? extends WebElement> mainDivs,
+        final int shownIndex) {
+        for (int i = 0; i < viewingButtons.size(); i++) {
+            final boolean isShown = i == shownIndex;
+            assertThat(viewingButtons.get(i).getDomAttribute(Attribute.CLASS))
+                .as("Expected button %d to be %s", i, isShown ? "enabled" : "disabled")
+                .contains(isShown ? "btn-success" : "btn-primary")
+                .doesNotContain(isShown ? "btn-primary" : "btn-success");
+
+            final List<String> divClasses = List.of(Objects.requireNonNull(mainDivs.get(i).getDomAttribute(Attribute.CLASS)).split(" "));
+            assertThat(divClasses)
+                .contains("collapse");
+            assertThat(divClasses.contains("show"))
+                .as("Expected div %d to be %s", i, isShown ? "open" : "closed")
+                .isEqualTo(isShown);
+        }
     }
 }

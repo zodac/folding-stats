@@ -192,44 +192,26 @@ class TeamCompetitionLeaderboardTest {
             .as("Incorrect number of %s user summaries returned:", Category.WILDCARD, response.body())
             .isEmpty();
 
-        final UserCategoryLeaderboardEntry firstResult = firstCategoryUsers.getFirst();
-        assertThat(firstResult.user().displayName())
-            .as("Did not receive the expected user for rank 1, category %s: %s", Category.AMD_GPU, response.body())
-            .isEqualTo(secondUser.displayName());
-        assertThat(firstResult)
-            .as("Did not receive the expected result for rank 1, category %s: %s", Category.AMD_GPU, response.body())
-            .extracting("rank", "multipliedPoints", "diffToLeader", "diffToNext")
-            .containsExactly(1, 15_000L, 0L, 0L);
-
-        final UserCategoryLeaderboardEntry secondResult = firstCategoryUsers.get(1);
-        assertThat(secondResult.user().displayName())
-            .as("Did not receive the expected user for rank 2, category %s: %s", Category.AMD_GPU, response.body())
-            .isEqualTo(firstUser.displayName());
-        assertThat(secondResult)
-            .as("Did not receive the expected result for rank 2, category %s: %s", Category.AMD_GPU, response.body())
-            .extracting("rank", "multipliedPoints", "diffToLeader", "diffToNext")
-            .containsExactly(2, 10_000L, 5_000L, 5_000L);
-
-        final UserCategoryLeaderboardEntry thirdResult = firstCategoryUsers.get(2);
-        assertThat(thirdResult.user().displayName())
-            .as("Did not receive the expected user for rank 3, category %s: %s", Category.AMD_GPU, response.body())
-            .isEqualTo(thirdUser.displayName());
-        assertThat(thirdResult)
-            .as("Did not receive the expected result for rank 3, category %s: %s", Category.AMD_GPU, response.body())
-            .extracting("rank", "multipliedPoints", "diffToLeader", "diffToNext")
-            .containsExactly(3, 1_000L, 14_000L, 9_000L);
+        assertUser(firstCategoryUsers.getFirst(), secondUser, 1, 15_000L, 0L, 0L);
+        assertUser(firstCategoryUsers.get(1), firstUser, 2, 10_000L, 5_000L, 5_000L);
+        assertUser(firstCategoryUsers.get(2), thirdUser, 3, 1_000L, 14_000L, 9_000L);
 
         final UserCategoryLeaderboardEntry fourthResult = secondCategoryUsers.getFirst();
-        assertThat(fourthResult.user().displayName())
-            .as("Did not receive the expected user for rank 1, category %s: %s", Category.NVIDIA_GPU, response.body())
-            .isEqualTo(fourthUser.displayName());
-        assertThat(fourthResult)
-            .as("Did not receive the expected result for rank 1, category %s: %s", Category.NVIDIA_GPU, response.body())
-            .extracting("rank", "multipliedPoints", "diffToLeader", "diffToNext")
-            .containsExactly(1, 1_000L, 0L, 0L);
+        assertUser(fourthResult, fourthUser, 1, 1_000L, 0L, 0L);
 
         assertThat(fourthResult.user().passkey())
             .as("Expected user passkey to be masked: %s", response.body())
             .contains("*");
+    }
+
+    private static void assertUser(final UserCategoryLeaderboardEntry entry, final User expectedUser, final int rank, final long multipliedPoints,
+        final long diffToLeader, final long diffToNext) {
+        assertThat(entry.user().displayName())
+            .as("Did not receive the expected user for rank %s: %s", rank, entry)
+            .isEqualTo(expectedUser.displayName());
+        assertThat(entry)
+            .as("Did not receive the expected result for rank %s", rank)
+            .extracting("rank", "multipliedPoints", "diffToLeader", "diffToNext")
+            .containsExactly(rank, multipliedPoints, diffToLeader, diffToNext);
     }
 }

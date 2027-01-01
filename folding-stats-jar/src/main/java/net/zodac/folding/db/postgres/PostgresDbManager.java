@@ -18,38 +18,22 @@
 package net.zodac.folding.db.postgres;
 
 import static net.zodac.folding.api.util.DateTimeConverterUtils.formatMonth;
+import static net.zodac.folding.db.postgres.QueryExecutor.executeQuery;
 import static net.zodac.folding.db.postgres.gen.Routines.crypt;
 import static net.zodac.folding.db.postgres.gen.tables.Hardware.HARDWARE;
 import static net.zodac.folding.db.postgres.gen.tables.MonthlyResults.MONTHLY_RESULTS;
-import static net.zodac.folding.db.postgres.gen.tables.RetiredUserStats.RETIRED_USER_STATS;
 import static net.zodac.folding.db.postgres.gen.tables.SystemUsers.SYSTEM_USERS;
 import static net.zodac.folding.db.postgres.gen.tables.Teams.TEAMS;
-import static net.zodac.folding.db.postgres.gen.tables.UserChanges.USER_CHANGES;
-import static net.zodac.folding.db.postgres.gen.tables.UserInitialStats.USER_INITIAL_STATS;
-import static net.zodac.folding.db.postgres.gen.tables.UserOffsetTcStats.USER_OFFSET_TC_STATS;
-import static net.zodac.folding.db.postgres.gen.tables.UserTcStatsHourly.USER_TC_STATS_HOURLY;
-import static net.zodac.folding.db.postgres.gen.tables.UserTotalStats.USER_TOTAL_STATS;
 import static net.zodac.folding.db.postgres.gen.tables.Users.USERS;
-import static org.jooq.impl.DSL.day;
 import static org.jooq.impl.DSL.field;
-import static org.jooq.impl.DSL.hour;
-import static org.jooq.impl.DSL.max;
 import static org.jooq.impl.DSL.month;
 import static org.jooq.impl.DSL.year;
 
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.time.LocalDateTime;
 import java.time.Month;
 import java.time.Year;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
-import java.util.function.Function;
 import javax.sql.DataSource;
 import net.zodac.folding.api.UserAuthenticationResult;
 import net.zodac.folding.api.db.DbManager;
@@ -63,17 +47,12 @@ import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.api.tc.stats.UserTcStats;
-import net.zodac.folding.api.util.DateTimeConverterUtils;
-import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.api.util.DecodedLoginCredentials;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.rest.api.tc.historic.HistoricStats;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.jooq.DSLContext;
-import org.jooq.SQLDialect;
-import org.jooq.impl.DSL;
 
 /**
  * Implementation of {@link DbManager} for <b>PostgreSQL</b> databases.
@@ -85,7 +64,6 @@ import org.jooq.impl.DSL;
  */
 public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
-    private static final DateTimeUtils DATE_TIME_UTILS = DateTimeUtils.create();
     private static final Logger SQL_LOGGER = LogManager.getLogger(LoggerName.SQL.get());
     private static final int SINGLE_RESULT = 1;
 
@@ -101,7 +79,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Hardware createHardware(final Hardware hardware) {
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .insertInto(HARDWARE)
                 .columns(
@@ -133,7 +111,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Collection<Hardware> getAllHardware() {
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .select()
                 .from(HARDWARE)
@@ -151,7 +129,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Optional<Hardware> getHardware(final int hardwareId) {
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .select()
                 .from(HARDWARE)
@@ -169,7 +147,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Hardware updateHardware(final Hardware hardwareToUpdate) {
-        executeQuery(queryContext -> {
+        executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .update(HARDWARE)
                 .set(HARDWARE.HARDWARE_NAME, hardwareToUpdate.hardwareName())
@@ -190,7 +168,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public void deleteHardware(final int hardwareId) {
-        executeQuery(queryContext -> {
+        executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .deleteFrom(HARDWARE)
                 .where(HARDWARE.HARDWARE_ID.equal(hardwareId));
@@ -202,7 +180,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Team createTeam(final Team team) {
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .insertInto(TEAMS)
                 .columns(TEAMS.TEAM_NAME, TEAMS.TEAM_DESCRIPTION, TEAMS.FORUM_LINK)
@@ -220,7 +198,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Collection<Team> getAllTeams() {
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .select()
                 .from(TEAMS)
@@ -238,7 +216,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Optional<Team> getTeam(final int teamId) {
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .select()
                 .from(TEAMS)
@@ -256,7 +234,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Team updateTeam(final Team teamToUpdate) {
-        executeQuery(queryContext -> {
+        executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .update(TEAMS)
                 .set(TEAMS.TEAM_NAME, teamToUpdate.teamName())
@@ -275,7 +253,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
     @Override
     public void deleteTeam(final int teamId) {
         SQL_LOGGER.info("Deleting team {} from DB", teamId);
-        executeQuery(queryContext -> {
+        executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .deleteFrom(TEAMS)
                 .where(TEAMS.TEAM_ID.equal(teamId));
@@ -287,7 +265,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public User createUser(final User user) {
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .insertInto(USERS)
                 .columns(
@@ -325,7 +303,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Collection<User> getAllUsers() {
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .select()
                 .from(USERS)
@@ -346,7 +324,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public Optional<User> getUser(final int userId) {
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .select()
                 .from(USERS)
@@ -367,7 +345,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public User updateUser(final User userToUpdate) {
-        executeQuery(queryContext -> {
+        executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .update(USERS)
                 .set(USERS.FOLDING_USERNAME, userToUpdate.foldingUserName())
@@ -391,7 +369,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public void deleteUser(final int userId) {
-        executeQuery(queryContext -> {
+        executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .deleteFrom(USERS)
                 .where(USERS.USER_ID.equal(userId));
@@ -403,657 +381,102 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
 
     @Override
     public UserChange createUserChange(final UserChange userChange) {
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .insertInto(USER_CHANGES)
-                .columns(
-                USER_CHANGES.CREATED_UTC_TIMESTAMP,
-                USER_CHANGES.UPDATED_UTC_TIMESTAMP,
-                USER_CHANGES.USER_ID,
-                USER_CHANGES.PREVIOUS_USER,
-                USER_CHANGES.NEW_USER,
-                USER_CHANGES.STATE
-            )
-                .values(
-                userChange.createdUtcTimestamp(),
-                userChange.updatedUtcTimestamp(),
-                userChange.previousUser().id(),
-                RestUtilConstants.JSON_MAPPER.writeValueAsString(userChange.previousUser()),
-                RestUtilConstants.JSON_MAPPER.writeValueAsString(userChange.newUser()),
-                userChange.state().toString()
-            )
-                .returning(USER_CHANGES.USER_CHANGE_ID);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            final int userChangeId = query
-                .fetch()
-                .getFirst()
-                .getUserChangeId();
-            return UserChange.updateWithId(userChangeId, userChange);
-        });
+        return new UserChangeQueries(dataSource).createUserChange(userChange);
     }
 
     @Override
     public Collection<UserChange> getAllUserChanges(final Collection<UserChangeState> states, final long numberOfMonths) {
-        return numberOfMonths == 0L
-            ? getAllUserChangesWithState(states)
-            : getAllUserChangesWithStateForPastMonths(states, numberOfMonths);
-    }
-
-    private List<UserChange> getAllUserChangesWithState(final Collection<UserChangeState> states) {
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select()
-                .from(USER_CHANGES)
-                .where(USER_CHANGES.STATE.in(states))
-                .orderBy(USER_CHANGES.USER_CHANGE_ID.asc());
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_CHANGES)
-                .stream()
-                .map(RecordConverter::toUserChange)
-                .toList();
-        });
-    }
-
-    private List<UserChange> getAllUserChangesWithStateForPastMonths(final Collection<UserChangeState> states, final long numberOfMonths) {
-        final LocalDateTime toTime = DATE_TIME_UTILS.currentUtcLocalDateTime();
-        final LocalDateTime fromTime = toTime.minusMonths(numberOfMonths);
-
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select()
-                .from(USER_CHANGES)
-                .where(USER_CHANGES.STATE.in(states))
-                .and(USER_CHANGES.UPDATED_UTC_TIMESTAMP.between(fromTime).and(toTime))
-                .orderBy(USER_CHANGES.USER_CHANGE_ID.asc());
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_CHANGES)
-                .stream()
-                .map(RecordConverter::toUserChange)
-                .toList();
-        });
+        return new UserChangeQueries(dataSource).getAllUserChanges(states, numberOfMonths);
     }
 
     @Override
     public Optional<UserChange> getUserChange(final int userChangeId) {
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select()
-                .from(USER_CHANGES)
-                .where(USER_CHANGES.USER_CHANGE_ID.equal(userChangeId));
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_CHANGES)
-                .stream()
-                .map(RecordConverter::toUserChange)
-                .findAny();
-        });
+        return new UserChangeQueries(dataSource).getUserChange(userChangeId);
     }
 
     @Override
     public UserChange updateUserChange(final UserChange userChangeToUpdate) {
-        executeQuery(queryContext -> {
-            final var query = queryContext
-                .update(USER_CHANGES)
-                .set(USER_CHANGES.CREATED_UTC_TIMESTAMP, userChangeToUpdate.createdUtcTimestamp())
-                .set(USER_CHANGES.UPDATED_UTC_TIMESTAMP, userChangeToUpdate.updatedUtcTimestamp())
-                .set(USER_CHANGES.PREVIOUS_USER, RestUtilConstants.JSON_MAPPER.writeValueAsString(userChangeToUpdate.previousUser()))
-                .set(USER_CHANGES.NEW_USER, RestUtilConstants.JSON_MAPPER.writeValueAsString(userChangeToUpdate.newUser()))
-                .set(USER_CHANGES.STATE, userChangeToUpdate.state().toString())
-                .where(USER_CHANGES.USER_CHANGE_ID.equal(userChangeToUpdate.id()));
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query.execute();
-        });
-
-        // The DB makes no change to this object, so we simply return the provided one
-        return userChangeToUpdate;
+        return new UserChangeQueries(dataSource).updateUserChange(userChangeToUpdate);
     }
 
     @Override
     public UserTcStats createHourlyTcStats(final UserTcStats userTcStats) {
-        SQL_LOGGER.debug("Inserting TC stats for user ID: {}", userTcStats.userId());
-
-        executeQuery(queryContext -> {
-            final var query = queryContext
-                .insertInto(USER_TC_STATS_HOURLY)
-                .columns(
-                USER_TC_STATS_HOURLY.USER_ID,
-                USER_TC_STATS_HOURLY.UTC_TIMESTAMP,
-                USER_TC_STATS_HOURLY.TC_POINTS,
-                USER_TC_STATS_HOURLY.TC_POINTS_MULTIPLIED,
-                USER_TC_STATS_HOURLY.TC_UNITS
-            )
-                .values(
-                userTcStats.userId(),
-                DateTimeConverterUtils.toUtcLocalDateTime(userTcStats.timestamp()),
-                userTcStats.points(),
-                userTcStats.multipliedPoints(),
-                userTcStats.units()
-            );
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query.execute();
-        });
-
-        // The DB makes no change to this object, so we simply return the provided one
-        return userTcStats;
+        return new StatsQueries(dataSource).createHourlyTcStats(userTcStats);
     }
 
     @Override
     public Optional<UserTcStats> getHourlyTcStats(final int userId) {
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select(
-                USER_TC_STATS_HOURLY.USER_ID,
-                USER_TC_STATS_HOURLY.UTC_TIMESTAMP,
-                USER_TC_STATS_HOURLY.TC_POINTS,
-                USER_TC_STATS_HOURLY.TC_POINTS_MULTIPLIED,
-                USER_TC_STATS_HOURLY.TC_UNITS
-            )
-                .from(USER_TC_STATS_HOURLY)
-                .where(USER_TC_STATS_HOURLY.USER_ID.equal(userId))
-                .orderBy(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.desc())
-                .limit(SINGLE_RESULT);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_TC_STATS_HOURLY)
-                .stream()
-                .map(RecordConverter::toUserTcStats)
-                .findAny();
-        });
+        return new StatsQueries(dataSource).getHourlyTcStats(userId);
     }
 
     @Override
     public Collection<HistoricStats> getHistoricStatsHourly(final int userId, final Year year, final Month month, final int day) {
-        SQL_LOGGER.info("Getting historic hourly user TC stats for {}/{}/{} for user {}", () -> year, () -> formatMonth(month),
-            () -> day, () -> userId);
-
-        final String selectSqlStatement = """
-            SELECT
-                MAX(utc_timestamp) AS hourly_timestamp,
-                MAX(tc_points) AS total_points,
-                MAX(tc_points_multiplied) AS total_points_multiplied,
-                MAX(tc_units) AS total_units,
-                COALESCE(MAX(tc_points) - LAG(MAX(tc_points)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points,
-                COALESCE(MAX(tc_points_multiplied) - LAG(MAX(tc_points_multiplied)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points_multiplied,
-                COALESCE(MAX(tc_units) - LAG(MAX(tc_units)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_units
-             FROM user_tc_stats_hourly
-             WHERE
-                utc_timestamp BETWEEN ? AND ?
-             AND
-                user_id = ?
-             GROUP BY EXTRACT(HOUR FROM utc_timestamp)
-             ORDER BY EXTRACT(HOUR FROM utc_timestamp) ASC;
-            """;
-
-        try (final Connection connection = dataSource.getConnection();
-            final PreparedStatement preparedStatement = connection.prepareStatement(selectSqlStatement)) {
-
-            preparedStatement.setTimestamp(1, DateTimeConverterUtils.getFirstTimestampOf(year, month, day));
-            preparedStatement.setTimestamp(2, DateTimeConverterUtils.getLastTimestampOf(year, month, day));
-            preparedStatement.setInt(3, userId);
-
-            SQL_LOGGER.debug("Executing prepared statement: '{}'", preparedStatement);
-            try (final ResultSet resultSet = preparedStatement.executeQuery()) {
-
-                final Collection<HistoricStats> userStats = new ArrayList<>();
-
-                // First entry will be zeroed, so we need to manually get the first hour's stats for the user
-                if (resultSet.next()) {
-                    final UserTcStats totalTcStats = UserTcStats.create(
-                        userId,
-                        resultSet.getTimestamp("hourly_timestamp"),
-                        resultSet.getLong("total_points"),
-                        resultSet.getLong("total_points_multiplied"),
-                        resultSet.getInt("total_units")
-                    );
-                    final UserTcStats userTcStats = totalTcStats.subtract(getLastTcStatsBeforeDay(userId, year, month, day));
-
-                    userStats.add(
-                        HistoricStats.create(
-                        resultSet.getTimestamp("hourly_timestamp").toLocalDateTime(),
-                        userTcStats.points(),
-                        userTcStats.multipliedPoints(),
-                        userTcStats.units()
-                    )
-                    );
-                }
-
-                // All remaining entries will be diff-ed from the previous entry
-                while (resultSet.next()) {
-                    userStats.add(
-                        HistoricStats.create(
-                        resultSet.getTimestamp("hourly_timestamp").toLocalDateTime(),
-                        resultSet.getLong("diff_points"),
-                        resultSet.getLong("diff_points_multiplied"),
-                        resultSet.getInt("diff_units")
-                    )
-                    );
-                }
-
-                return userStats;
-            }
-        } catch (final DatabaseConnectionException e) {
-            SQL_LOGGER.warn("Unable to get the stats for the first hour of {}/{}/{} for user {}", year, formatMonth(month), day, userId);
-            throw e;
-        } catch (final SQLException e) {
-            throw new DatabaseConnectionException("Error opening connection to the DB", e);
-        }
-    }
-
-    // The stats are a running total for the month, so anything from an earlier month is not included
-    private UserTcStats getLastTcStatsBeforeDay(final int userId, final Year year, final Month month, final int day) {
-        SQL_LOGGER.debug("Getting last TC stats for user {} in the month before {}/{}/{}", userId, year.getValue(), month.getValue(), day);
-
-        return executeQuery(queryContext -> {
-            final LocalDateTime startOfMonth = DateTimeConverterUtils.getLocalDateTimeOf(year, month);
-            final LocalDateTime startOfDay = DateTimeConverterUtils.getLocalDateTimeOf(year, month, day, 0, 0, 0);
-
-            final var query = queryContext
-                .select()
-                .from(USER_TC_STATS_HOURLY)
-                .where(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.greaterOrEqual(startOfMonth))
-                .and(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.lessThan(startOfDay))
-                .and(USER_TC_STATS_HOURLY.USER_ID.equal(userId))
-                .orderBy(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.desc())
-                .limit(SINGLE_RESULT);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_TC_STATS_HOURLY)
-                .stream()
-                .map(RecordConverter::toUserTcStats)
-                .findAny()
-                .orElse(UserTcStats.empty(userId));
-        });
+        return new HistoricStatsQueries(dataSource).getHistoricStatsHourly(userId, year, month, day);
     }
 
     @Override
     public Collection<HistoricStats> getHistoricStatsDaily(final int userId, final Year year, final Month month) {
-        SQL_LOGGER.info("Getting historic daily user TC stats for {}/{} for user {}", () -> formatMonth(month), () -> year, () -> userId);
-
-        // TODO: Convert to jOOQ
-        final String selectSqlStatement = """
-            SELECT utc_timestamp::DATE AS daily_timestamp,
-                COALESCE(MAX(tc_points) - LAG(MAX(tc_points)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points,
-                COALESCE(MAX(tc_points_multiplied) - LAG(MAX(tc_points_multiplied)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_points_multiplied,
-                COALESCE(MAX(tc_units) - LAG(MAX(tc_units)) OVER (ORDER BY MIN(utc_timestamp)), 0) AS diff_units
-             FROM user_tc_stats_hourly
-             WHERE
-                EXTRACT(MONTH FROM utc_timestamp) = ?
-             AND
-                EXTRACT(YEAR FROM utc_timestamp) = ?
-             AND
-                user_id = ?
-             GROUP BY utc_timestamp::DATE
-             ORDER BY utc_timestamp::DATE ASC;
-            """;
-
-        try (final Connection connection = dataSource.getConnection();
-            final PreparedStatement preparedStatement = connection.prepareStatement(selectSqlStatement)) {
-
-            preparedStatement.setInt(1, month.getValue());
-            preparedStatement.setInt(2, year.getValue());
-            preparedStatement.setInt(3, userId);
-
-            SQL_LOGGER.debug("Executing prepared statement: '{}'", preparedStatement);
-            try (final ResultSet resultSet = preparedStatement.executeQuery()) {
-
-                final Collection<HistoricStats> userStats = new ArrayList<>();
-
-                // First entry will be zeroed, so we need to manually get the first day's stats for the user
-                if (resultSet.next()) {
-                    retrieveFirstEntry(userId, month, resultSet, userStats);
-                }
-
-                // All remaining entries will be diff-ed from the previous entry
-                while (resultSet.next()) {
-                    userStats.add(
-                        HistoricStats.create(
-                        resultSet.getTimestamp("daily_timestamp").toLocalDateTime(),
-                        resultSet.getLong("diff_points"),
-                        resultSet.getLong("diff_points_multiplied"),
-                        resultSet.getInt("diff_units")
-                    )
-                    );
-                }
-
-                return userStats;
-            }
-        } catch (final SQLException e) {
-            throw new DatabaseConnectionException("Error opening connection to the DB", e);
-        }
-    }
-
-    private void retrieveFirstEntry(final int userId, final Month month, final ResultSet resultSet, final Collection<? super HistoricStats> userStats)
-        throws SQLException {
-        final LocalDateTime localDateTime = resultSet.getTimestamp("daily_timestamp").toLocalDateTime();
-        final UserTcStats userTcStats = getTcStatsForFirstDayOfMonth(localDateTime, userId);
-
-        if (userTcStats.isEmpty()) {
-            SQL_LOGGER.warn("Error getting historic stats for first day of {} for user with ID {}", formatMonth(month),
-                userId);
-        } else {
-            userStats.add(
-                HistoricStats.create(
-                localDateTime,
-                userTcStats.points(),
-                userTcStats.multipliedPoints(),
-                userTcStats.units()
-            )
-            );
-        }
+        return new HistoricStatsQueries(dataSource).getHistoricStatsDaily(userId, year, month);
     }
 
     @Override
     public Collection<HistoricStats> getHistoricStatsMonthly(final int userId, final Year year) {
-        SQL_LOGGER.debug("Getting historic monthly user TC stats for {} for user {}", year, userId);
-
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select(
-                max(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).as(USER_TC_STATS_HOURLY.UTC_TIMESTAMP.getName()),
-                max(USER_TC_STATS_HOURLY.TC_POINTS).as(USER_TC_STATS_HOURLY.TC_POINTS.getName()),
-                max(USER_TC_STATS_HOURLY.TC_POINTS_MULTIPLIED).as(USER_TC_STATS_HOURLY.TC_POINTS_MULTIPLIED.getName()),
-                max(USER_TC_STATS_HOURLY.TC_UNITS).as(USER_TC_STATS_HOURLY.TC_UNITS.getName())
-            )
-                .from(USER_TC_STATS_HOURLY)
-                .where(year(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).equal(year.getValue()))
-                .and(USER_TC_STATS_HOURLY.USER_ID.equal(userId))
-                .groupBy(month(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).cast(int.class))
-                .orderBy(month(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).cast(int.class).asc());
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query.fetch()
-                .into(USER_TC_STATS_HOURLY)
-                .stream()
-                .map(RecordConverter::toHistoricStats)
-                .toList();
-        });
-    }
-
-    private UserTcStats getTcStatsForFirstDayOfMonth(final LocalDateTime localDateTime, final int userId) {
-        SQL_LOGGER.debug("Getting TC stats for user {} on {}", userId, localDateTime);
-
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select()
-                .from(USER_TC_STATS_HOURLY)
-                .where(day(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).equal(localDateTime.getDayOfMonth()))
-                .and(month(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).equal(localDateTime.getMonth().getValue()))
-                .and(year(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).equal(localDateTime.getYear()))
-                .and(USER_TC_STATS_HOURLY.USER_ID.equal(userId))
-                .orderBy(hour(USER_TC_STATS_HOURLY.UTC_TIMESTAMP).desc())
-                .limit(SINGLE_RESULT);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_TC_STATS_HOURLY)
-                .stream()
-                .map(RecordConverter::toUserTcStats)
-                .findAny()
-                .orElse(UserTcStats.empty(userId));
-        });
+        return new HistoricStatsQueries(dataSource).getHistoricStatsMonthly(userId, year);
     }
 
     @Override
     public UserStats createInitialStats(final UserStats userStats) {
-        SQL_LOGGER.debug("Inserting initial stats for user {} to DB", userStats.userId());
-
-        executeQuery(queryContext -> {
-            final var query = queryContext
-                .insertInto(USER_INITIAL_STATS)
-                .columns(
-                USER_INITIAL_STATS.USER_ID,
-                USER_INITIAL_STATS.UTC_TIMESTAMP,
-                USER_INITIAL_STATS.INITIAL_POINTS,
-                USER_INITIAL_STATS.INITIAL_UNITS
-            )
-                .values(
-                userStats.userId(),
-                DateTimeConverterUtils.toUtcLocalDateTime(userStats.timestamp()),
-                userStats.points(),
-                userStats.units());
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query.execute();
-        });
-
-        return userStats;
+        return new StatsQueries(dataSource).createInitialStats(userStats);
     }
 
     @Override
     public Optional<UserStats> getInitialStats(final int userId) {
-        SQL_LOGGER.debug("Getting initial stats for user ID: {}", userId);
-
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select()
-                .from(USER_INITIAL_STATS)
-                .where(USER_INITIAL_STATS.USER_ID.equal(userId))
-                .orderBy(USER_INITIAL_STATS.UTC_TIMESTAMP.desc())
-                .limit(SINGLE_RESULT);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_INITIAL_STATS)
-                .stream()
-                .map(RecordConverter::toUserStats)
-                .findAny();
-        });
+        return new StatsQueries(dataSource).getInitialStats(userId);
     }
 
     @Override
     public UserStats createTotalStats(final UserStats userStats) {
-        SQL_LOGGER.debug("Inserting total stats for user ID {} to DB", userStats.userId());
-
-        executeQuery(queryContext -> {
-            final var query = queryContext
-                .insertInto(USER_TOTAL_STATS)
-                .columns(USER_TOTAL_STATS.USER_ID, USER_TOTAL_STATS.UTC_TIMESTAMP, USER_TOTAL_STATS.TOTAL_POINTS, USER_TOTAL_STATS.TOTAL_UNITS)
-                .values(userStats.userId(), DateTimeConverterUtils.toUtcLocalDateTime(userStats.timestamp()), userStats.points(),
-                userStats.units());
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query.execute();
-        });
-
-        // The DB makes no change to this object, so we simply return the provided one
-        return userStats;
+        return new StatsQueries(dataSource).createTotalStats(userStats);
     }
 
     @Override
     public Optional<UserStats> getTotalStats(final int userId) {
-        SQL_LOGGER.debug("Getting total stats for user ID: {}", userId);
-
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select()
-                .from(USER_TOTAL_STATS)
-                .where(USER_TOTAL_STATS.USER_ID.equal(userId))
-                .orderBy(USER_TOTAL_STATS.UTC_TIMESTAMP.desc())
-                .limit(SINGLE_RESULT);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_TOTAL_STATS)
-                .stream()
-                .map(RecordConverter::toUserStats)
-                .findAny();
-        });
+        return new StatsQueries(dataSource).getTotalStats(userId);
     }
 
     @Override
     public OffsetTcStats createOrUpdateOffsetStats(final int userId, final OffsetTcStats offsetTcStats) {
-        SQL_LOGGER.debug("Adding/updating offset stats for user {}", userId);
-
-        return executeQuery(queryContext -> {
-            final LocalDateTime currentUtcLocalDateTime = DATE_TIME_UTILS.currentUtcLocalDateTime();
-
-            final var query = queryContext
-                .insertInto(USER_OFFSET_TC_STATS)
-                .columns(
-                USER_OFFSET_TC_STATS.USER_ID,
-                USER_OFFSET_TC_STATS.UTC_TIMESTAMP,
-                USER_OFFSET_TC_STATS.OFFSET_POINTS,
-                USER_OFFSET_TC_STATS.OFFSET_MULTIPLIED_POINTS,
-                USER_OFFSET_TC_STATS.OFFSET_UNITS
-            )
-                .values(
-                userId, currentUtcLocalDateTime,
-                offsetTcStats.pointsOffset(),
-                offsetTcStats.multipliedPointsOffset(),
-                offsetTcStats.unitsOffset()
-            )
-                .onConflict(USER_OFFSET_TC_STATS.USER_ID)
-                .doUpdate()
-                .set(USER_OFFSET_TC_STATS.UTC_TIMESTAMP, currentUtcLocalDateTime)
-                .set(USER_OFFSET_TC_STATS.OFFSET_POINTS, USER_OFFSET_TC_STATS.OFFSET_POINTS.plus(offsetTcStats.pointsOffset()))
-                .set(USER_OFFSET_TC_STATS.OFFSET_MULTIPLIED_POINTS,
-                USER_OFFSET_TC_STATS.OFFSET_MULTIPLIED_POINTS.plus(offsetTcStats.multipliedPointsOffset()))
-                .set(USER_OFFSET_TC_STATS.OFFSET_UNITS, USER_OFFSET_TC_STATS.OFFSET_UNITS.plus(offsetTcStats.unitsOffset()))
-                .returning();
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_OFFSET_TC_STATS)
-                .stream()
-                .map(RecordConverter::toOffsetStats)
-                .findAny()
-                .orElse(OffsetTcStats.empty());
-        });
+        return new StatsQueries(dataSource).createOrUpdateOffsetStats(userId, offsetTcStats);
     }
 
     @Override
     public Optional<OffsetTcStats> getOffsetStats(final int userId) {
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select(USER_OFFSET_TC_STATS.OFFSET_POINTS, USER_OFFSET_TC_STATS.OFFSET_MULTIPLIED_POINTS, USER_OFFSET_TC_STATS.OFFSET_UNITS)
-                .from(USER_OFFSET_TC_STATS)
-                .where(USER_OFFSET_TC_STATS.USER_ID.equal(userId))
-                .orderBy(USER_OFFSET_TC_STATS.UTC_TIMESTAMP.desc())
-                .limit(SINGLE_RESULT);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(USER_OFFSET_TC_STATS)
-                .stream()
-                .map(RecordConverter::toOffsetStats)
-                .findAny();
-        });
+        return new StatsQueries(dataSource).getOffsetStats(userId);
     }
 
     @Override
     public void deleteOffsetStats(final int userId) {
-        executeQuery(queryContext -> {
-            final var query = queryContext
-                .deleteFrom(USER_OFFSET_TC_STATS)
-                .where(USER_OFFSET_TC_STATS.USER_ID.equal(userId));
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query.execute();
-        });
+        new StatsQueries(dataSource).deleteOffsetStats(userId);
     }
 
     @Override
     public void deleteAllOffsetStats() {
-        executeQuery(queryContext -> {
-            final var query = queryContext
-                .deleteFrom(USER_OFFSET_TC_STATS);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query.execute();
-        });
+        new StatsQueries(dataSource).deleteAllOffsetStats();
     }
 
     @Override
     public RetiredUserTcStats createRetiredUserStats(final RetiredUserTcStats retiredUserTcStats) {
-        return executeQuery(queryContext -> {
-            final LocalDateTime currentUtcLocalDateTime = DATE_TIME_UTILS.currentUtcLocalDateTime();
-
-            final var query = queryContext
-                .insertInto(RETIRED_USER_STATS)
-                .columns(
-                RETIRED_USER_STATS.TEAM_ID,
-                RETIRED_USER_STATS.USER_ID,
-                RETIRED_USER_STATS.DISPLAY_USERNAME,
-                RETIRED_USER_STATS.UTC_TIMESTAMP,
-                RETIRED_USER_STATS.FINAL_POINTS,
-                RETIRED_USER_STATS.FINAL_MULTIPLIED_POINTS,
-                RETIRED_USER_STATS.FINAL_UNITS
-            )
-                .values(
-                retiredUserTcStats.teamId(),
-                retiredUserTcStats.userId(),
-                retiredUserTcStats.displayName(),
-                currentUtcLocalDateTime,
-                retiredUserTcStats.points(),
-                retiredUserTcStats.multipliedPoints(),
-                retiredUserTcStats.units()
-            )
-                .onConflict(RETIRED_USER_STATS.USER_ID)
-                .doUpdate()
-                .set(RETIRED_USER_STATS.TEAM_ID, retiredUserTcStats.teamId())
-                .set(RETIRED_USER_STATS.UTC_TIMESTAMP, currentUtcLocalDateTime)
-                .set(RETIRED_USER_STATS.DISPLAY_USERNAME, retiredUserTcStats.displayName())
-                .set(RETIRED_USER_STATS.FINAL_POINTS, retiredUserTcStats.points())
-                .set(RETIRED_USER_STATS.FINAL_MULTIPLIED_POINTS, retiredUserTcStats.multipliedPoints())
-                .set(RETIRED_USER_STATS.FINAL_UNITS, retiredUserTcStats.units())
-                .returning();
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            final int retiredUserId = query
-                .fetch()
-                .getFirst()
-                .getRetiredUserId();
-            return RetiredUserTcStats.updateWithId(retiredUserId, retiredUserTcStats);
-        });
+        return new StatsQueries(dataSource).createRetiredUserStats(retiredUserTcStats);
     }
 
     @Override
     public Collection<RetiredUserTcStats> getAllRetiredUserStats() {
-        return executeQuery(queryContext -> {
-            final var query = queryContext
-                .select()
-                .from(RETIRED_USER_STATS)
-                .orderBy(RETIRED_USER_STATS.RETIRED_USER_ID.asc());
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query
-                .fetch()
-                .into(RETIRED_USER_STATS)
-                .stream()
-                .map(RecordConverter::toRetiredUserStats)
-                .toList();
-        });
+        return new StatsQueries(dataSource).getAllRetiredUserStats();
     }
 
     @Override
     public void deleteAllRetiredUserStats() {
-        executeQuery(queryContext -> {
-            final var query = queryContext
-                .deleteFrom(RETIRED_USER_STATS);
-            SQL_LOGGER.debug("Executing SQL: '{}'", query);
-
-            return query.execute();
-        });
+        new StatsQueries(dataSource).deleteAllRetiredUserStats();
     }
 
     @Override
@@ -1063,7 +486,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
             () -> formatMonth(monthlyResult.utcTimestamp().getMonth())
         );
 
-        executeQuery(queryContext -> {
+        executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .insertInto(MONTHLY_RESULTS)
                 .columns(MONTHLY_RESULTS.UTC_TIMESTAMP, MONTHLY_RESULTS.JSON_RESULT)
@@ -1082,7 +505,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
     public Optional<MonthlyResult> getMonthlyResult(final Month month, final Year year) {
         SQL_LOGGER.debug("Retrieving monthly result for {}/{}", () -> year, () -> formatMonth(month));
 
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .select(MONTHLY_RESULTS.JSON_RESULT)
                 .from(MONTHLY_RESULTS)
@@ -1106,7 +529,7 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
     public UserAuthenticationResult authenticateSystemUser(final DecodedLoginCredentials decodedLoginCredentials) {
         SQL_LOGGER.debug("Checking if supplied username '{}' and password is valid user, then returning roles", decodedLoginCredentials.username());
 
-        return executeQuery(queryContext -> {
+        return executeQuery(dataSource, queryContext -> {
             final var query = queryContext
                 .select(
                 field(crypt(decodedLoginCredentials.password(), SYSTEM_USERS.USER_PASSWORD_HASH.getValue(
@@ -1135,14 +558,5 @@ public record PostgresDbManager(DataSource dataSource) implements DbManager {
                 .findAny()
                 .orElse(UserAuthenticationResult.userDoesNotExist());
         });
-    }
-
-    private <T> T executeQuery(final Function<? super DSLContext, T> sqlQuery) {
-        try (final Connection connection = dataSource.getConnection()) {
-            final DSLContext queryContext = DSL.using(connection, SQLDialect.POSTGRES);
-            return sqlQuery.apply(queryContext);
-        } catch (final SQLException e) {
-            throw new DatabaseConnectionException("Error closing DB connection", e);
-        }
     }
 }

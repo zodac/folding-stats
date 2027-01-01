@@ -149,18 +149,14 @@ class MonthlyResultTest {
     void whenGettingMonthlyResult_andGivenMonthHasMultipleUsers_thenResultIsReturnedWithCorrectRanks_andResponseHas200Stats()
         throws FoldingRestException {
         final Team firstTeam = TeamUtils.create(DummyDataGenerator.generateTeam());
-        final User firstUser = UserUtils.create(DummyDataGenerator.generateUserWithTeamIdAndCategory(firstTeam.id(), Category.NVIDIA_GPU));
-        StubbedFoldingEndpointUtils.addPoints(firstUser, 10_000L);
+        final User firstUser = createUserWithPoints(firstTeam, Category.NVIDIA_GPU, 10_000L);
 
         final Team secondTeam = TeamUtils.create(DummyDataGenerator.generateTeam());
-        final User secondUser = UserUtils.create(DummyDataGenerator.generateUserWithTeamIdAndCategory(secondTeam.id(), Category.NVIDIA_GPU));
-        final User thirdUser = UserUtils.create(DummyDataGenerator.generateUserWithTeamIdAndCategory(secondTeam.id(), Category.AMD_GPU));
-        StubbedFoldingEndpointUtils.addPoints(secondUser, 9_000L);
-        StubbedFoldingEndpointUtils.addPoints(thirdUser, 11_000L);
+        final User secondUser = createUserWithPoints(secondTeam, Category.NVIDIA_GPU, 9_000L);
+        final User thirdUser = createUserWithPoints(secondTeam, Category.AMD_GPU, 11_000L);
 
         final Team thirdTeam = TeamUtils.create(DummyDataGenerator.generateTeam());
-        final User fourthUser = UserUtils.create(DummyDataGenerator.generateUserWithTeamIdAndCategory(thirdTeam.id(), Category.WILDCARD));
-        StubbedFoldingEndpointUtils.addPoints(fourthUser, 30_000L);
+        final User fourthUser = createUserWithPoints(thirdTeam, Category.WILDCARD, 30_000L);
 
         TeamCompetitionStatsUtils.manuallyUpdateStats();
         MONTHLY_RESULT_REQUEST_SENDER.manualSave(ADMIN_USER.userName(), ADMIN_USER.password());
@@ -176,30 +172,10 @@ class MonthlyResultTest {
             .as("Expected three results in team leaderboard")
             .hasSize(3);
 
-        final TeamLeaderboardEntry firstTeamLeaderboardEntry = monthlyResult.teamLeaderboard().getFirst();
-        final TeamLeaderboardEntry secondTeamLeaderboardEntry = monthlyResult.teamLeaderboard().get(1);
-        final TeamLeaderboardEntry thirdTeamLeaderboardEntry = monthlyResult.teamLeaderboard().get(2);
-
-        assertThat(firstTeamLeaderboardEntry.team().teamName())
-            .as("Expected team in first to be the third created team")
-            .isEqualTo(thirdTeam.teamName());
-        assertThat(firstTeamLeaderboardEntry.teamMultipliedPoints())
-            .as("Expected team in first to have the same points as fourth created user")
-            .isEqualTo(30_000L);
-
-        assertThat(secondTeamLeaderboardEntry.team().teamName())
-            .as("Expected team in second to be the second created team")
-            .isEqualTo(secondTeam.teamName());
-        assertThat(secondTeamLeaderboardEntry.teamMultipliedPoints())
-            .as("Expected team in second to have the same points as second and third created users")
-            .isEqualTo(20_000L);
-
-        assertThat(thirdTeamLeaderboardEntry.team().teamName())
-            .as("Expected team in third to be the first created team")
-            .isEqualTo(firstTeam.teamName());
-        assertThat(thirdTeamLeaderboardEntry.teamMultipliedPoints())
-            .as("Expected team in third to have the same points as first created user")
-            .isEqualTo(10_000L);
+        // The third team has the points of the fourth user, the second of the second and third users, and the first of the first user
+        assertTeam(monthlyResult.teamLeaderboard().getFirst(), thirdTeam, 30_000L);
+        assertTeam(monthlyResult.teamLeaderboard().get(1), secondTeam, 20_000L);
+        assertTeam(monthlyResult.teamLeaderboard().get(2), firstTeam, 10_000L);
 
         final Map<Category, List<UserCategoryLeaderboardEntry>> userCategoryLeaderboard = monthlyResult.userCategoryLeaderboard();
         final List<UserCategoryLeaderboardEntry> amdLeaderboard = userCategoryLeaderboard.getOrDefault(Category.AMD_GPU, List.of());
@@ -208,36 +184,16 @@ class MonthlyResultTest {
 
         assertThat(amdLeaderboard)
             .hasSize(1);
-        assertThat(amdLeaderboard.getFirst().user().foldingUserName())
-            .as("Expected user in first to be the third created user")
-            .isEqualTo(thirdUser.foldingUserName());
-        assertThat(amdLeaderboard.getFirst().multipliedPoints())
-            .as("Expected user in first have the same points as third created user")
-            .isEqualTo(11_000L);
+        assertUser(amdLeaderboard.getFirst(), thirdUser, 11_000L);
 
         assertThat(wildcardLeaderboard)
             .hasSize(1);
-        assertThat(wildcardLeaderboard.getFirst().user().foldingUserName())
-            .as("Expected user in first to be the fourth created user")
-            .isEqualTo(fourthUser.foldingUserName());
-        assertThat(wildcardLeaderboard.getFirst().multipliedPoints())
-            .as("Expected user in first have the same points as fourth created user")
-            .isEqualTo(30_000L);
+        assertUser(wildcardLeaderboard.getFirst(), fourthUser, 30_000L);
 
         assertThat(nvidiaLeaderboard)
             .hasSize(2);
-        assertThat(nvidiaLeaderboard.getFirst().user().foldingUserName())
-            .as("Expected user in first to be the first created user")
-            .isEqualTo(firstUser.foldingUserName());
-        assertThat(nvidiaLeaderboard.getFirst().multipliedPoints())
-            .as("Expected user in first have the same points as first created user")
-            .isEqualTo(10_000L);
-        assertThat(nvidiaLeaderboard.get(1).user().foldingUserName())
-            .as("Expected user in second to be the second created user")
-            .isEqualTo(secondUser.foldingUserName());
-        assertThat(nvidiaLeaderboard.get(1).multipliedPoints())
-            .as("Expected user in second have the same points as second created user")
-            .isEqualTo(9_000L);
+        assertUser(nvidiaLeaderboard.getFirst(), firstUser, 10_000L);
+        assertUser(nvidiaLeaderboard.get(1), secondUser, 9_000L);
     }
 
     @Test
@@ -348,5 +304,29 @@ class MonthlyResultTest {
         assertThat(response.statusCode())
             .as("Did not receive a 401_UNAUTHORIZED HTTP response: %s", response.body())
             .isEqualTo(HttpURLConnection.HTTP_UNAUTHORIZED);
+    }
+
+    private static User createUserWithPoints(final Team team, final Category category, final long points) throws FoldingRestException {
+        final User user = UserUtils.create(DummyDataGenerator.generateUserWithTeamIdAndCategory(team.id(), category));
+        StubbedFoldingEndpointUtils.addPoints(user, points);
+        return user;
+    }
+
+    private static void assertTeam(final TeamLeaderboardEntry entry, final Team expectedTeam, final long expectedPoints) {
+        assertThat(entry.team().teamName())
+            .as("Expected a different team at this rank: %s", entry)
+            .isEqualTo(expectedTeam.teamName());
+        assertThat(entry.teamMultipliedPoints())
+            .as("Expected the team to have the points of all of its users: %s", entry)
+            .isEqualTo(expectedPoints);
+    }
+
+    private static void assertUser(final UserCategoryLeaderboardEntry entry, final User expectedUser, final long expectedPoints) {
+        assertThat(entry.user().foldingUserName())
+            .as("Expected a different user at this rank: %s", entry)
+            .isEqualTo(expectedUser.foldingUserName());
+        assertThat(entry.multipliedPoints())
+            .as("Expected the user to have their own points: %s", entry)
+            .isEqualTo(expectedPoints);
     }
 }

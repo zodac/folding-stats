@@ -19,7 +19,6 @@ package net.zodac.folding.api.tc;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import io.swagger.v3.oas.annotations.media.Schema;
-import java.util.Objects;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -209,12 +208,8 @@ public final class Hardware implements Comparable<Hardware>, ResponsePojo {
      * @return {@code true} if the input{@link HardwareRequest} is equal to the {@link Hardware}
      */
     public boolean isEqualRequest(final HardwareRequest hardwareRequest) {
-        return Double.compare(multiplier, hardwareRequest.multiplier()) == 0
-            && Objects.equals(hardwareName, hardwareRequest.hardwareName())
-            && Objects.equals(displayName, hardwareRequest.displayName())
-            && Objects.equals(hardwareMake.toString(), hardwareRequest.hardwareMake())
-            && Objects.equals(hardwareType.toString(), hardwareRequest.hardwareType())
-            && averagePpd == hardwareRequest.averagePpd();
+        return new HardwareRequest(hardwareName, displayName, hardwareMake.toString(), hardwareType.toString(), multiplier, averagePpd)
+            .equals(hardwareRequest);
     }
 
     @Override

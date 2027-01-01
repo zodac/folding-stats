@@ -155,10 +155,7 @@ public class UserChangeValidator {
     }
 
     private static void validateUserChangeIsUnnecessary(final UserChangeRequest userChangeRequest, final User previousUser) {
-        if (previousUser.hardware().id() == userChangeRequest.hardwareId()
-            && previousUser.foldingUserName().equals(userChangeRequest.foldingUserName())
-            && previousUser.passkey().equals(userChangeRequest.passkey())
-            && Objects.equals(previousUser.liveStatsLink(), userChangeRequest.liveStatsLink())) {
+        if (hasRequestedValues(previousUser, userChangeRequest)) {
             throw new ValidationException(userChangeRequest, "User already has the values supplied in UserChangeRequest");
         }
     }
@@ -208,8 +205,11 @@ public class UserChangeValidator {
 
     private static boolean isMatchingUserChange(final UserChange userChange, final UserChangeRequest userChangeRequest) {
         final User user = userChange.newUser();
-        return user.id() == userChangeRequest.userId()
-            && user.hardware().id() == userChangeRequest.hardwareId()
+        return user.id() == userChangeRequest.userId() && hasRequestedValues(user, userChangeRequest);
+    }
+
+    private static boolean hasRequestedValues(final User user, final UserChangeRequest userChangeRequest) {
+        return user.hardware().id() == userChangeRequest.hardwareId()
             && Objects.equals(user.foldingUserName(), userChangeRequest.foldingUserName())
             && Objects.equals(user.passkey(), userChangeRequest.passkey())
             && Objects.equals(user.liveStatsLink(), userChangeRequest.liveStatsLink());

@@ -94,17 +94,22 @@ public final class HttpLarsRetriever implements LarsRetriever {
     }
 
     private static boolean isValidLarsGpu(final LarsGpu larsGpu) {
-        final boolean isValid = StringUtils.isNotBlank(larsGpu.detailedName())
-            && StringUtils.isNotBlank(larsGpu.name())
-            && HardwareMake.get(larsGpu.make()) != HardwareMake.INVALID
-            && larsGpu.multiplier() > 0.0d
-            && larsGpu.ppdAverageOverall() > 0L;
-
-        if (!isValid) {
-            LARS_LOGGER.warn("Invalid {}: {}", LarsGpu.class.getSimpleName(), larsGpu);
+        if (hasValidDescription(larsGpu) && hasValidPerformance(larsGpu)) {
+            return true;
         }
 
-        return isValid;
+        LARS_LOGGER.warn("Invalid {}: {}", LarsGpu.class.getSimpleName(), larsGpu);
+        return false;
+    }
+
+    private static boolean hasValidDescription(final LarsGpu larsGpu) {
+        return StringUtils.isNotBlank(larsGpu.detailedName())
+            && StringUtils.isNotBlank(larsGpu.name())
+            && HardwareMake.get(larsGpu.make()) != HardwareMake.INVALID;
+    }
+
+    private static boolean hasValidPerformance(final LarsGpu larsGpu) {
+        return larsGpu.multiplier() > 0.0d && larsGpu.ppdAverageOverall() > 0L;
     }
 
     private static Hardware toHardware(final LarsGpu larsGpu) {

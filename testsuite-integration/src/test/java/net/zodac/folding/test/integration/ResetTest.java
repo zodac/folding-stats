@@ -205,32 +205,11 @@ class ResetTest {
             .as("Expected points from all three users: %s", result)
             .isEqualTo(firstUserPoints + secondUserPoints + thirdUserPoints);
 
-        final TeamSummary firstTeamSummary = getTeamFromCompetition(result, firstTeam.teamName());
-        final TeamSummary secondTeamSummary = getTeamFromCompetition(result, secondTeam.teamName());
-
-        assertThat(firstTeamSummary.teamPoints())
-            .as("Expected points for team for first and second user: %s", firstTeamSummary)
-            .isEqualTo(firstUserPoints + secondUserPoints);
-
-        assertThat(secondTeamSummary.teamPoints())
-            .as("Expected no points for team for third user only: %s", secondTeamSummary)
-            .isEqualTo(thirdUserPoints);
-
-        final UserSummary firstUserSummary = getActiveUserFromTeam(firstTeamSummary, firstUser.displayName());
-        final UserSummary secondUserSummary = getActiveUserFromTeam(firstTeamSummary, secondUser.displayName());
-        final UserSummary thirdUserSummary = getActiveUserFromTeam(secondTeamSummary, thirdUser.displayName());
-
-        assertThat(firstUserSummary.points())
-            .as("Expected points for user: %s", firstUserSummary)
-            .isEqualTo(firstUserPoints);
-
-        assertThat(secondUserSummary.points())
-            .as("Expected points for user: %s", secondUserSummary)
-            .isEqualTo(secondUserPoints);
-
-        assertThat(thirdUserSummary.points())
-            .as("Expected points for user: %s", thirdUserSummary)
-            .isEqualTo(thirdUserPoints);
+        assertTeamPoints(result, firstTeam, firstUserPoints + secondUserPoints);
+        assertTeamPoints(result, secondTeam, thirdUserPoints);
+        assertUserPoints(result, firstTeam, firstUser, firstUserPoints);
+        assertUserPoints(result, firstTeam, secondUser, secondUserPoints);
+        assertUserPoints(result, secondTeam, thirdUser, thirdUserPoints);
 
         manuallyResetStats();
 
@@ -239,31 +218,25 @@ class ResetTest {
             .as("Expected no points in summary: %s", result)
             .isZero();
 
-        final TeamSummary firstTeamSummaryAfterReset = getTeamFromCompetition(resultAfterReset, firstTeam.teamName());
-        final TeamSummary secondTeamSummaryAfterReset = getTeamFromCompetition(resultAfterReset, secondTeam.teamName());
+        assertTeamPoints(resultAfterReset, firstTeam, 0L);
+        assertTeamPoints(resultAfterReset, secondTeam, 0L);
+        assertUserPoints(resultAfterReset, firstTeam, firstUser, 0L);
+        assertUserPoints(resultAfterReset, firstTeam, secondUser, 0L);
+        assertUserPoints(resultAfterReset, secondTeam, thirdUser, 0L);
+    }
 
-        assertThat(firstTeamSummaryAfterReset.teamPoints())
-            .as("Expected no points for team: %s", firstTeamSummaryAfterReset)
-            .isZero();
+    private static void assertTeamPoints(final AllTeamsSummary result, final Team team, final long expectedPoints) throws FoldingRestException {
+        final TeamSummary teamSummary = getTeamFromCompetition(result, team.teamName());
+        assertThat(teamSummary.teamPoints())
+            .as("Unexpected points for team: %s", teamSummary)
+            .isEqualTo(expectedPoints);
+    }
 
-        assertThat(secondTeamSummaryAfterReset.teamPoints())
-            .as("Expected no points for team: %s", secondTeamSummaryAfterReset)
-            .isZero();
-
-        final UserSummary firstUserSummaryAfterReset = getActiveUserFromTeam(firstTeamSummaryAfterReset, firstUser.displayName());
-        final UserSummary secondUserSummaryAfterReset = getActiveUserFromTeam(firstTeamSummaryAfterReset, secondUser.displayName());
-        final UserSummary thirdUserSummaryAfterReset = getActiveUserFromTeam(secondTeamSummaryAfterReset, thirdUser.displayName());
-
-        assertThat(firstUserSummaryAfterReset.points())
-            .as("Expected no points for user: %s", firstUserSummaryAfterReset)
-            .isZero();
-
-        assertThat(secondUserSummaryAfterReset.points())
-            .as("Expected no points for user: %s", secondUserSummaryAfterReset)
-            .isZero();
-
-        assertThat(thirdUserSummaryAfterReset.points())
-            .as("Expected no points for user: %s", thirdUserSummaryAfterReset)
-            .isZero();
+    private static void assertUserPoints(final AllTeamsSummary result, final Team team, final UserRequest user, final long expectedPoints)
+        throws FoldingRestException {
+        final UserSummary userSummary = getActiveUserFromTeam(getTeamFromCompetition(result, team.teamName()), user.displayName());
+        assertThat(userSummary.points())
+            .as("Unexpected points for user: %s", userSummary)
+            .isEqualTo(expectedPoints);
     }
 }
