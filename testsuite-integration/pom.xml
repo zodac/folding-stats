@@ -104,7 +104,6 @@
                             <name>testIpAddress</name>
                             <value>127.0.0.1</value> <!-- Value for Windows 10 Docker for Windows -->
                         </property>
-                        <ssl.trustAll>true</ssl.trustAll>
                     </systemPropertyVariables>
                 </configuration>
             </plugin>

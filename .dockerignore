@@ -14,3 +14,10 @@ docker-compose.yml
 
 # git
 .git/
+
+# Secrets
+**/.env
+**/certs/
+**/*.key
+**/*.p12
+**/*.pem

@@ -1,3 +1,9 @@
+-- Read the credentials when the database is first created, so they are never stored in the docker image
+\getenv admin_username ADMIN_USERNAME
+\getenv admin_password ADMIN_PASSWORD
+\getenv read_only_username READ_ONLY_USERNAME
+\getenv read_only_password READ_ONLY_PASSWORD
+
 -- Enable the pgcrypto extension
 CREATE EXTENSION pgcrypto;
 
@@ -10,5 +16,5 @@ CREATE TABLE system_users (
 
 INSERT INTO system_users (user_name, user_password_hash, roles)
 VALUES
-('%ADMIN_USERNAME%', crypt('%ADMIN_PASSWORD%', gen_salt('bf')), ARRAY ['admin']),
-('%READ_ONLY_USERNAME%', crypt('%READ_ONLY_PASSWORD%', gen_salt('bf')), ARRAY ['read-only']);
+(:'admin_username', crypt(:'admin_password', gen_salt('bf')), ARRAY ['admin']),
+(:'read_only_username', crypt(:'read_only_password', gen_salt('bf')), ARRAY ['read-only']);

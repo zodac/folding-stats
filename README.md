@@ -81,7 +81,7 @@ You can start by using `git clone` to copy the repository, then configuring the 
 existing `.env.template` file and rename it to `.env`. Then open it up and read the instructions, filling in the variables. Using the default values:
 
 - The competition runs from the 3rd of the month until the end of the month
-- Both the backend and frontend will run using HTTPS
+- The system will be available over HTTPS, with a certificate automatically created for your hostname
 - The stats will be collected for all users and teams once an hour (at xx:55)
 - At the end of the month:
     - The month's results are saved
@@ -89,11 +89,49 @@ existing `.env.template` file and rename it to `.env`. Then open it up and read 
     - The hardware multipliers and average PPD are recalculated from LARS
 
 The defaults should be enough for most users, but any variable in the first `Mandatory` section must be updated. These will be credentials, the
-location of any SSL certificates needed, and the URLs to your own frontend.
+hostname of your site, and the links for your own team.
+
+### HTTPS Certificates
+
+The `frontend` container is the only one that can be accessed from outside, and only on port **443**. It serves the UI, and forwards any requests for
+`/folding` to the `backend` container. It is also responsible for HTTPS, and the certificate is configured by `TLS_MODE` in the `.env` file:
+
+| `TLS_MODE` | Description                                                                                                                                                                                                        |
+|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| *auto*     | The default. Gets a certificate from [Let's Encrypt](https://letsencrypt.org/) and renews it automatically. The DNS for `SITE_HOST` must point to your host, and port **443** must be accessible from the internet. |
+| *files*    | Uses your own certificate. Set `TLS_CERT_DIR` to a directory containing `tls.crt` (the full certificate chain) and `tls.key`. These must be files, not symbolic links to another directory.                        |
+| *internal* | Generates a certificate from a private certificate authority, unique to your deployment. Browsers will show a warning unless you choose to trust it. Useful for private networks, or for testing.                  |
+
+When using *files*, load a renewed certificate by running:
+
+```bash
+docker compose exec frontend caddy reload --config /etc/caddy/Caddyfile --force
+```
+
+### Keeping Deployments Separate
+
+Nothing in the repository is specific to a single deployment. Your configuration and credentials are only stored in:
+
+- Your `.env` file, and your `TLS_CERT_DIR` directory (if used)
+- The docker volumes, including `frontend_certs` which contains the private key for your certificate
+
+These should never be committed, or copied to another organisation's deployment. The `frontend` docker image also includes your title, links and
+hostname (but no credentials), so each deployment should build its own images.
+
+Any environment variables that are already set in your terminal will override the values in `.env`. If you have exported the variables of another
+deployment (in `.bashrc`, for example), then its credentials would be used instead. To be sure that only your `.env` file is used, start the system
+with a clean environment:
+
+```bash
+/usr/bin/env -i PATH="$PATH" HOME="$HOME" docker compose up --build --detach
+```
+
+If you run more than one deployment on the same host, each needs its own copy of the repository, with a unique `COMPOSE_PROJECT_NAME` and `HTTPS_PORT`
+in its `.env` file. Since only one of them can use port **443**, the others cannot use the *auto* `TLS_MODE`.
 
 ### Starting The System
 
-There are four components to the system:
+There are three components to the system:
 
 - The `frontend` container, hosting the UI
 - The `backend` container, for stats calculation and hardware/team/user management
@@ -104,19 +142,19 @@ can run the commands:
 
 ```bash
 cd ~/<GIT_HOME>/folding-stats
-docker-compose up --build --detach
+docker compose up --build --detach
 ```
 
 This will build and run the docker containers in the background. It will take a minute or so for the backend to come online. You
 can [check the status of the containers](#checking-container-status) to see if they are online.
 
-Once all containers have a `STATUS` that is **healthy**, you can then access the UI at [https://127.0.0.1](https://127.0.0.1).
+Once all containers have a `STATUS` that is **healthy**, you can then access the UI at `https://<SITE_HOST>`.
 
 ### Adding Folding@Home Users To The System
 
 Now that the system is running, we can begin adding users. However, we need to set up hardware and teams for each user to use.
 
-This is done by opening the UI and clicking on the `System` -> `Admin` [tab](https://127.0.0.1/system) on the nav bar. Log in with the admin
+This is done by opening the UI and clicking on the `System` -> `Admin` tab on the nav bar. Log in with the admin
 credentials defined [above](#configuration). The sections below describe how to populate the system with users and teams.
 
 #### Adding Hardware
@@ -296,9 +334,9 @@ following:
 
 ```bash
 CONTAINER ID   IMAGE                      COMMAND                  CREATED                  STATUS                            PORTS                                           NAMES
-6d314cbbb902   folding-stats_frontend     "/docker-entrypoint.…"   Less than a second ago   Up Less than a second             80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp   frontend
-a7b722f8a178   folding-stats_backend      "/startup.sh"            2 seconds ago            Up 1 second (health: starting)    0.0.0.0:8443->8443/tcp, :::8443->8443/tcp       backend
-312f5f61ec87   folding-stats_database     "docker-entrypoint.s…"   3 seconds ago            Up 3 seconds (health: starting)   0.0.0.0:5432->5432/tcp, :::5432->5432/tcp       database
+6d314cbbb902   folding-stats-frontend     "caddy run --config …"   Less than a second ago   Up Less than a second             0.0.0.0:443->443/tcp, :::443->443/tcp           folding-stats-frontend-1
+a7b722f8a178   folding-stats-backend      "/startup.sh"            2 seconds ago            Up 1 second (health: starting)    8080/tcp                                        folding-stats-backend-1
+312f5f61ec87   folding-stats-database     "docker-entrypoint.s…"   3 seconds ago            Up 3 seconds (health: starting)   5432/tcp                                        folding-stats-database-1
 ```
 
 (Note that your `CONTAINER ID` value will be different.)
@@ -308,18 +346,18 @@ up, as seen by the value **health: starting**. Once they are successfully online
 
 ```bash
 CONTAINER ID   IMAGE                    COMMAND                  CREATED         STATUS                   PORTS                                           NAMES
-7092e5a354eb   folding-stats_frontend     "/docker-entrypoint."  17 hours ago   Up 17 hours               80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp   frontend
-6d2128137d5a   folding-stats_backend      "/startup.sh"          17 hours ago   Up 17 hours (healthy)     0.0.0.0:8443->8443/tcp, :::8443->8443/tcp       backend
-e713645e6a43   folding-stats_database     "docker-entrypoint.s…" 17 hours ago   Up 17 hours (healthy)     0.0.0.0:5432->5432/tcp, :::5432->5432/tcp       database
+7092e5a354eb   folding-stats-frontend     "caddy run --config …" 17 hours ago   Up 17 hours               0.0.0.0:443->443/tcp, :::443->443/tcp           folding-stats-frontend-1
+6d2128137d5a   folding-stats-backend      "/startup.sh"          17 hours ago   Up 17 hours (healthy)     8080/tcp                                        folding-stats-backend-1
+e713645e6a43   folding-stats-database     "docker-entrypoint.s…" 17 hours ago   Up 17 hours (healthy)     5432/tcp                                        folding-stats-database-1
 ```
 
 However, if one or more of the containers has stopped, you may see a container marked as **Exited**:
 
 ```bash
 CONTAINER ID   IMAGE                        COMMAND                  CREATED         STATUS                 PORTS                                           NAMES
-7092e5a354eb   folding-stats_frontend     "/docker-entrypoint.…"     17 hours ago    Up 17 hours            80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp   frontend
-6d2128137d5a   folding-stats_backend      "/startup.sh"              17 hours ago    Up 17 hours (healthy)  0.0.0.0:8443->8443/tcp, :::8443->8443/tcp       backend
-e713645e6a43   folding-stats_database     "docker-entrypoint.s…"     17 hours ago    Up 17 hours (healthy)  0.0.0.0:5432->5432/tcp, :::5432->5432/tcp       database
+7092e5a354eb   folding-stats-frontend     "caddy run --config …"     17 hours ago    Up 17 hours            0.0.0.0:443->443/tcp, :::443->443/tcp           folding-stats-frontend-1
+6d2128137d5a   folding-stats-backend      "/startup.sh"              17 hours ago    Up 17 hours (healthy)  8080/tcp                                        folding-stats-backend-1
+e713645e6a43   folding-stats-database     "docker-entrypoint.s…"     17 hours ago    Up 17 hours (healthy)  5432/tcp                                        folding-stats-database-1
 ```
 
 #### Restarting Containers
@@ -374,17 +412,19 @@ The logs are rotated each day, where each previous day's logs will be zipped and
 
 #### Changing Log Levels
 
-For additional information to troubleshoot issues, we can change the log level. Open a terminal and run the following command to set all logs to
-**DEBUG** level:
+For additional information to troubleshoot issues, we can change the log level. This can only be done from the
+host running the system. Open a terminal in the `folding-stats` root directory and run the following command to set all logs to **DEBUG** level:
 
 ```bash
-curl -X POST -H "Content-Type: application/json" -d '{"configuredLevel": "DEBUG"}' 'http://folding.example.com/folding/actuator/loggers/ROOT'
+docker compose exec backend /bin/wget -q -O - --header "Content-Type: application/json" \
+  --post-data '{"configuredLevel": "DEBUG"}' 'http://127.0.0.1:8080/folding/actuator/loggers/ROOT'
 ```
 
 To only update the application logs, run this command:
 
 ```bash
-curl -X POST -H "Content-Type: application/json" -d '{"configuredLevel": "DEBUG"}' 'http://folding.example.com/folding/actuator/loggers/net.zodac'
+docker compose exec backend /bin/wget -q -O - --header "Content-Type: application/json" \
+  --post-data '{"configuredLevel": "DEBUG"}' 'http://127.0.0.1:8080/folding/actuator/loggers/net.zodac'
 ```
 
 When done, don't forget to set the log levels back to **INFO**!
@@ -403,12 +443,13 @@ DRIVER    VOLUME NAME
 local     folding-stats_backend_logs
 local     folding-stats_database_config
 local     folding-stats_database_content
+local     folding-stats_frontend_certs
 ```
 
 Then create a simple container, attaching the `folding-stats_backend_logs` volume (in read-only mode):
 
 ```bash
-docker container create --name dummy -v folding-stats_backend_logs:/root:ro folding-stats_backend
+docker container create --name dummy -v folding-stats_backend_logs:/root:ro folding-stats-backend
 ```
 
 We can then copy the logs from the `dummy` container to our local machine:
@@ -438,8 +479,8 @@ onto the new/remade environment. Please note that the instructions below are for
 To take a backup of the database, the following commands can be run against the `database` container:
 
 ```bash
-docker exec database pg_dump -U folding_user -F t folding_db -f export.tar
-docker cp database:/export.tar ~/export_$(date +%F).tar
+docker compose exec database pg_dump -U folding_user -F t folding_db -f export.tar
+docker compose cp database:/export.tar ~/export_$(date +%F).tar
 ```
 
 The first line will create a backup of the DB in the `database` container, and the second will copy it out to the host.
@@ -447,8 +488,8 @@ The first line will create a backup of the DB in the `database` container, and t
 Assuming a backup was previously created, it can be restored using the following commands against the `database` container:
 
 ```bash
-docker cp ~/export_<TIMESTAMP>.tar database:/export.tar
-docker exec database pg_restore -d folding_db export.tar -c -U folding_user
+docker compose cp ~/export_<TIMESTAMP>.tar database:/export.tar
+docker compose exec database pg_restore -d folding_db export.tar -c -U folding_user
 ```
 
 The first line will copy the backup from the host to the `database` container, and the second will restore the DB using the *export.tar* file.

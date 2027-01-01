@@ -1,6 +1,7 @@
+# Containers, networks and volumes are deliberately not given fixed names. Docker will prefix them with the project name
+# (COMPOSE_PROJECT_NAME in .env), so multiple deployments on the same host cannot share or access each other's resources.
 networks:
   production:
-    name: production
     driver: bridge
 
 services:
@@ -12,35 +13,36 @@ services:
       args:
         # Build arguments
         FORUM_LINK: "${FORUM_LINK}"
-        REST_ENDPOINT_URL: "${REST_ENDPOINT_URL}"
-        ROOT_URL: "${ROOT_URL}"
+        REST_ENDPOINT_URL: "https://${SITE_HOST:?Set SITE_HOST in .env}${HTTPS_PORT:+:${HTTPS_PORT}}/folding"
         TITLE: "${TITLE}"
         UPDATE_ENABLED: "${STATS_ENABLED}"
-    container_name: frontend
     hostname: frontend
     depends_on:
       backend:
         condition: service_healthy
     environment:
-      # These are used by nginx envsubst at container startup
-      NGINX_BACKEND_HOSTNAME: "backend"
-      NGINX_BACKEND_URL: "${NGINX_BACKEND_URL}"
-      NGINX_FRONTEND_URL: "${NGINX_FRONTEND_URL}"
-      NGINX_ENABLE_BACKEND_VHOST: "true"
+      BACKEND_HOSTNAME: "backend"
+      DEFAULT_SNI: "${SITE_HOST}"
+      SITE_ADDRESS: "${SITE_HOST}"
+      # TLS configuration
+      ACME_CA: "${ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}"
+      ACME_EMAIL: "${ACME_EMAIL:-}"
+      TLS_MODE: "${TLS_MODE:-auto}"
     networks:
       - production
     ports:
-      - "80:80"
-      - "443:443"
+      - "${HTTPS_PORT:-443}:443"
     restart: "unless-stopped"
     volumes:
-      - ./docker/frontend/certs:/usr/local/certs/stats/:ro
+      # Holds the private keys for this deployment, never share this between deployments
+      - frontend_certs:/data
+      # Only used when TLS_MODE=files
+      - ${TLS_CERT_DIR:-/dev/null}:/certs:ro
 
   backend:
     build:
       context: .
       dockerfile: docker/backend/Dockerfile
-    container_name: backend
     hostname: backend
     depends_on:
       database:
@@ -49,16 +51,14 @@ services:
       # External URL configuration
       LARS_URL_ROOT: "${LARS_URL_ROOT}"
       STATS_URL_ROOT: "${STATS_URL_ROOT}"
-      REDIRECT_URL: "${ROOT_URL}"
+      REDIRECT_URL: "https://${SITE_HOST:?Set SITE_HOST in .env}${HTTPS_PORT:+:${HTTPS_PORT}}"
       # Spring configuration
       LOG_LEVEL: "INFO"
       DEPLOYMENT_TYPE: "production"
       JVM_MAX: "1024m"
       JVM_MIN: "128m"
       MULTIPLE_LOG_FILES: "true"
-      # TODO: [Reverse Proxy] Need to enable SSL on the Spring Boot level
-      SERVER_SSL_KEY_STORE_PASSWORD: "${KEYSTORE_PASSWORD}"
-      SPRING_DATASOURCE_URL: "jdbc:postgresql://database:${POSTGRES_PORT}/${POSTGRES_DB_NAME}"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://database:5432/${POSTGRES_DB_NAME}"
       SPRING_DATASOURCE_DRIVER: "org.postgresql.Driver"
       SPRING_DATASOURCE_USERNAME: "${DB_USER}"
       SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
@@ -73,10 +73,6 @@ services:
       SECONDS_BETWEEN_HTTP_REQUEST_ATTEMPTS: "${SECONDS_BETWEEN_HTTP_REQUEST_ATTEMPTS}"
       STATS_SCHEDULED_PARSING_ENABLED: "${STATS_ENABLED}"
       STATS_SCHEDULED_PARSING_CRON: "0 55 * 3-31 * *"
-      # Security configuration, default user
-      SPRING_SECURITY_USER_NAME: "root"
-      SPRING_SECURITY_USER_PASSWORD: "shroot"
-      SPRING_SECURITY_USER_ROLES: "ADMIN"
       # Category configuration
       USERS_IN_AMD_GPU: "${USERS_IN_AMD_GPU}"
       USERS_IN_NVIDIA_GPU: "${USERS_IN_NVIDIA_GPU}"
@@ -84,52 +80,43 @@ services:
       # Swagger documentation
       CONTACT_NAME: "${CONTACT_NAME}"
       FORUM_LINK: "${FORUM_LINK}"
-      REST_ENDPOINT_URL: "${REST_ENDPOINT_URL}"
+      REST_ENDPOINT_URL: "https://${SITE_HOST:?Set SITE_HOST in .env}${HTTPS_PORT:+:${HTTPS_PORT}}/folding"
     networks:
       - production
-    ports:
-      # TODO: [Reverse Proxy] Need to keep legacy port
-      # - "8080:8080"
-      - "8443:8443"
     restart: "unless-stopped"
     volumes:
       - backend_logs:/var/backend/logs/
-      - ./docker/frontend/certs/folding-stats.p12:/usr/local/certs/stats/folding-stats.p12:ro
 
   database:
     build:
       context: .
       dockerfile: docker/database/Dockerfile
-      args:
-        # Build arguments
-        ADMIN_USERNAME: "${ADMIN_USER}"
-        ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
-        READ_ONLY_USERNAME: "${READ_ONLY_USER}"
-        READ_ONLY_PASSWORD: "${READ_ONLY_PASSWORD}"
-        POSTGRES_USER: "${DB_USER}"
-    container_name: database
     hostname: database
     environment:
-      # First 4 variables used to configure DB
+      # First 3 variables used to configure DB
       POSTGRES_DB: "${POSTGRES_DB_NAME}"
       POSTGRES_USER: "${DB_USER}"
-      POSTGRES_PASSWORD: "${DB_PASSWORD}"
-      POSTGRES_PORT: "${POSTGRES_PORT}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
       PGDATA: "/var/lib/postgresql/system/data"
       # Next 3 variables needed to avoid "FATAL role 'root' does not exist" error
       PGDATABASE: "${POSTGRES_DB_NAME}"
       PGUSER: "${DB_USER}"
       PGPASSWORD: "${DB_PASSWORD}"
+      # System users, created when the DB is first initialised
+      ADMIN_USERNAME: "${ADMIN_USER:?Set ADMIN_USER in .env}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}"
+      READ_ONLY_USERNAME: "${READ_ONLY_USER:?Set READ_ONLY_USER in .env}"
+      READ_ONLY_PASSWORD: "${READ_ONLY_PASSWORD:?Set READ_ONLY_PASSWORD in .env}"
     networks:
       - production
-    ports:
-      - "${POSTGRES_PORT}:${POSTGRES_PORT}"
     restart: "unless-stopped"
     volumes:
       - database_config:/var/lib/postgresql
       - database_content:/var/lib/postgresql/system/data
 
 volumes:
+  # Volume to save the TLS certificates and keys
+  frontend_certs: { }
   # Volume to save the database configuration
   database_config: { }
   # Volume to save the database contents

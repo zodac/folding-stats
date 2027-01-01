@@ -1,0 +1,67 @@
+# Nothing in this file is specific to a deployment. All values are supplied as environment variables when the container starts:
+#   SITE_ADDRESS  Hostname(s) to serve
+#   DEFAULT_SNI   Hostname to assume for clients that do not send one (i.e. when connecting by IP address)
+#   TLS_MODE      One of: auto, files, internal
+#   ACME_CA       Certificate authority to use when TLS_MODE=auto
+#   ACME_EMAIL    (Optional) Contact address for the certificate authority when TLS_MODE=auto
+{
+	# Only port 443 is exposed, so there is nowhere to redirect from
+	auto_https disable_redirects
+	default_sni {$DEFAULT_SNI}
+
+	servers {
+		# HTTP/3 needs a UDP port, which is not exposed
+		protocols h1 h2
+	}
+}
+
+# Obtain and renew a publicly trusted certificate, validating the domain over port 443
+(tls_auto) {
+	tls {
+		issuer acme {
+			dir "{$ACME_CA}"
+			email "{$ACME_EMAIL}"
+			disable_http_challenge
+		}
+	}
+}
+
+# Use a certificate supplied by the operator
+(tls_files) {
+	tls /certs/tls.crt /certs/tls.key
+}
+
+# Generate a certificate from a private CA that is unique to this deployment (browsers will not trust it by default)
+(tls_internal) {
+	tls internal
+}
+
+{$SITE_ADDRESS} {
+	import tls_{$TLS_MODE}
+
+	encode gzip
+	header Strict-Transport-Security "max-age=63072000"
+
+	# Management endpoints have no authentication, so must never be reachable from outside
+	@actuator path /folding/actuator /folding/actuator/*
+	handle @actuator {
+		respond 404
+	}
+
+	handle /folding/* {
+		reverse_proxy {$BACKEND_HOSTNAME}:8080
+	}
+
+	handle {
+		root * /srv
+
+		# Do not aggressively cache pages so updates are picked up, but cache static assets
+		@static path *.js *.css *.png *.jpg *.jpeg *.gif *.ico *.svg
+		@pages not path *.js *.css *.png *.jpg *.jpeg *.gif *.ico *.svg
+		header @pages Cache-Control "no-cache"
+		header @static Cache-Control "public, max-age=31536000, immutable"
+
+		try_files {path} {path}.html
+		file_server
+	}
+}

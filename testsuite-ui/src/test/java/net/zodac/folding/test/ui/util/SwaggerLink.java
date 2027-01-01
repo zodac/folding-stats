@@ -25,17 +25,17 @@ public enum SwaggerLink {
     /**
      * The URL for the Swagger API JSON.
      */
-    SWAGGER_DOCS_URL("https://backend-dev:8443/folding/v3/api-docs"),
+    SWAGGER_DOCS_URL("https://frontend-dev:443/folding/v3/api-docs"),
 
     /**
      * The URL for the Swagger API JSON for the {@code FoldingStats} project.
      */
-    SWAGGER_DOCS_PROJECT_URL("https://backend-dev:8443/folding/v3/api-docs/FoldingStats"),
+    SWAGGER_DOCS_PROJECT_URL("https://frontend-dev:443/folding/v3/api-docs/FoldingStats"),
 
     /**
      * The URL for the Swagger UI.
      */
-    SWAGGER_UI_URL("https://backend-dev:8443/folding/swagger-ui/index.html");
+    SWAGGER_UI_URL("https://frontend-dev:443/folding/swagger-ui/index.html");
 
     private final String url;
 

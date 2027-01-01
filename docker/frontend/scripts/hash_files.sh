@@ -5,8 +5,8 @@
 # hash.
 ####################################
 
-START_DIRECTORY="/usr/share/nginx/html/res/"
-END_DIRECTORY="/usr/share/nginx/html"
+START_DIRECTORY="/srv/res/"
+END_DIRECTORY="/srv"
 
 function main() {
   file_extension="${1}"

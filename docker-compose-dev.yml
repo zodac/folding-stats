@@ -12,29 +12,24 @@ services:
       args:
         # Build arguments
         FORUM_LINK: "https://extremehw.net/forum/125-extreme-team-folding"
-        REST_ENDPOINT_URL: "https://127.0.0.1:8443/folding"
-        ROOT_URL: "https://127.0.0.1:443"
+        REST_ENDPOINT_URL: "https://127.0.0.1/folding"
         TITLE: "Extreme Team Folding"
         UPDATE_ENABLED: "false"
     container_name: frontend-dev
     hostname: frontend-dev
     depends_on:
       backend-dev:
-        # TODO: [Reverse Proxy] Disable dev healthcheck
-        condition: service_started
+        condition: service_healthy
     environment:
-      # These are used by nginx envsubst at container startup
-      NGINX_BACKEND_HOSTNAME: "backend-dev"
-      NGINX_FRONTEND_URL: "127.0.0.1"
-      NGINX_ENABLE_BACKEND_VHOST: "false"
+      BACKEND_HOSTNAME: "backend-dev"
+      DEFAULT_SNI: "127.0.0.1"
+      SITE_ADDRESS: "127.0.0.1, localhost, frontend-dev"
+      TLS_MODE: "internal"
     networks:
       - development
     ports:
-      - "80:80"
-      - "443:443"
+      - "127.0.0.1:443:443"
     restart: "no"
-    volumes:
-      - ./docker/frontend/certs:/usr/local/certs/stats/:ro
 
   backend-dev:
     build:
@@ -47,8 +42,8 @@ services:
         condition: service_healthy
     environment:
       # External URL configuration
-      LARS_URL_ROOT: "https://backend-dev:8443/folding"
-      STATS_URL_ROOT: "https://backend-dev:8443/folding"
+      LARS_URL_ROOT: "http://backend-dev:8080/folding"
+      STATS_URL_ROOT: "http://backend-dev:8080/folding"
       REDIRECT_URL: "https://127.0.0.1:443"
       # Spring configuration
       LOG_LEVEL: "INFO"
@@ -56,8 +51,6 @@ services:
       JVM_MAX: "512m"
       JVM_MIN: "128m"
       MULTIPLE_LOG_FILES: "false"
-      # TODO: [Reverse Proxy] Need to enable SSL on the Spring Boot level
-      SERVER_SSL_KEY_STORE_PASSWORD: "${KEYSTORE_PASSWORD}"
       SPRING_DATASOURCE_URL: "jdbc:postgresql://database-dev:5432/folding_db"
       SPRING_DATASOURCE_DRIVER: "org.postgresql.Driver"
       SPRING_DATASOURCE_USERNAME: "folding_user"
@@ -72,10 +65,6 @@ services:
       MAXIMUM_HTTP_REQUEST_ATTEMPTS: "3"
       SECONDS_BETWEEN_HTTP_REQUEST_ATTEMPTS: "0"
       STATS_SCHEDULED_PARSING_ENABLED: "false"
-      # Security configuration, default user
-      SPRING_SECURITY_USER_NAME: "root"
-      SPRING_SECURITY_USER_PASSWORD: "shroot"
-      SPRING_SECURITY_USER_ROLES: "ADMIN"
       # Category configuration
       USERS_IN_AMD_GPU: "1"
       USERS_IN_NVIDIA_GPU: "1"
@@ -83,31 +72,17 @@ services:
       # Swagger documentation
       CONTACT_NAME: "zodac"
       FORUM_LINK: "https://extremehw.net/forum/125-extreme-team-folding"
-      REST_ENDPOINT_URL: "https://127.0.0.1:8443/folding"
-    # TODO: [Reverse Proxy] Disable dev healthcheck
-    healthcheck:
-      test: [ "NONE" ]
+      REST_ENDPOINT_URL: "https://127.0.0.1/folding"
     networks:
       - development
     ports:
-      # TODO: [Reverse Proxy] Need to keep legacy port
-      # - "8080:8080"
-      - "8443:8443"
+      - "127.0.0.1:8080:8080"
     restart: "no"
-    volumes:
-      - ./docker/frontend/certs/folding-stats.p12:/usr/local/certs/stats/folding-stats.p12:ro
 
   database-dev:
     build:
       context: .
       dockerfile: docker/database/Dockerfile
-      args:
-        # Build arguments
-        ADMIN_USERNAME: "root"
-        ADMIN_PASSWORD: "shroot"
-        READ_ONLY_USERNAME: "root2"
-        READ_ONLY_PASSWORD: "shroot2"
-        POSTGRES_USER: "folding_user"
     container_name: database-dev
     hostname: database-dev
     environment:
@@ -121,10 +96,15 @@ services:
       PGDATABASE: "folding_db"
       PGUSER: "folding_user"
       PGPASSWORD: "shroot"
+      # System users, created when the DB is first initialised
+      ADMIN_USERNAME: "root"
+      ADMIN_PASSWORD: "shroot"
+      READ_ONLY_USERNAME: "root2"
+      READ_ONLY_PASSWORD: "shroot2"
     networks:
       - development
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     restart: "no"
 
   selenium-chrome:

@@ -31,7 +31,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 /**
- * {@link ControllerAdvice} used to handle invalid URL requests. Redirects to the URL defined in environment variable <b>REDIRECT_URL</b>.
+ * {@link ControllerAdvice} used to handle invalid URL requests. Redirects to the URL defined in environment variable <b>REDIRECT_URL</b>,
+ * or to the root of the current host if it is not set.
  *
  * <p>
  * Marked as {@link Ordered#HIGHEST_PRECEDENCE} so it takes precedence over {@link GlobalExceptionHandler}.
@@ -41,7 +42,7 @@ import org.springframework.web.servlet.resource.NoResourceFoundException;
 public class InvalidUrlHandler {
 
     private static final Logger AUDIT_LOGGER = LogManager.getLogger(LoggerName.AUDIT.get());
-    private static final String REDIRECT_URL = EnvironmentVariableUtils.getOrDefault("REDIRECT_URL", "https://etf.axihub.ca/");
+    private static final String REDIRECT_URL = EnvironmentVariableUtils.getOrDefault("REDIRECT_URL", "/");
 
     /**
      * {@link ExceptionHandler} for when an invalid URL is requested.
