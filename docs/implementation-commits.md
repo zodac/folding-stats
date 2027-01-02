@@ -44,10 +44,11 @@ Then the packages by feature, one at a time:
 - [x] 2.12 `history`
 - [x] 2.13 `results`
 - [x] 2.14 `standings`
-- [ ] 2.15 `competition`
-- [ ] 2.16 `foldingathome`
-- [ ] 2.17 `security`
-- [ ] 2.18 `common`
+- [x] 2.15 Split `TeamCompetitionStatsController`: the admin endpoints that change points go to `competition`
+- [ ] 2.16 `competition`
+- [ ] 2.17 `foldingathome`
+- [ ] 2.18 `security`
+- [ ] 2.19 `common`
 
 ### 3. Performance tests
 
@@ -308,12 +309,13 @@ First, a test that the documentation is generated, as nothing checks that after 
 - [ ] 13.3 `TeamEndpoint`
 - [ ] 13.4 `UserEndpoint`
 - [ ] 13.5 `UserChangeEndpoint`
-- [ ] 13.6 `TeamCompetitionStatsEndpoint`
-- [ ] 13.7 `HistoricStatsEndpoint`
-- [ ] 13.8 `MonthlyResultEndpoint`
-- [ ] 13.9 `LoginEndpoint`
-- [ ] 13.10 `DebugEndpoint`
-- [ ] 13.11 Remove the RAML, and its page and build step
+- [ ] 13.6 `StandingsEndpoint`
+- [ ] 13.7 `CompetitionEndpoint`
+- [ ] 13.8 `HistoricStatsEndpoint`
+- [ ] 13.9 `MonthlyResultEndpoint`
+- [ ] 13.10 `LoginEndpoint`
+- [ ] 13.11 `DebugEndpoint`
+- [ ] 13.12 Remove the RAML, and its page and build step
 
 ## Part 2: new behaviour
 

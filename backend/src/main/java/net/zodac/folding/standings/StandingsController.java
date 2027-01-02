@@ -18,27 +18,17 @@
 package net.zodac.folding.standings;
 
 import static net.zodac.folding.rest.response.Responses.ok;
-import static net.zodac.folding.rest.util.RequestParameterExtractor.extractParameters;
 
 import jakarta.annotation.security.PermitAll;
-import jakarta.annotation.security.RolesAllowed;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import net.zodac.folding.api.state.SystemState;
-import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.bean.tc.user.UserStatsParser;
-import net.zodac.folding.bean.tc.user.UserStatsResetter;
-import net.zodac.folding.hardware.Hardware;
-import net.zodac.folding.rest.api.tc.request.OffsetTcStatsRequest;
 import net.zodac.folding.rest.exception.NotFoundException;
 import net.zodac.folding.rest.util.ReadRequired;
-import net.zodac.folding.rest.util.WriteRequired;
-import net.zodac.folding.state.SystemStateManager;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
@@ -47,27 +37,22 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Implementation of {@link TeamCompetitionStatsEndpoint} REST endpoints.
+ * Implementation of {@link StandingsEndpoint} REST endpoints.
  */
 @RestController
 @RequestMapping("/stats")
-public class TeamCompetitionStatsController implements TeamCompetitionStatsEndpoint {
+public class StandingsController implements StandingsEndpoint {
 
     private static final Logger AUDIT_LOGGER = LogManager.getLogger(LoggerName.AUDIT.get());
 
     private final FoldingRepository foldingRepository;
     private final LeaderboardStatsGenerator leaderboardStatsGenerator;
     private final StatsRepository statsRepository;
-    private final UserStatsParser userStatsParser;
-    private final UserStatsResetter userStatsResetter;
 
     /**
      * {@link Autowired} constructor.
@@ -75,20 +60,14 @@ public class TeamCompetitionStatsController implements TeamCompetitionStatsEndpo
      * @param foldingRepository         the {@link FoldingRepository}
      * @param leaderboardStatsGenerator the {@link LeaderboardStatsGenerator}
      * @param statsRepository           the {@link StatsRepository}
-     * @param userStatsParser           the {@link UserStatsParser}
-     * @param userStatsResetter         the {@link UserStatsResetter}
      */
     @Autowired
-    public TeamCompetitionStatsController(final FoldingRepository foldingRepository,
+    public StandingsController(final FoldingRepository foldingRepository,
         final LeaderboardStatsGenerator leaderboardStatsGenerator,
-        final StatsRepository statsRepository,
-        final UserStatsParser userStatsParser,
-        final UserStatsResetter userStatsResetter) {
+        final StatsRepository statsRepository) {
         this.foldingRepository = foldingRepository;
         this.leaderboardStatsGenerator = leaderboardStatsGenerator;
         this.statsRepository = statsRepository;
-        this.userStatsParser = userStatsParser;
-        this.userStatsResetter = userStatsResetter;
     }
 
     @Override
@@ -136,31 +115,6 @@ public class TeamCompetitionStatsController implements TeamCompetitionStatsEndpo
     }
 
     @Override
-    @WriteRequired
-    @RolesAllowed("admin")
-    @PatchMapping(path = "/users/{userId}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Void> updateUserWithOffset(@PathVariable("userId") final int userId,
-        @RequestBody final OffsetTcStatsRequest offsetTcStatsRequest,
-        final HttpServletRequest request) {
-        AUDIT_LOGGER.info("PATCH request to offset user stats received at '{}' with request {}", request.getRequestURI(), offsetTcStatsRequest);
-
-        final User user = foldingRepository.getUserWithPasskey(userId);
-        final Hardware hardware = user.hardware();
-        final OffsetTcStats offsetTcStats = OffsetTcStats.create(offsetTcStatsRequest);
-
-        // TODO: What happens if both points and multipliedPoints are empty?
-        final OffsetTcStats offsetTcStatsToPersist = OffsetTcStats.updateWithHardwareMultiplier(offsetTcStats, hardware.multiplier());
-
-        final OffsetTcStats createdOffsetStats = statsRepository.createOrUpdateOffsetStats(user, offsetTcStatsToPersist);
-
-        SystemStateManager.next(SystemState.UPDATING_STATS);
-        userStatsParser.parseTcStatsForUser(user);
-        SystemStateManager.next(SystemState.WRITE_EXECUTED);
-        AUDIT_LOGGER.info("Updated user with ID {} with points offset: {}", userId, createdOffsetStats);
-        return ok();
-    }
-
-    @Override
     @ReadRequired
     @PermitAll
     @GetMapping(path = "/leaderboard", produces = MediaType.APPLICATION_JSON_VALUE)
@@ -178,29 +132,5 @@ public class TeamCompetitionStatsController implements TeamCompetitionStatsEndpo
         AUDIT_LOGGER.debug("GET request received to show TC category leaderboard");
         final Map<Category, List<UserCategoryLeaderboardEntry>> categoryLeaderboard = leaderboardStatsGenerator.generateUserCategoryLeaderboards();
         return ok(categoryLeaderboard);
-    }
-
-    @Override
-    @WriteRequired
-    @RolesAllowed("admin")
-    @PostMapping(path = "/manual/update")
-    public ResponseEntity<Void> updateStats(final HttpServletRequest request) {
-        AUDIT_LOGGER.info("GET request received to manually update TC stats at '{}?{}", request.getRequestURI(), extractParameters(request));
-        final Collection<User> users = foldingRepository.getAllUsersWithPasskeys();
-        userStatsParser.parseTcStatsForUsers(users);
-        return ok();
-    }
-
-    @Override
-    @WriteRequired
-    @RolesAllowed("admin")
-    @PostMapping(path = "/manual/reset")
-    public ResponseEntity<Void> resetStats() {
-        AUDIT_LOGGER.info("GET request received to manually reset TC stats");
-
-        SystemStateManager.next(SystemState.RESETTING_STATS);
-        userStatsResetter.resetTeamCompetitionStatsForStartOfMonth();
-        SystemStateManager.next(SystemState.WRITE_EXECUTED);
-        return ok();
     }
 }

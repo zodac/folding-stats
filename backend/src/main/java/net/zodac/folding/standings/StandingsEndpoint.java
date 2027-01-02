@@ -21,21 +21,17 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import net.zodac.folding.rest.api.tc.request.OffsetTcStatsRequest;
 import net.zodac.folding.rest.response.Responses;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.User;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 /**
- * REST endpoint for {@code Team Competition} stats.
+ * REST endpoint for the standings of the {@code Team Competition}.
  */
-public interface TeamCompetitionStatsEndpoint {
+public interface StandingsEndpoint {
 
     /**
      * {@link GetMapping} request to retrieve the {@code Team Competition} simple {@link CompetitionSummary}.
@@ -61,18 +57,6 @@ public interface TeamCompetitionStatsEndpoint {
     ResponseEntity<UserSummary> getTeamCompetitionStatsForUser(@PathVariable("userId") int userId, HttpServletRequest request);
 
     /**
-     * {@link PatchMapping} request to update an existing {@link UserSummary} with an {@link OffsetTcStatsRequest}.
-     *
-     * @param userId               the ID of the {@link UserSummary} to be updated
-     * @param offsetTcStatsRequest the {@link OffsetTcStatsRequest} to be applied
-     * @param request              the {@link HttpServletRequest}
-     * @return {@link Responses#ok()}
-     */
-    ResponseEntity<Void> updateUserWithOffset(@PathVariable("userId") int userId,
-        @RequestBody OffsetTcStatsRequest offsetTcStatsRequest,
-        HttpServletRequest request);
-
-    /**
      * {@link GetMapping} request to retrieve the {@code Team Competition} {@link TeamLeaderboardEntry}s.
      *
      * @return {@link Responses#ok(Object)} containing the {@link TeamLeaderboardEntry}s
@@ -85,19 +69,4 @@ public interface TeamCompetitionStatsEndpoint {
      * @return {@link Responses#ok(Object)} containing the {@link UserCategoryLeaderboardEntry}s
      */
     ResponseEntity<Map<Category, List<UserCategoryLeaderboardEntry>>> getCategoryLeaderboard();
-
-    /**
-     * {@link PostMapping} request to manually update the {@code Team Competition} stats.
-     *
-     * @param request the {@link HttpServletRequest}
-     * @return {@link Responses#ok()}
-     */
-    ResponseEntity<Void> updateStats(HttpServletRequest request);
-
-    /**
-     * {@link PostMapping} request to manually reset the {@code Team Competition} stats.
-     *
-     * @return {@link Responses#ok()}
-     */
-    ResponseEntity<Void> resetStats();
 }
