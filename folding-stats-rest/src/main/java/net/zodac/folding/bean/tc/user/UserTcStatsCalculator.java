@@ -59,7 +59,7 @@ public class UserTcStatsCalculator {
      * The stats for the update are calculated as:
      * <ol>
      *     <li>The initial points are subtracted from the total points to give the {@link User}'s {@code pre-offset TC points}</li>
-     *     <li>These TC points are multiplied by the {@link Hardware#multiplier()} for the {@link User}'s {@code TC multiplier points}</li>
+     *     <li>These TC points are multiplied by the multiplier of the {@link Hardware} for the {@link User}'s {@code TC multiplier points}</li>
      *     <li>The initial units are subtracted from the total units to give the {@link User}'s {@code TC units}</li>
      *     <li>Any {@link OffsetTcStats} are then applied (positive or negative) to give the {@link User}'s {@code final TC stats}</li>
      * </ol>

@@ -75,6 +75,30 @@ class UserTest {
     }
 
     @Test
+    void testCreateWithoutId_captain() {
+        final UserRequest userRequest = new UserRequest("user", "displayName", DUMMY_PASSKEY, Category.AMD_GPU.toString(), VALID_PROFILE_LINK,
+            VALID_LIVE_STATS_LINK, 1, 1, true);
+
+        final User user = User.createWithoutId(userRequest, createHardware(), createTeam());
+
+        assertThat(user.id())
+            .isEqualTo(User.EMPTY_USER_ID);
+        assertThat(user.role())
+            .isEqualTo(Role.CAPTAIN);
+    }
+
+    @Test
+    void testCreateWithoutId_member() {
+        final UserRequest userRequest = new UserRequest("user", "displayName", DUMMY_PASSKEY, Category.AMD_GPU.toString(), VALID_PROFILE_LINK,
+            VALID_LIVE_STATS_LINK, 1, 1, false);
+
+        final User user = User.createWithoutId(userRequest, createHardware(), createTeam());
+
+        assertThat(user.role())
+            .isEqualTo(Role.MEMBER);
+    }
+
+    @Test
     void testCreate_profileLinkBlank() {
         final User user =
             User.create(1, "user", "user", DUMMY_PASSKEY, Category.AMD_GPU, "", VALID_LIVE_STATS_LINK, createHardware(), createTeam(), Role.CAPTAIN);

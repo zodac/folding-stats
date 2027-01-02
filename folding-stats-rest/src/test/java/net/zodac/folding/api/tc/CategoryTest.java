@@ -52,6 +52,26 @@ class CategoryTest {
     }
 
     @Test
+    void testSupportedHardwareMakes() {
+        assertThat(Category.AMD_GPU.supportedHardwareMakes())
+            .containsExactly(HardwareMake.AMD);
+        assertThat(Category.NVIDIA_GPU.supportedHardwareMakes())
+            .containsExactly(HardwareMake.NVIDIA);
+        assertThat(Category.WILDCARD.supportedHardwareMakes())
+            .containsExactlyInAnyOrderElementsOf(HardwareMake.getAllValues());
+    }
+
+    @Test
+    void testSupportedHardwareTypes() {
+        assertThat(Category.AMD_GPU.supportedHardwareTypes())
+            .containsExactly(HardwareType.GPU);
+        assertThat(Category.NVIDIA_GPU.supportedHardwareTypes())
+            .containsExactly(HardwareType.GPU);
+        assertThat(Category.WILDCARD.supportedHardwareTypes())
+            .containsExactlyInAnyOrderElementsOf(HardwareType.getAllValues());
+    }
+
+    @Test
     void testIsHardwareMakeSupported() {
         assertThat(Category.AMD_GPU.isHardwareMakeSupported(HardwareMake.AMD))
             .isTrue();

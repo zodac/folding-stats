@@ -23,7 +23,7 @@ import java.util.Comparator;
 import net.zodac.folding.api.tc.Hardware;
 
 /**
- * Custom {@link Comparator} that allows for sorting of {@link Hardware}s by only comparing the value of {@link Hardware#hardwareName()}.
+ * Custom {@link Comparator} that allows for sorting of {@link Hardware}s by only comparing their {@code hardwareName}.
  */
 final class HardwareNameComparator implements Comparator<Hardware>, Serializable {
 

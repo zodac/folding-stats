@@ -15,7 +15,6 @@
     <name>[${project.artifactId}] project</name>
 
     <modules>
-        <module>folding-stats-api</module>
         <module>folding-stats-rest</module>
     </modules>
 
@@ -94,12 +93,6 @@
                 <groupId>com.github.ben-manes.caffeine</groupId>
                 <artifactId>caffeine</artifactId>
                 <version>${caffeine.version}</version>
-            </dependency>
-            <!-- Project Dependencies -->
-            <dependency>
-                <groupId>net.zodac</groupId>
-                <artifactId>folding-stats-api</artifactId>
-                <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.zaxxer</groupId>

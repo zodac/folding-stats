@@ -18,17 +18,10 @@ WORKDIR /folding-stats-spring-boot
 
 # Root pom
 COPY ./pom.xml ./pom.xml
-# Only the root, as none of the modules have been copied yet
+# Only the root, as the module hasn't been copied yet
 RUN --mount=type=cache,target=/root/.m2 mvn install --non-recursive
 
-# API module
-COPY ./folding-stats-api/pom.xml ./folding-stats-api/
-COPY ./folding-stats-api/src/main ./folding-stats-api/src/main
-WORKDIR /folding-stats-spring-boot/folding-stats-api
-RUN --mount=type=cache,target=/root/.m2 mvn install
-
 # REST module
-WORKDIR /folding-stats-spring-boot
 COPY ./folding-stats-rest/pom.xml ./folding-stats-rest/pom.xml
 COPY ./folding-stats-rest/src/main ./folding-stats-rest/src/main
 WORKDIR /folding-stats-spring-boot/folding-stats-rest

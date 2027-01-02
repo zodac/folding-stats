@@ -77,15 +77,14 @@ Each suite can also run alone, with the development containers started first. Th
 
 ```bash
 docker compose --file docker-compose-dev.yml up --build --detach --wait
-mvn test --projects folding-stats-rest --also-make -Dmaven.test.skip=false -Dskip-ui-tests=false            # Only the UI tests
-mvn test --projects folding-stats-rest --also-make -Dmaven.test.skip=false -Dskip-integration-tests=false   # Only the integration tests
+mvn test --projects folding-stats-rest -Dmaven.test.skip=false -Dskip-ui-tests=false            # Only the UI tests
+mvn test --projects folding-stats-rest -Dmaven.test.skip=false -Dskip-integration-tests=false   # Only the integration tests
 ```
 
 ## Layout
 
 | Path | Contents |
 | ---- | -------- |
-| `folding-stats-api/` | The API module, which the other modules build on |
 | `folding-stats-rest/` | The Spring Boot REST application: REST endpoints, business logic, database access, and stats and LARS retrieval. Also the integration, UI and performance tests, which run against the running containers |
 | `docker/` | The images of the backend, database and frontend. The frontend's source is here too |
 | `ai-sandbox/`, `code-quality-config/` | Submodules pinned to a release: never edit them here |
