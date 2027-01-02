@@ -24,8 +24,6 @@ import static net.zodac.folding.db.postgres.gen.tables.Users.USERS;
 
 import java.util.Set;
 import net.zodac.folding.api.UserAuthenticationResult;
-import net.zodac.folding.api.tc.change.UserChange;
-import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.api.tc.result.MonthlyResult;
 import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
@@ -51,6 +49,8 @@ import net.zodac.folding.team.Team;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.Role;
 import net.zodac.folding.user.User;
+import net.zodac.folding.user.change.UserChange;
+import net.zodac.folding.user.change.UserChangeState;
 import org.jooq.Record;
 
 /**

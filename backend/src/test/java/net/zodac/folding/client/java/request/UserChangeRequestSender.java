@@ -24,14 +24,14 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Collection;
 import java.util.stream.Collectors;
-import net.zodac.folding.api.tc.change.UserChange;
-import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.rest.api.header.ContentType;
 import net.zodac.folding.rest.api.header.RestHeader;
-import net.zodac.folding.rest.api.tc.request.UserChangeRequest;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
 import net.zodac.folding.user.UserRequest;
+import net.zodac.folding.user.change.UserChange;
+import net.zodac.folding.user.change.UserChangeRequest;
+import net.zodac.folding.user.change.UserChangeState;
 
 /**
  * Convenience class to send HTTP requests to the {@link UserChange} REST endpoint.

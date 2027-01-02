@@ -15,16 +15,12 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller.api;
+package net.zodac.folding.user.change;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
-import net.zodac.folding.api.tc.change.UserChange;
-import net.zodac.folding.api.tc.change.UserChangeState;
-import net.zodac.folding.bean.tc.user.UserChangeApplier;
-import net.zodac.folding.rest.api.tc.request.UserChangeRequest;
 import net.zodac.folding.rest.response.Responses;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

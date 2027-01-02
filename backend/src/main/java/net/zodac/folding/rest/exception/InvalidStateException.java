@@ -19,7 +19,7 @@ package net.zodac.folding.rest.exception;
 
 import java.io.Serial;
 import lombok.Getter;
-import net.zodac.folding.api.tc.change.UserChangeState;
+import net.zodac.folding.user.change.UserChangeState;
 
 /**
  * {@link Exception} thrown when a {@link UserChangeState} is updated, but an update is not allowed.

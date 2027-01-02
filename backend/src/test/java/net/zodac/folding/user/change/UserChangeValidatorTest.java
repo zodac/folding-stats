@@ -15,16 +15,15 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.validation;
+package net.zodac.folding.user.change;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import net.zodac.folding.api.exception.ConflictException;
 import net.zodac.folding.api.exception.ValidationException;
-import net.zodac.folding.api.tc.change.UserChange;
-import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.bean.tc.validation.MockFoldingRepository;
 import net.zodac.folding.bean.tc.validation.retriever.ExternalConnectionFoldingStatsRetriever;
 import net.zodac.folding.bean.tc.validation.retriever.NoUnitsFoldingStatsRetriever;
 import net.zodac.folding.bean.tc.validation.retriever.UnexpectedExceptionFoldingStatsRetriever;
@@ -32,7 +31,6 @@ import net.zodac.folding.bean.tc.validation.retriever.ValidFoldingStatsRetriever
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
-import net.zodac.folding.rest.api.tc.request.UserChangeRequest;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.Role;

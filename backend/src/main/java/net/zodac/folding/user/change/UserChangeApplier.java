@@ -15,13 +15,11 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.user;
+package net.zodac.folding.user.change;
 
 import java.util.Collection;
 import java.util.Objects;
 import net.zodac.folding.api.state.SystemState;
-import net.zodac.folding.api.tc.change.UserChange;
-import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
 import net.zodac.folding.rest.exception.NotFoundException;

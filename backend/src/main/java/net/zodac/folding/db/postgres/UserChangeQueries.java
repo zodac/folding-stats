@@ -25,11 +25,11 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import javax.sql.DataSource;
-import net.zodac.folding.api.tc.change.UserChange;
-import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.user.change.UserChange;
+import net.zodac.folding.user.change.UserChangeState;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

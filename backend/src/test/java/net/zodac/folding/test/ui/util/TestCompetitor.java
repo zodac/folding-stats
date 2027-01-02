@@ -44,13 +44,13 @@ import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.rest.api.header.ContentType;
 import net.zodac.folding.rest.api.header.RestHeader;
-import net.zodac.folding.rest.api.tc.request.UserChangeRequest;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.team.TeamRequest;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.User;
 import net.zodac.folding.user.UserRequest;
+import net.zodac.folding.user.change.UserChangeRequest;
 
 /**
  * A {@link User} in a {@link Team}, for the tests of pages which need some data to show.

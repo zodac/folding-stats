@@ -57,10 +57,11 @@ net.zodac.folding
 ├── standings       Leaderboards
 ├── history
 ├── results
-├── hardware        Including the PPD sources
+├── hardware
+│   └── ppd         The sources of PPD data, and the update from them
 ├── team
 ├── user
-├── userchange
+│   └── change      Requests to change a user
 ├── settings        Including categories
 ├── foldingathome   The client for the Folding@Home API
 ├── security

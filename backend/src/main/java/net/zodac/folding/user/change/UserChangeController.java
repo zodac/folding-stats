@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller;
+package net.zodac.folding.user.change;
 
 import static net.zodac.folding.rest.response.Responses.created;
 import static net.zodac.folding.rest.response.Responses.ok;
@@ -29,14 +29,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import net.zodac.folding.api.tc.change.UserChange;
-import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.bean.tc.user.UserChangeApplier;
-import net.zodac.folding.bean.tc.validation.UserChangeValidator;
-import net.zodac.folding.rest.api.tc.request.UserChangeRequest;
-import net.zodac.folding.rest.controller.api.UserChangeEndpoint;
 import net.zodac.folding.rest.exception.InvalidStateException;
 import net.zodac.folding.rest.util.ReadRequired;
 import net.zodac.folding.rest.util.WriteRequired;

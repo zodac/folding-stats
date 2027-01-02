@@ -22,8 +22,6 @@ import java.time.Year;
 import java.util.Collection;
 import java.util.Optional;
 import net.zodac.folding.api.UserAuthenticationResult;
-import net.zodac.folding.api.tc.change.UserChange;
-import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.api.tc.result.MonthlyResult;
 import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
@@ -34,6 +32,8 @@ import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.rest.api.tc.historic.HistoricStats;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.User;
+import net.zodac.folding.user.change.UserChange;
+import net.zodac.folding.user.change.UserChangeState;
 
 /**
  * Interface used to interact with the storage backend and perform CRUD operations.
