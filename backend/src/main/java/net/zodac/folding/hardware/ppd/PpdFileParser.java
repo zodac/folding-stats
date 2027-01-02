@@ -19,9 +19,9 @@ package net.zodac.folding.hardware.ppd;
 
 import java.util.Collection;
 import java.util.List;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareRequest;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.JsonNode;
 
@@ -49,7 +49,7 @@ public final class PpdFileParser {
      * @param json the content of the file
      * @return the {@link PpdData}, with at least one {@link Hardware}
      * @throws InvalidPpdDataException                                thrown if the file is not in a known format, or has no valid {@link Hardware}
-     * @throws net.zodac.folding.api.exception.ValidationException thrown if any {@link HardwareRequest} is not valid
+     * @throws net.zodac.folding.common.exception.ValidationException thrown if any {@link HardwareRequest} is not valid
      */
     public static PpdData parse(final String json) {
         final Collection<Hardware> hardware = parseHardware(json);

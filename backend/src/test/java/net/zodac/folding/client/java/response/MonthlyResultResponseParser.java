@@ -21,7 +21,7 @@ import java.net.http.HttpResponse;
 import java.time.Month;
 import java.time.Year;
 import net.zodac.folding.client.java.request.MonthlyResultRequestSender;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.results.MonthlyResult;
 
 /**

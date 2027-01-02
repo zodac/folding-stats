@@ -17,13 +17,13 @@
 
 package net.zodac.folding.hardware;
 
-import static net.zodac.folding.api.util.StringUtils.isBlank;
+import static net.zodac.folding.common.util.StringUtils.isBlank;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Collection;
 import java.util.stream.Stream;
-import net.zodac.folding.api.RequestPojo;
-import net.zodac.folding.api.exception.ValidationException;
+import net.zodac.folding.common.exception.ValidationException;
+import net.zodac.folding.common.rest.RequestPojo;
 
 /**
  * REST request to create/update a {@link Hardware}.

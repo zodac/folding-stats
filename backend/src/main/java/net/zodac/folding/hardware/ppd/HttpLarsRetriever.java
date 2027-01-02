@@ -17,7 +17,7 @@
 
 package net.zodac.folding.hardware.ppd;
 
-import static net.zodac.folding.rest.api.util.RestUtilConstants.HTTP_CLIENT;
+import static net.zodac.folding.common.rest.RestUtilConstants.HTTP_CLIENT;
 
 import java.io.IOException;
 import java.net.ConnectException;
@@ -27,13 +27,13 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Collection;
 import java.util.List;
-import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.util.LoggerName;
+import net.zodac.folding.common.exception.ExternalConnectionException;
+import net.zodac.folding.common.rest.ContentType;
+import net.zodac.folding.common.rest.RestHeader;
+import net.zodac.folding.common.rest.RestUtilConstants;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareType;
-import net.zodac.folding.rest.api.header.ContentType;
-import net.zodac.folding.rest.api.header.RestHeader;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

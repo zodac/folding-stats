@@ -24,7 +24,7 @@ import java.net.HttpURLConnection;
 import java.net.http.HttpResponse;
 import net.zodac.folding.client.java.request.TeamCompetitionStatsRequestSender;
 import net.zodac.folding.client.java.response.TeamCompetitionStatsResponseParser;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
+import net.zodac.folding.common.exception.FoldingRestException;
 import net.zodac.folding.standings.AllTeamsSummary;
 import net.zodac.folding.standings.RetiredUserSummary;
 import net.zodac.folding.standings.TeamSummary;

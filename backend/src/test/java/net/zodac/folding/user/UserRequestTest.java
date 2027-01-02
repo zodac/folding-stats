@@ -20,7 +20,7 @@ package net.zodac.folding.user;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import net.zodac.folding.api.exception.ValidationException;
+import net.zodac.folding.common.exception.ValidationException;
 import org.junit.jupiter.api.Test;
 
 /**

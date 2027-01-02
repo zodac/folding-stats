@@ -18,12 +18,12 @@
 package net.zodac.folding.competition;
 
 import java.time.LocalDateTime;
-import net.zodac.folding.api.state.SystemState;
-import net.zodac.folding.api.util.DateTimeUtils;
-import net.zodac.folding.api.util.EnvironmentVariableUtils;
+import net.zodac.folding.common.state.SystemState;
+import net.zodac.folding.common.state.SystemStateManager;
+import net.zodac.folding.common.util.DateTimeUtils;
+import net.zodac.folding.common.util.EnvironmentVariableUtils;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.ppd.LarsHardwareUpdater;
-import net.zodac.folding.state.SystemStateManager;
 import net.zodac.folding.user.change.UserChange;
 import net.zodac.folding.user.change.UserChangeApplier;
 import org.apache.logging.log4j.LogManager;

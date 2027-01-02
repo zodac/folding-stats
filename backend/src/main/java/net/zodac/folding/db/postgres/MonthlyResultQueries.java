@@ -17,7 +17,7 @@
 
 package net.zodac.folding.db.postgres;
 
-import static net.zodac.folding.api.util.DateTimeConverterUtils.formatMonth;
+import static net.zodac.folding.common.util.DateTimeConverterUtils.formatMonth;
 import static net.zodac.folding.db.postgres.QueryExecutor.executeQuery;
 import static net.zodac.folding.db.postgres.gen.tables.MonthlyResults.MONTHLY_RESULTS;
 import static org.jooq.impl.DSL.month;
@@ -27,8 +27,8 @@ import java.time.Month;
 import java.time.Year;
 import java.util.Optional;
 import javax.sql.DataSource;
-import net.zodac.folding.api.util.LoggerName;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.common.rest.RestUtilConstants;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.results.MonthlyResult;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

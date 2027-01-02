@@ -17,7 +17,7 @@
 
 package net.zodac.folding.standings;
 
-import net.zodac.folding.api.util.StringUtils;
+import net.zodac.folding.common.util.StringUtils;
 import net.zodac.folding.competition.RetiredUserTcStats;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.User;

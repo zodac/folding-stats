@@ -19,11 +19,11 @@ package net.zodac.folding.test.integration.util;
 
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
+import net.zodac.folding.common.exception.FoldingRestException;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareRequest;
 import net.zodac.folding.hardware.HardwareType;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.team.TeamRequest;
 import net.zodac.folding.test.integration.util.rest.request.HardwareUtils;

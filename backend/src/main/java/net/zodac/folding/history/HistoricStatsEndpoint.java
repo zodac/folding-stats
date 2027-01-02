@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.time.Month;
 import java.time.Year;
 import java.util.Collection;
-import net.zodac.folding.rest.response.Responses;
+import net.zodac.folding.common.rest.Responses;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.User;
 import org.springframework.http.ResponseEntity;

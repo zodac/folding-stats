@@ -19,11 +19,11 @@ package net.zodac.folding.user.change;
 
 import java.util.Collection;
 import java.util.Objects;
-import net.zodac.folding.api.state.SystemState;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.common.exception.NotFoundException;
+import net.zodac.folding.common.state.SystemState;
+import net.zodac.folding.common.state.SystemStateManager;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
-import net.zodac.folding.rest.exception.NotFoundException;
-import net.zodac.folding.state.SystemStateManager;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

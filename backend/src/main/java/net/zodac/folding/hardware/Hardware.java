@@ -25,7 +25,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
 import lombok.experimental.Accessors;
-import net.zodac.folding.api.ResponsePojo;
+import net.zodac.folding.common.rest.ResponsePojo;
 
 /**
  * POJO defining a piece of {@link Hardware} for use in the {@code Team Competition}.

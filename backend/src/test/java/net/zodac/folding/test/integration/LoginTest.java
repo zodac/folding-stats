@@ -17,7 +17,7 @@
 
 package net.zodac.folding.test.integration;
 
-import static net.zodac.folding.rest.api.util.RestUtilConstants.HTTP_CLIENT;
+import static net.zodac.folding.common.rest.RestUtilConstants.HTTP_CLIENT;
 import static net.zodac.folding.test.integration.util.DummyAuthenticationData.ADMIN_USER;
 import static net.zodac.folding.test.integration.util.DummyAuthenticationData.INVALID_USERNAME;
 import static net.zodac.folding.test.integration.util.DummyAuthenticationData.READ_ONLY_USER;
@@ -29,9 +29,9 @@ import java.net.URI;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import net.zodac.folding.client.java.request.LoginRequestSender;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
-import net.zodac.folding.rest.api.header.ContentType;
-import net.zodac.folding.rest.api.header.RestHeader;
+import net.zodac.folding.common.exception.FoldingRestException;
+import net.zodac.folding.common.rest.ContentType;
+import net.zodac.folding.common.rest.RestHeader;
 import net.zodac.folding.test.integration.util.TestConstants;
 import org.junit.jupiter.api.Test;
 

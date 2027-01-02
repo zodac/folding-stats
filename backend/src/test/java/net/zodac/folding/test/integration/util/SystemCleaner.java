@@ -22,8 +22,8 @@ import static net.zodac.folding.test.integration.util.rest.request.HardwareUtils
 import static net.zodac.folding.test.integration.util.rest.request.TeamUtils.TEAM_REQUEST_SENDER;
 import static net.zodac.folding.test.integration.util.rest.request.UserUtils.USER_REQUEST_SENDER;
 
+import net.zodac.folding.common.exception.FoldingRestException;
 import net.zodac.folding.hardware.Hardware;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.test.integration.util.db.DatabaseUtils;
 import net.zodac.folding.test.integration.util.rest.request.HardwareUtils;

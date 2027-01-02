@@ -25,9 +25,9 @@ import java.net.http.HttpResponse;
 import java.util.Collection;
 import net.zodac.folding.client.java.request.HardwareRequestSender;
 import net.zodac.folding.client.java.response.HardwareResponseParser;
+import net.zodac.folding.common.exception.FoldingRestException;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareRequest;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.test.integration.util.TestConstants;
 
 /**

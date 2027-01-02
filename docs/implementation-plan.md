@@ -65,7 +65,12 @@ net.zodac.folding
 ├── settings        Including categories
 ├── foldingathome   The client for the Folding@Home API
 ├── security
-└── common          Errors and configuration
+└── common
+    ├── configuration
+    ├── exception   Errors, and their conversion to responses
+    ├── rest        What the endpoints share
+    ├── state       Whether the system is busy
+    └── util
 ```
 
 A change to teams is then in one package, instead of in five across three modules.

@@ -19,7 +19,7 @@ package net.zodac.folding.team;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
-import net.zodac.folding.rest.response.Responses;
+import net.zodac.folding.common.rest.Responses;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;

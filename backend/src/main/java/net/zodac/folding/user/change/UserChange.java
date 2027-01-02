@@ -18,8 +18,8 @@
 package net.zodac.folding.user.change;
 
 import java.time.LocalDateTime;
-import net.zodac.folding.api.ResponsePojo;
-import net.zodac.folding.api.util.DateTimeUtils;
+import net.zodac.folding.common.rest.ResponsePojo;
+import net.zodac.folding.common.util.DateTimeUtils;
 import net.zodac.folding.user.User;
 
 /**

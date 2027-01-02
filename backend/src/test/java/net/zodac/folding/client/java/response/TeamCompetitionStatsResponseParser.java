@@ -22,7 +22,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import net.zodac.folding.client.java.request.TeamCompetitionStatsRequestSender;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.standings.AllTeamsSummary;
 import net.zodac.folding.standings.CompetitionSummary;
 import net.zodac.folding.standings.TeamLeaderboardEntry;

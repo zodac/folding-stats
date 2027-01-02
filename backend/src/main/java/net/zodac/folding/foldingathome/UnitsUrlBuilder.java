@@ -17,8 +17,8 @@
 
 package net.zodac.folding.foldingathome;
 
-import net.zodac.folding.api.util.EnvironmentVariableUtils;
-import net.zodac.folding.api.util.StringUtils;
+import net.zodac.folding.common.util.EnvironmentVariableUtils;
+import net.zodac.folding.common.util.StringUtils;
 
 /**
  * Utility class used to build the URL to request Folding Work Units for a user from the Stanford Folding@Home API.

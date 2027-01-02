@@ -17,18 +17,18 @@
 
 package net.zodac.folding.standings;
 
-import static net.zodac.folding.rest.response.Responses.ok;
+import static net.zodac.folding.common.rest.Responses.ok;
 
 import jakarta.annotation.security.PermitAll;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.common.exception.NotFoundException;
+import net.zodac.folding.common.state.ReadRequired;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.competition.StatsRepository;
-import net.zodac.folding.rest.exception.NotFoundException;
-import net.zodac.folding.rest.util.ReadRequired;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;

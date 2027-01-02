@@ -21,7 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import net.zodac.folding.api.util.DateTimeConverterUtils;
+import net.zodac.folding.common.util.DateTimeConverterUtils;
 import org.junit.jupiter.api.Test;
 
 /**

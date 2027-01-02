@@ -17,7 +17,7 @@
 
 package net.zodac.folding.test.integration;
 
-import static net.zodac.folding.rest.api.util.RestUtilConstants.HTTP_CLIENT;
+import static net.zodac.folding.common.rest.RestUtilConstants.HTTP_CLIENT;
 import static net.zodac.folding.security.EncodingUtils.encodeBasicAuthentication;
 import static net.zodac.folding.test.integration.util.DummyAuthenticationData.ADMIN_USER;
 import static net.zodac.folding.test.integration.util.DummyDataGenerator.generateUser;
@@ -40,10 +40,10 @@ import java.util.Objects;
 import net.zodac.folding.client.java.request.UserChangeRequestSender;
 import net.zodac.folding.client.java.response.UserChangeResponseParser;
 import net.zodac.folding.client.java.response.UserResponseParser;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
-import net.zodac.folding.rest.api.header.ContentType;
-import net.zodac.folding.rest.api.header.RestHeader;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.common.exception.FoldingRestException;
+import net.zodac.folding.common.rest.ContentType;
+import net.zodac.folding.common.rest.RestHeader;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.test.integration.util.TestConstants;
 import net.zodac.folding.test.integration.util.rest.request.UserUtils;
 import net.zodac.folding.user.User;

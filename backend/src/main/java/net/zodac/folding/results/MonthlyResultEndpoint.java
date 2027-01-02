@@ -20,7 +20,7 @@ package net.zodac.folding.results;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Month;
 import java.time.Year;
-import net.zodac.folding.rest.response.Responses;
+import net.zodac.folding.common.rest.Responses;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

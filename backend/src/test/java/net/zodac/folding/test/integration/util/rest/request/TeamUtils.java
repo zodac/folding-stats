@@ -25,7 +25,7 @@ import java.net.http.HttpResponse;
 import java.util.Collection;
 import net.zodac.folding.client.java.request.TeamRequestSender;
 import net.zodac.folding.client.java.response.TeamResponseParser;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
+import net.zodac.folding.common.exception.FoldingRestException;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.team.TeamRequest;
 import net.zodac.folding.test.integration.util.TestConstants;

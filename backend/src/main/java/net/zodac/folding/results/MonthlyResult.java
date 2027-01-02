@@ -21,7 +21,7 @@ import java.time.LocalDateTime;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import net.zodac.folding.api.util.DateTimeUtils;
+import net.zodac.folding.common.util.DateTimeUtils;
 import net.zodac.folding.standings.TeamLeaderboardEntry;
 import net.zodac.folding.standings.UserCategoryLeaderboardEntry;
 import net.zodac.folding.team.Team;

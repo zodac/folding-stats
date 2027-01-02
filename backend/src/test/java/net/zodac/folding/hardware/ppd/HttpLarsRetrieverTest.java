@@ -27,10 +27,10 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.List;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
 import org.junit.jupiter.api.Test;
 
 /**

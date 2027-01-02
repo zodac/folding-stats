@@ -17,7 +17,7 @@
 
 package net.zodac.folding.test.integration;
 
-import static net.zodac.folding.rest.api.util.RestUtilConstants.HTTP_CLIENT;
+import static net.zodac.folding.common.rest.RestUtilConstants.HTTP_CLIENT;
 import static net.zodac.folding.test.integration.util.TestConstants.FOLDING_URL;
 import static net.zodac.folding.test.integration.util.TestConstants.INVALID_FORMAT_ID;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -35,10 +35,10 @@ import net.zodac.folding.client.java.request.HistoricStatsRequestSender;
 import net.zodac.folding.client.java.request.HistoricStatsType;
 import net.zodac.folding.client.java.request.RestUri;
 import net.zodac.folding.client.java.response.HistoricStatsResponseParser;
+import net.zodac.folding.common.exception.FoldingRestException;
+import net.zodac.folding.common.rest.ContentType;
+import net.zodac.folding.common.rest.RestHeader;
 import net.zodac.folding.history.HistoricStats;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
-import net.zodac.folding.rest.api.header.ContentType;
-import net.zodac.folding.rest.api.header.RestHeader;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.test.integration.util.DummyDataGenerator;
 import net.zodac.folding.test.integration.util.DummyStats;

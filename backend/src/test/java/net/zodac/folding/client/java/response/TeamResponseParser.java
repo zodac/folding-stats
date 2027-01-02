@@ -21,7 +21,7 @@ import java.net.http.HttpResponse;
 import java.util.Collection;
 import java.util.List;
 import net.zodac.folding.client.java.request.TeamRequestSender;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.team.TeamRequest;
 import org.jspecify.annotations.Nullable;

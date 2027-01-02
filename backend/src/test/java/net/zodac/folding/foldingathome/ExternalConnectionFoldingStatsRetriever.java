@@ -17,7 +17,7 @@
 
 package net.zodac.folding.foldingathome;
 
-import net.zodac.folding.api.exception.ExternalConnectionException;
+import net.zodac.folding.common.exception.ExternalConnectionException;
 import net.zodac.folding.user.User;
 
 /**

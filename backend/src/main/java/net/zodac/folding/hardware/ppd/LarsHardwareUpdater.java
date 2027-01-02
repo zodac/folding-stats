@@ -17,8 +17,8 @@
 
 package net.zodac.folding.hardware.ppd;
 
-import net.zodac.folding.api.util.EnvironmentVariableUtils;
-import net.zodac.folding.api.util.LoggerName;
+import net.zodac.folding.common.util.EnvironmentVariableUtils;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.hardware.Hardware;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

@@ -25,7 +25,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
+import net.zodac.folding.common.exception.FoldingRestException;
 import net.zodac.folding.test.ui.util.BrowserType;
 import net.zodac.folding.test.ui.util.FrontendLink;
 import net.zodac.folding.test.ui.util.TestCompetitor;

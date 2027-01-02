@@ -17,8 +17,8 @@
 
 package net.zodac.folding.foldingathome;
 
-import static net.zodac.folding.api.util.EnvironmentVariableUtils.getIntOrDefault;
-import static net.zodac.folding.rest.api.util.RestUtilConstants.HTTP_CLIENT;
+import static net.zodac.folding.common.rest.RestUtilConstants.HTTP_CLIENT;
+import static net.zodac.folding.common.util.EnvironmentVariableUtils.getIntOrDefault;
 
 import java.io.IOException;
 import java.net.ConnectException;
@@ -27,10 +27,10 @@ import java.net.URI;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.concurrent.TimeUnit;
-import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.util.StringUtils;
-import net.zodac.folding.rest.api.header.ContentType;
-import net.zodac.folding.rest.api.header.RestHeader;
+import net.zodac.folding.common.exception.ExternalConnectionException;
+import net.zodac.folding.common.rest.ContentType;
+import net.zodac.folding.common.rest.RestHeader;
+import net.zodac.folding.common.util.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

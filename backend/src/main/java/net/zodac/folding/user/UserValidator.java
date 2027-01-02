@@ -17,22 +17,22 @@
 
 package net.zodac.folding.user;
 
-import static net.zodac.folding.api.util.StringUtils.isBlank;
+import static net.zodac.folding.common.util.StringUtils.isBlank;
 
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
-import net.zodac.folding.api.exception.ConflictException;
-import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.exception.ValidationException;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.common.exception.ConflictException;
+import net.zodac.folding.common.exception.ExternalConnectionException;
+import net.zodac.folding.common.exception.NotFoundException;
+import net.zodac.folding.common.exception.ValidationException;
 import net.zodac.folding.foldingathome.FoldingStatsDetails;
 import net.zodac.folding.foldingathome.FoldingStatsRetriever;
 import net.zodac.folding.foldingathome.Stats;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
-import net.zodac.folding.rest.exception.NotFoundException;
 import net.zodac.folding.team.Team;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;

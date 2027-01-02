@@ -20,10 +20,10 @@ package net.zodac.folding.client.java.request;
 import java.io.IOException;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
-import net.zodac.folding.rest.api.header.ContentType;
-import net.zodac.folding.rest.api.header.RestHeader;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.common.exception.FoldingRestException;
+import net.zodac.folding.common.rest.ContentType;
+import net.zodac.folding.common.rest.RestHeader;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.security.EncodingUtils;
 import net.zodac.folding.security.LoginCredentials;
 

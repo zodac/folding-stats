@@ -20,7 +20,7 @@ package net.zodac.folding.foldingathome;
 import java.net.http.HttpResponse;
 import java.util.Collections;
 import java.util.List;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import tools.jackson.core.JacksonException;

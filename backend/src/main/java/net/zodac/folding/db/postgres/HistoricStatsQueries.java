@@ -17,7 +17,7 @@
 
 package net.zodac.folding.db.postgres;
 
-import static net.zodac.folding.api.util.DateTimeConverterUtils.formatMonth;
+import static net.zodac.folding.common.util.DateTimeConverterUtils.formatMonth;
 import static net.zodac.folding.db.postgres.QueryExecutor.executeQuery;
 import static net.zodac.folding.db.postgres.gen.tables.UserTcStatsHourly.USER_TC_STATS_HOURLY;
 import static org.jooq.impl.DSL.max;
@@ -35,8 +35,8 @@ import java.time.Year;
 import java.util.ArrayList;
 import java.util.Collection;
 import javax.sql.DataSource;
-import net.zodac.folding.api.util.DateTimeConverterUtils;
-import net.zodac.folding.api.util.LoggerName;
+import net.zodac.folding.common.util.DateTimeConverterUtils;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.competition.UserTcStats;
 import net.zodac.folding.history.HistoricStats;
 import net.zodac.folding.user.User;

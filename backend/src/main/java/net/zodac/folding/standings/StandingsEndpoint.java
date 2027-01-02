@@ -21,7 +21,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import net.zodac.folding.rest.response.Responses;
+import net.zodac.folding.common.rest.Responses;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.User;
 import org.springframework.http.ResponseEntity;

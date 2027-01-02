@@ -17,12 +17,12 @@
 
 package net.zodac.folding.security;
 
-import static net.zodac.folding.rest.response.Responses.ok;
+import static net.zodac.folding.common.rest.Responses.ok;
 
 import jakarta.annotation.security.PermitAll;
-import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.rest.util.ReadRequired;
+import net.zodac.folding.common.state.ReadRequired;
+import net.zodac.folding.common.util.LoggerName;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

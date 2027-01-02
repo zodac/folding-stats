@@ -17,18 +17,18 @@
 
 package net.zodac.folding.results;
 
-import static net.zodac.folding.rest.response.Responses.ok;
+import static net.zodac.folding.common.rest.Responses.ok;
 
 import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.servlet.http.HttpServletRequest;
-import net.zodac.folding.api.util.LoggerName;
+import net.zodac.folding.common.rest.DateParser;
+import net.zodac.folding.common.rest.MonthDetails;
+import net.zodac.folding.common.state.ReadRequired;
+import net.zodac.folding.common.state.WriteRequired;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.competition.StatsRepository;
 import net.zodac.folding.competition.UserStatsStorer;
-import net.zodac.folding.rest.util.ReadRequired;
-import net.zodac.folding.rest.util.WriteRequired;
-import net.zodac.folding.rest.util.date.DateParser;
-import net.zodac.folding.rest.util.date.MonthDetails;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

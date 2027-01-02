@@ -48,7 +48,8 @@ Then the packages by feature, one at a time:
 - [x] 2.16 `competition`
 - [x] 2.17 `foldingathome`
 - [x] 2.18 `security`
-- [ ] 2.19 `common`
+- [x] 2.19 `common`, with a package each for errors, utilities, configuration, state and REST
+- [ ] 2.20 `db`, for the database code and the caches, until steps 6 and 8 replace them
 
 ### 3. Performance tests
 

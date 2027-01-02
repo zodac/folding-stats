@@ -17,25 +17,25 @@
 
 package net.zodac.folding.hardware;
 
-import static net.zodac.folding.rest.response.Responses.cachedOk;
-import static net.zodac.folding.rest.response.Responses.created;
-import static net.zodac.folding.rest.response.Responses.ok;
-import static net.zodac.folding.rest.util.RequestParameterExtractor.extractParameters;
+import static net.zodac.folding.common.rest.RequestParameterExtractor.extractParameters;
+import static net.zodac.folding.common.rest.Responses.cachedOk;
+import static net.zodac.folding.common.rest.Responses.created;
+import static net.zodac.folding.common.rest.Responses.ok;
 
 import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
-import net.zodac.folding.api.state.SystemState;
-import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.common.exception.NotFoundException;
+import net.zodac.folding.common.state.ReadRequired;
+import net.zodac.folding.common.state.SystemState;
+import net.zodac.folding.common.state.SystemStateManager;
+import net.zodac.folding.common.state.WriteRequired;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.hardware.ppd.PpdFileParser;
 import net.zodac.folding.hardware.ppd.PpdHardwareUpdater;
 import net.zodac.folding.hardware.ppd.PpdUpdateResult;
-import net.zodac.folding.rest.exception.NotFoundException;
-import net.zodac.folding.rest.util.ReadRequired;
-import net.zodac.folding.rest.util.WriteRequired;
-import net.zodac.folding.state.SystemStateManager;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

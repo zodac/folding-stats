@@ -17,9 +17,9 @@
 
 package net.zodac.folding.competition;
 
-import static net.zodac.folding.api.util.NumberUtils.formatWithCommas;
+import static net.zodac.folding.common.util.NumberUtils.formatWithCommas;
 
-import net.zodac.folding.api.util.LoggerName;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.foldingathome.Stats;
 import net.zodac.folding.foldingathome.UserStats;
 import net.zodac.folding.hardware.Hardware;

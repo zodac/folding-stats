@@ -23,7 +23,7 @@ import java.net.http.HttpHeaders;
 import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.Map;
-import net.zodac.folding.rest.api.header.RestHeader;
+import net.zodac.folding.common.rest.RestHeader;
 
 /**
  * Utility class with convenience functions extract {@link HttpHeaders} from a {@link HttpResponse}.

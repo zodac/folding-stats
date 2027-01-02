@@ -21,7 +21,7 @@ import java.net.http.HttpResponse;
 import java.util.Collection;
 import java.util.List;
 import net.zodac.folding.client.java.request.UserChangeRequestSender;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.user.change.UserChange;
 import net.zodac.folding.user.change.UserChangeRequest;
 import org.jspecify.annotations.Nullable;

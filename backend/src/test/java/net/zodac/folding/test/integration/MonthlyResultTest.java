@@ -17,7 +17,7 @@
 
 package net.zodac.folding.test.integration;
 
-import static net.zodac.folding.rest.api.util.RestUtilConstants.HTTP_CLIENT;
+import static net.zodac.folding.common.rest.RestUtilConstants.HTTP_CLIENT;
 import static net.zodac.folding.test.integration.util.DummyAuthenticationData.ADMIN_USER;
 import static net.zodac.folding.test.integration.util.TestConstants.FOLDING_URL;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -33,9 +33,9 @@ import java.util.List;
 import java.util.Map;
 import net.zodac.folding.client.java.request.MonthlyResultRequestSender;
 import net.zodac.folding.client.java.response.MonthlyResultResponseParser;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
-import net.zodac.folding.rest.api.header.ContentType;
-import net.zodac.folding.rest.api.header.RestHeader;
+import net.zodac.folding.common.exception.FoldingRestException;
+import net.zodac.folding.common.rest.ContentType;
+import net.zodac.folding.common.rest.RestHeader;
 import net.zodac.folding.results.MonthlyResult;
 import net.zodac.folding.standings.TeamLeaderboardEntry;
 import net.zodac.folding.standings.UserCategoryLeaderboardEntry;

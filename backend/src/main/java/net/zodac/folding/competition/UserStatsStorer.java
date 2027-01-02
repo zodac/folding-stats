@@ -18,7 +18,7 @@
 package net.zodac.folding.competition;
 
 import java.time.LocalDateTime;
-import net.zodac.folding.api.util.DateTimeUtils;
+import net.zodac.folding.common.util.DateTimeUtils;
 import net.zodac.folding.results.MonthlyResult;
 import net.zodac.folding.standings.LeaderboardStatsGenerator;
 import org.apache.logging.log4j.LogManager;

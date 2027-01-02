@@ -17,18 +17,18 @@
 
 package net.zodac.folding.competition;
 
-import static net.zodac.folding.rest.response.Responses.ok;
-import static net.zodac.folding.rest.util.RequestParameterExtractor.extractParameters;
+import static net.zodac.folding.common.rest.RequestParameterExtractor.extractParameters;
+import static net.zodac.folding.common.rest.Responses.ok;
 
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
-import net.zodac.folding.api.state.SystemState;
-import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.common.state.SystemState;
+import net.zodac.folding.common.state.SystemStateManager;
+import net.zodac.folding.common.state.WriteRequired;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.hardware.Hardware;
-import net.zodac.folding.rest.util.WriteRequired;
-import net.zodac.folding.state.SystemStateManager;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

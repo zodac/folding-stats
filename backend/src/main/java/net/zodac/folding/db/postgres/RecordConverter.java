@@ -23,7 +23,8 @@ import static net.zodac.folding.db.postgres.gen.tables.Teams.TEAMS;
 import static net.zodac.folding.db.postgres.gen.tables.Users.USERS;
 
 import java.util.Set;
-import net.zodac.folding.api.util.DateTimeConverterUtils;
+import net.zodac.folding.common.rest.RestUtilConstants;
+import net.zodac.folding.common.util.DateTimeConverterUtils;
 import net.zodac.folding.competition.OffsetTcStats;
 import net.zodac.folding.competition.RetiredUserTcStats;
 import net.zodac.folding.competition.UserTcStats;
@@ -42,7 +43,6 @@ import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.history.HistoricStats;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
 import net.zodac.folding.results.MonthlyResult;
 import net.zodac.folding.security.UserAuthenticationResult;
 import net.zodac.folding.team.Team;

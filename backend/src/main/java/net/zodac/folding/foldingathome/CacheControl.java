@@ -17,7 +17,7 @@
 
 package net.zodac.folding.foldingathome;
 
-import net.zodac.folding.rest.api.header.RestHeader;
+import net.zodac.folding.common.rest.RestHeader;
 
 /**
  * Values for {@link RestHeader#CACHE_CONTROL} REST headers.

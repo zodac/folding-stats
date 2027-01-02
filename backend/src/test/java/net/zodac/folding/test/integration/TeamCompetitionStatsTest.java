@@ -17,7 +17,7 @@
 
 package net.zodac.folding.test.integration;
 
-import static net.zodac.folding.rest.api.util.RestUtilConstants.HTTP_CLIENT;
+import static net.zodac.folding.common.rest.RestUtilConstants.HTTP_CLIENT;
 import static net.zodac.folding.security.EncodingUtils.encodeBasicAuthentication;
 import static net.zodac.folding.test.integration.util.DummyAuthenticationData.ADMIN_USER;
 import static net.zodac.folding.test.integration.util.DummyDataGenerator.generateHardware;
@@ -47,13 +47,13 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Collection;
 import net.zodac.folding.client.java.response.TeamCompetitionStatsResponseParser;
+import net.zodac.folding.common.exception.FoldingRestException;
+import net.zodac.folding.common.rest.ContentType;
+import net.zodac.folding.common.rest.RestHeader;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.competition.OffsetTcStats;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareRequest;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
-import net.zodac.folding.rest.api.header.ContentType;
-import net.zodac.folding.rest.api.header.RestHeader;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
 import net.zodac.folding.standings.AllTeamsSummary;
 import net.zodac.folding.standings.CompetitionSummary;
 import net.zodac.folding.standings.TeamSummary;

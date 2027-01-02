@@ -21,11 +21,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
-import net.zodac.folding.api.exception.ValidationException;
+import net.zodac.folding.common.exception.ValidationException;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
 import org.junit.jupiter.api.Test;
 
 /**

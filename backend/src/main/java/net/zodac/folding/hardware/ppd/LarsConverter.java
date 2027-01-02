@@ -19,8 +19,8 @@ package net.zodac.folding.hardware.ppd;
 
 import java.util.Collection;
 import java.util.List;
-import net.zodac.folding.api.util.LoggerName;
-import net.zodac.folding.api.util.StringUtils;
+import net.zodac.folding.common.util.LoggerName;
+import net.zodac.folding.common.util.StringUtils;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;

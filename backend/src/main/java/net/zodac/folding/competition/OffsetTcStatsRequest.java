@@ -18,7 +18,7 @@
 package net.zodac.folding.competition;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import net.zodac.folding.api.RequestPojo;
+import net.zodac.folding.common.rest.RequestPojo;
 
 /**
  * REST request to create/update a {@link OffsetTcStats}.

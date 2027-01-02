@@ -17,21 +17,21 @@
 
 package net.zodac.folding.history;
 
-import static net.zodac.folding.rest.response.Responses.cachedOk;
+import static net.zodac.folding.common.rest.Responses.cachedOk;
 
 import jakarta.annotation.security.PermitAll;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.concurrent.TimeUnit;
-import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.common.rest.DateDetails;
+import net.zodac.folding.common.rest.DateParser;
+import net.zodac.folding.common.rest.MonthDetails;
+import net.zodac.folding.common.rest.YearDetails;
+import net.zodac.folding.common.state.ReadRequired;
+import net.zodac.folding.common.util.LoggerName;
 import net.zodac.folding.competition.StatsRepository;
-import net.zodac.folding.rest.util.ReadRequired;
-import net.zodac.folding.rest.util.date.DateDetails;
-import net.zodac.folding.rest.util.date.DateParser;
-import net.zodac.folding.rest.util.date.MonthDetails;
-import net.zodac.folding.rest.util.date.YearDetails;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;

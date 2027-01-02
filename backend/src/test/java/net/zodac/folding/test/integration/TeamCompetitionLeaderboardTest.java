@@ -26,7 +26,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import net.zodac.folding.client.java.response.TeamCompetitionStatsResponseParser;
-import net.zodac.folding.rest.api.exception.FoldingRestException;
+import net.zodac.folding.common.exception.FoldingRestException;
 import net.zodac.folding.standings.TeamLeaderboardEntry;
 import net.zodac.folding.standings.UserCategoryLeaderboardEntry;
 import net.zodac.folding.team.Team;

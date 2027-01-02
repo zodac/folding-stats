@@ -17,16 +17,16 @@
 
 package net.zodac.folding.competition;
 
-import static net.zodac.folding.api.util.NumberUtils.formatWithCommas;
+import static net.zodac.folding.common.util.NumberUtils.formatWithCommas;
 
 import java.util.List;
-import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.state.SystemState;
+import net.zodac.folding.common.exception.ExternalConnectionException;
+import net.zodac.folding.common.state.SystemState;
+import net.zodac.folding.common.state.SystemStateManager;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
 import net.zodac.folding.foldingathome.FoldingStatsRetriever;
 import net.zodac.folding.foldingathome.Stats;
 import net.zodac.folding.foldingathome.UserStats;
-import net.zodac.folding.state.SystemStateManager;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

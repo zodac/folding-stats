@@ -22,7 +22,7 @@ import static net.zodac.folding.foldingathome.StatsParser.getUnitsFromResponse;
 import static net.zodac.folding.foldingathome.StatsSender.sendFoldingRequest;
 
 import java.net.http.HttpResponse;
-import net.zodac.folding.api.exception.ExternalConnectionException;
+import net.zodac.folding.common.exception.ExternalConnectionException;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

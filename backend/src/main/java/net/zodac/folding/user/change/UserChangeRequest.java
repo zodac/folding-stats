@@ -17,15 +17,15 @@
 
 package net.zodac.folding.user.change;
 
-import static net.zodac.folding.api.util.StringUtils.isBlank;
-import static net.zodac.folding.api.util.StringUtils.isBlankOrValidUrl;
+import static net.zodac.folding.common.util.StringUtils.isBlank;
+import static net.zodac.folding.common.util.StringUtils.isBlankOrValidUrl;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.Collection;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
-import net.zodac.folding.api.RequestPojo;
-import net.zodac.folding.api.exception.ValidationException;
+import net.zodac.folding.common.exception.ValidationException;
+import net.zodac.folding.common.rest.RequestPojo;
 import org.jspecify.annotations.Nullable;
 
 /**

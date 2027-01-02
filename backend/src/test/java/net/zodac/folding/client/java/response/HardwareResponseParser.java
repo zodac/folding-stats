@@ -21,9 +21,9 @@ import java.net.http.HttpResponse;
 import java.util.Collection;
 import java.util.List;
 import net.zodac.folding.client.java.request.HardwareRequestSender;
+import net.zodac.folding.common.rest.RestUtilConstants;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareRequest;
-import net.zodac.folding.rest.api.util.RestUtilConstants;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.core.type.TypeReference;
 
