@@ -15,11 +15,9 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.stats;
+package net.zodac.folding.foldingathome;
 
 import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.tc.stats.Stats;
-import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.user.User;
 
 /**

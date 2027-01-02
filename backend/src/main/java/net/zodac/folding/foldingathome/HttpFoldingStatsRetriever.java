@@ -15,21 +15,14 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.stats;
+package net.zodac.folding.foldingathome;
 
-import static net.zodac.folding.stats.http.request.StatsSender.sendFoldingRequest;
-import static net.zodac.folding.stats.http.response.StatsParser.getPointsFromResponse;
-import static net.zodac.folding.stats.http.response.StatsParser.getUnitsFromResponse;
+import static net.zodac.folding.foldingathome.StatsParser.getPointsFromResponse;
+import static net.zodac.folding.foldingathome.StatsParser.getUnitsFromResponse;
+import static net.zodac.folding.foldingathome.StatsSender.sendFoldingRequest;
 
 import java.net.http.HttpResponse;
 import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.stats.FoldingStatsDetails;
-import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.stats.Stats;
-import net.zodac.folding.api.tc.stats.UserStats;
-import net.zodac.folding.stats.http.request.PointsUrlBuilder;
-import net.zodac.folding.stats.http.request.StatsRequestUrl;
-import net.zodac.folding.stats.http.request.UnitsUrlBuilder;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

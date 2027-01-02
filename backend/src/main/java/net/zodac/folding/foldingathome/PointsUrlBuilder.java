@@ -15,46 +15,49 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.stats.http.request;
+package net.zodac.folding.foldingathome;
 
 import net.zodac.folding.api.util.EnvironmentVariableUtils;
 import net.zodac.folding.api.util.StringUtils;
 
 /**
- * Utility class used to build the URL to request Folding Work Units for a user from the Stanford Folding@Home API.
+ * Utility class used to build the URL to request Folding points for a user from the Stanford Folding@Home API.
  */
-public class UnitsUrlBuilder {
+public class PointsUrlBuilder {
 
+    // We do not care about the team number, as we want the points for user/passkey on all teams
+    // However, the API call requires a team number to be specified, so we'll stick to OCN. :)
+    private static final int TEAM_NUMBER = 37_726;
     private static final String STATS_URL_ROOT = EnvironmentVariableUtils.getOrDefault("STATS_URL_ROOT", "https://api2.foldingathome.org");
-    private static final String UNITS_URL_ROOT = STATS_URL_ROOT + "/bonus";
+    private static final String POINTS_URL_ROOT_FORMAT = STATS_URL_ROOT + "/user/%s/stats";
 
     private String user = "";
     private String passkey = "";
 
     /**
-     * Update the {@link UnitsUrlBuilder} with the 'user' for the URL.
+     * Update the {@link PointsUrlBuilder} with the 'user' for the URL.
      *
      * @param user the user for the request
-     * @return the updated {@link UnitsUrlBuilder}
+     * @return the updated {@link PointsUrlBuilder}
      */
-    public UnitsUrlBuilder forUser(final String user) {
+    public PointsUrlBuilder forUser(final String user) {
         this.user = user;
         return this;
     }
 
     /**
-     * Update the {@link UnitsUrlBuilder} with the 'passkey' for the URL.
+     * Update the {@link PointsUrlBuilder} with the 'passkey' for the URL.
      *
      * @param passkey the passkey for the request
-     * @return the updated {@link UnitsUrlBuilder}
+     * @return the updated {@link PointsUrlBuilder}
      */
-    public UnitsUrlBuilder withPasskey(final String passkey) {
+    public PointsUrlBuilder withPasskey(final String passkey) {
         this.passkey = passkey;
         return this;
     }
 
     /**
-     * Build the Work Units REST request URL for a user/passkey.
+     * Build the points REST request URL for a user/passkey.
      *
      * @return the URL to request units
      */
@@ -63,13 +66,15 @@ public class UnitsUrlBuilder {
             throw new IllegalArgumentException("'user' cannot be null or empty");
         }
 
-        final StringBuilder statsUrl = new StringBuilder(UNITS_URL_ROOT).append("?user=").append(user);
+        final StringBuilder pointsUrl = new StringBuilder(String.format(POINTS_URL_ROOT_FORMAT, user));
+
+        // The 'team' query must appear before the 'passkey' query, or the response will not have a valid response
+        pointsUrl.append("?team=").append(TEAM_NUMBER);
 
         if (StringUtils.isNotBlank(passkey)) {
-            statsUrl.append("&passkey=").append(passkey);
+            pointsUrl.append("&passkey=").append(passkey);
         }
 
-        return StatsRequestUrl.create(statsUrl);
+        return StatsRequestUrl.create(pointsUrl);
     }
 }
-

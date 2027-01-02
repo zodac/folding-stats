@@ -15,22 +15,22 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.stats.http.request;
+package net.zodac.folding.foldingathome;
+
+import net.zodac.folding.user.User;
 
 /**
- * Simple wrapper to hold the URL for a points or units REST request.
- *
- * @param url the URL
+ * A test implementation of {@link FoldingStatsRetriever} that simulates a response returning 0 Work Units.
  */
-public record StatsRequestUrl(String url) {
+public class NoUnitsFoldingStatsRetriever implements FoldingStatsRetriever {
 
-    /**
-     * Creates a {@link StatsRequestUrl} based on the provided URL.
-     *
-     * @param statsRequestUrl the URL
-     * @return the created {@link StatsRequestUrl}
-     */
-    public static StatsRequestUrl create(final CharSequence statsRequestUrl) {
-        return new StatsRequestUrl(statsRequestUrl.toString());
+    @Override
+    public Stats getStats(final FoldingStatsDetails foldingStatsDetails) {
+        return Stats.create(0L, 0);
+    }
+
+    @Override
+    public UserStats getTotalStats(final User user) {
+        return UserStats.createNow(user.id(), 0L, 0);
     }
 }

@@ -23,8 +23,8 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
 import lombok.experimental.Accessors;
-import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.api.util.DateTimeUtils;
+import net.zodac.folding.foldingathome.UserStats;
 import net.zodac.folding.user.User;
 
 /**

@@ -15,33 +15,22 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.tc.stats;
-
-import static org.assertj.core.api.Assertions.assertThat;
-
-import org.junit.jupiter.api.Test;
+package net.zodac.folding.foldingathome;
 
 /**
- * Unit tests for {@link Stats}.
+ * Simple wrapper to hold the URL for a points or units REST request.
+ *
+ * @param url the URL
  */
-class StatsTest {
+public record StatsRequestUrl(String url) {
 
-    @Test
-    void testCreate() {
-        final Stats stats = Stats.create(10L, 1);
-        assertThat(stats)
-            .extracting("points", "units")
-            .containsExactly(10L, 1);
-    }
-
-    @Test
-    void testEmpty() {
-        final Stats stats = Stats.create(10L, 1);
-        assertThat(stats.isEmpty())
-            .isFalse();
-
-        final Stats emptyStats = Stats.create(0L, 0);
-        assertThat(emptyStats.isEmpty())
-            .isTrue();
+    /**
+     * Creates a {@link StatsRequestUrl} based on the provided URL.
+     *
+     * @param statsRequestUrl the URL
+     * @return the created {@link StatsRequestUrl}
+     */
+    public static StatsRequestUrl create(final CharSequence statsRequestUrl) {
+        return new StatsRequestUrl(statsRequestUrl.toString());
     }
 }

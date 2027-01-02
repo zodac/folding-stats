@@ -15,12 +15,8 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.validation.retriever;
+package net.zodac.folding.foldingathome;
 
-import net.zodac.folding.api.stats.FoldingStatsDetails;
-import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.stats.Stats;
-import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.user.User;
 
 /**

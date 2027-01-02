@@ -15,16 +15,12 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.stats.http.response;
+package net.zodac.folding.foldingathome;
 
 import java.net.http.HttpResponse;
 import java.util.Collections;
 import java.util.List;
-import net.zodac.folding.api.stats.FoldingStatsDetails;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
-import net.zodac.folding.stats.http.request.PointsUrlBuilder;
-import net.zodac.folding.stats.http.request.StatsSender;
-import net.zodac.folding.stats.http.request.UnitsUrlBuilder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import tools.jackson.core.JacksonException;

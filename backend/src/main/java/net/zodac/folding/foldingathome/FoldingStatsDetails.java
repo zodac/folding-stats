@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.stats;
+package net.zodac.folding.foldingathome;
 
 import net.zodac.folding.user.User;
 

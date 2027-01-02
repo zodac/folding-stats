@@ -29,7 +29,7 @@ import static org.assertj.core.api.Assertions.catchThrowableOfType;
 import net.zodac.folding.api.exception.ValidationException;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.bean.tc.validation.MockFoldingRepository;
-import net.zodac.folding.bean.tc.validation.retriever.ValidFoldingStatsRetriever;
+import net.zodac.folding.foldingathome.ValidFoldingStatsRetriever;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.team.Team;
 import org.junit.jupiter.api.Test;

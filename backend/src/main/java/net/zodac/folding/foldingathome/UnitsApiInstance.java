@@ -15,11 +15,10 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.stats.http.response;
+package net.zodac.folding.foldingathome;
 
 import java.util.Comparator;
 import java.util.Objects;
-import net.zodac.folding.stats.http.request.UnitsUrlBuilder;
 
 /**
  * Response returned from {@link UnitsUrlBuilder} for a user/passkey.

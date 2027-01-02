@@ -15,33 +15,23 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.stats;
+package net.zodac.folding.foldingathome;
 
 import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.stats.FoldingStatsDetails;
-import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.stats.Stats;
-import net.zodac.folding.api.tc.stats.UserStats;
-import net.zodac.folding.stats.HttpFoldingStatsRetriever;
 import net.zodac.folding.user.User;
-import org.springframework.stereotype.Component;
 
 /**
- * Implementation of {@link FoldingStatsRetriever} which essentially wraps {@link HttpFoldingStatsRetriever}. Used so we can inject an instance
- * instead of creating an instance of {@link HttpFoldingStatsRetriever}.
+ * A test implementation of {@link FoldingStatsRetriever} that simulates an external connection issue.
  */
-@Component
-public class FoldingStatsRetrieverImpl implements FoldingStatsRetriever {
-
-    private static final FoldingStatsRetriever HTTP_FOLDING_STATS_RETRIEVER = HttpFoldingStatsRetriever.create();
+public class ExternalConnectionFoldingStatsRetriever implements FoldingStatsRetriever {
 
     @Override
     public Stats getStats(final FoldingStatsDetails foldingStatsDetails) throws ExternalConnectionException {
-        return HTTP_FOLDING_STATS_RETRIEVER.getStats(foldingStatsDetails);
+        throw new ExternalConnectionException("https://www.google.com", "Error connecting");
     }
 
     @Override
     public UserStats getTotalStats(final User user) throws ExternalConnectionException {
-        return HTTP_FOLDING_STATS_RETRIEVER.getTotalStats(user);
+        throw new ExternalConnectionException("https://www.google.com", "Error connecting");
     }
 }

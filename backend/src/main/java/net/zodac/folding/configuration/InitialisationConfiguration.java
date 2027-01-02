@@ -18,10 +18,10 @@
 package net.zodac.folding.configuration;
 
 import java.util.Collection;
-import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.competition.OffsetTcStats;
 import net.zodac.folding.competition.StatsRepository;
+import net.zodac.folding.foldingathome.UserStats;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.User;

@@ -15,26 +15,33 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.validation.retriever;
+package net.zodac.folding.foldingathome;
 
-import net.zodac.folding.api.stats.FoldingStatsDetails;
-import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.stats.Stats;
-import net.zodac.folding.api.tc.stats.UserStats;
-import net.zodac.folding.user.User;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.Test;
 
 /**
- * A test implementation of {@link FoldingStatsRetriever} that simulates a response returning 0 Work Units.
+ * Unit tests for {@link Stats}.
  */
-public class NoUnitsFoldingStatsRetriever implements FoldingStatsRetriever {
+class StatsTest {
 
-    @Override
-    public Stats getStats(final FoldingStatsDetails foldingStatsDetails) {
-        return Stats.create(0L, 0);
+    @Test
+    void testCreate() {
+        final Stats stats = Stats.create(10L, 1);
+        assertThat(stats)
+            .extracting("points", "units")
+            .containsExactly(10L, 1);
     }
 
-    @Override
-    public UserStats getTotalStats(final User user) {
-        return UserStats.createNow(user.id(), 0L, 0);
+    @Test
+    void testEmpty() {
+        final Stats stats = Stats.create(10L, 1);
+        assertThat(stats.isEmpty())
+            .isFalse();
+
+        final Stats emptyStats = Stats.create(0L, 0);
+        assertThat(emptyStats.isEmpty())
+            .isTrue();
     }
 }

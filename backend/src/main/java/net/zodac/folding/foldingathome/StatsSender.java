@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.stats.http.request;
+package net.zodac.folding.foldingathome;
 
 import static net.zodac.folding.api.util.EnvironmentVariableUtils.getIntOrDefault;
 import static net.zodac.folding.rest.api.util.RestUtilConstants.HTTP_CLIENT;
@@ -31,7 +31,6 @@ import net.zodac.folding.api.exception.ExternalConnectionException;
 import net.zodac.folding.api.util.StringUtils;
 import net.zodac.folding.rest.api.header.ContentType;
 import net.zodac.folding.rest.api.header.RestHeader;
-import net.zodac.folding.stats.http.response.StatsParser;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
