@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.tc.stats;
+package net.zodac.folding.competition;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import java.sql.Timestamp;
@@ -23,6 +23,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
 import lombok.experimental.Accessors;
+import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.user.User;
 

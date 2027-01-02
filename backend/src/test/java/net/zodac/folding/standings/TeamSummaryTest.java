@@ -21,8 +21,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.Collection;
 import java.util.List;
-import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
-import net.zodac.folding.api.tc.stats.UserTcStats;
+import net.zodac.folding.competition.RetiredUserTcStats;
+import net.zodac.folding.competition.UserTcStats;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;

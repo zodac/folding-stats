@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.state;
+package net.zodac.folding.competition;
 
 /**
  * The various states that the system is performing with stats parsing.

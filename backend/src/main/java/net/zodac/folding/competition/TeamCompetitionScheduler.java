@@ -15,19 +15,14 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.scheduled;
+package net.zodac.folding.competition;
 
 import java.time.LocalDateTime;
-import net.zodac.folding.api.state.ParsingState;
 import net.zodac.folding.api.state.SystemState;
 import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.api.util.EnvironmentVariableUtils;
-import net.zodac.folding.bean.tc.user.UserStatsResetter;
-import net.zodac.folding.bean.tc.user.UserStatsStorer;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.ppd.LarsHardwareUpdater;
-import net.zodac.folding.state.ParsingStateManager;
-import net.zodac.folding.state.StatsLock;
 import net.zodac.folding.state.SystemStateManager;
 import net.zodac.folding.user.change.UserChange;
 import net.zodac.folding.user.change.UserChangeApplier;

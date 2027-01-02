@@ -15,13 +15,11 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.user;
+package net.zodac.folding.competition;
 
 import java.util.Collection;
-import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
-import net.zodac.folding.state.StatsLock;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

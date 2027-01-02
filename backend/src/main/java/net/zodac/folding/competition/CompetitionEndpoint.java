@@ -18,7 +18,6 @@
 package net.zodac.folding.competition;
 
 import jakarta.servlet.http.HttpServletRequest;
-import net.zodac.folding.rest.api.tc.request.OffsetTcStatsRequest;
 import net.zodac.folding.rest.response.Responses;
 import net.zodac.folding.standings.UserSummary;
 import org.springframework.http.ResponseEntity;

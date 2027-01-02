@@ -15,11 +15,10 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.api.tc.request;
+package net.zodac.folding.competition;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import net.zodac.folding.api.RequestPojo;
-import net.zodac.folding.api.tc.stats.OffsetTcStats;
 
 /**
  * REST request to create/update a {@link OffsetTcStats}.

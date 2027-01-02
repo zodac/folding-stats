@@ -20,8 +20,8 @@ package net.zodac.folding.standings;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
-import net.zodac.folding.api.tc.stats.UserTcStats;
+import net.zodac.folding.competition.RetiredUserTcStats;
+import net.zodac.folding.competition.UserTcStats;
 import org.junit.jupiter.api.Test;
 
 /**

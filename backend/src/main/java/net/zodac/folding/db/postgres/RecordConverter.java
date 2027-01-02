@@ -24,11 +24,11 @@ import static net.zodac.folding.db.postgres.gen.tables.Users.USERS;
 
 import java.util.Set;
 import net.zodac.folding.api.UserAuthenticationResult;
-import net.zodac.folding.api.tc.stats.OffsetTcStats;
-import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
-import net.zodac.folding.api.tc.stats.UserTcStats;
 import net.zodac.folding.api.util.DateTimeConverterUtils;
+import net.zodac.folding.competition.OffsetTcStats;
+import net.zodac.folding.competition.RetiredUserTcStats;
+import net.zodac.folding.competition.UserTcStats;
 import net.zodac.folding.db.postgres.gen.tables.records.HardwareRecord;
 import net.zodac.folding.db.postgres.gen.tables.records.MonthlyResultsRecord;
 import net.zodac.folding.db.postgres.gen.tables.records.RetiredUserStatsRecord;

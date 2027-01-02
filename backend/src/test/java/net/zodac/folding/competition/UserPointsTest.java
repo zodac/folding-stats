@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean;
+package net.zodac.folding.competition;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.tuple;
@@ -24,19 +24,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.state.ParsingState;
 import net.zodac.folding.api.state.SystemState;
 import net.zodac.folding.api.stats.FoldingStatsDetails;
 import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.stats.OffsetTcStats;
-import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.Stats;
 import net.zodac.folding.api.tc.stats.UserStats;
-import net.zodac.folding.bean.tc.scheduled.TeamCompetitionScheduler;
-import net.zodac.folding.bean.tc.user.UserStatsParser;
-import net.zodac.folding.bean.tc.user.UserStatsResetter;
-import net.zodac.folding.bean.tc.user.UserStatsStorer;
-import net.zodac.folding.bean.tc.user.UserTcStatsCalculator;
+import net.zodac.folding.bean.FoldingRepositoryImpl;
+import net.zodac.folding.bean.InMemoryDbManager;
+import net.zodac.folding.bean.Storage;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
@@ -44,7 +39,6 @@ import net.zodac.folding.hardware.ppd.LarsHardwareUpdater;
 import net.zodac.folding.hardware.ppd.PpdData;
 import net.zodac.folding.hardware.ppd.PpdHardwareUpdater;
 import net.zodac.folding.standings.LeaderboardStatsGenerator;
-import net.zodac.folding.state.ParsingStateManager;
 import net.zodac.folding.state.SystemStateManager;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.Category;

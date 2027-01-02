@@ -23,7 +23,7 @@ import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import net.zodac.folding.bean.StatsRepository;
+import net.zodac.folding.competition.StatsRepository;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.User;

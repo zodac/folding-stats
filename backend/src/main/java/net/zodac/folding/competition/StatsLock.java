@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.state;
+package net.zodac.folding.competition;
 
 import java.util.concurrent.locks.ReentrantLock;
 

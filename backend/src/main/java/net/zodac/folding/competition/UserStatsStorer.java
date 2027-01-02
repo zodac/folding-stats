@@ -15,11 +15,10 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.user;
+package net.zodac.folding.competition;
 
 import java.time.LocalDateTime;
 import net.zodac.folding.api.util.DateTimeUtils;
-import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.results.MonthlyResult;
 import net.zodac.folding.standings.LeaderboardStatsGenerator;
 import org.apache.logging.log4j.LogManager;

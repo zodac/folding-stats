@@ -15,22 +15,17 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.user;
+package net.zodac.folding.competition;
 
 import static net.zodac.folding.api.util.NumberUtils.formatWithCommas;
 
 import java.util.List;
 import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.state.ParsingState;
 import net.zodac.folding.api.state.SystemState;
 import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.tc.stats.Stats;
 import net.zodac.folding.api.tc.stats.UserStats;
-import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
-import net.zodac.folding.state.ParsingStateManager;
-import net.zodac.folding.state.StatsLock;
 import net.zodac.folding.state.SystemStateManager;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;

@@ -15,16 +15,13 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.user;
+package net.zodac.folding.competition;
 
 import static net.zodac.folding.api.util.NumberUtils.formatWithCommas;
 
-import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.tc.stats.Stats;
 import net.zodac.folding.api.tc.stats.UserStats;
-import net.zodac.folding.api.tc.stats.UserTcStats;
 import net.zodac.folding.api.util.LoggerName;
-import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;

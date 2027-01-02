@@ -25,8 +25,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.zodac.folding.api.db.DbManager;
-import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
+import net.zodac.folding.competition.RetiredUserTcStats;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.User;
@@ -35,7 +35,7 @@ import net.zodac.folding.user.change.UserChange;
 /**
  * A {@link DbManager} for tests, which keeps everything in memory. A {@link Method} that is not supported throws an {@link Exception}.
  */
-final class InMemoryDbManager implements InvocationHandler {
+public final class InMemoryDbManager implements InvocationHandler {
 
     private final Map<String, Map<Integer, Object>> tables = new HashMap<>();
     private int nextId = 1;
@@ -49,7 +49,7 @@ final class InMemoryDbManager implements InvocationHandler {
      *
      * @return the created {@link DbManager}
      */
-    static DbManager create() {
+    public static DbManager create() {
         return (DbManager) Proxy.newProxyInstance(Thread.currentThread().getContextClassLoader(), new Class<?>[] {DbManager.class},
             new InMemoryDbManager());
     }

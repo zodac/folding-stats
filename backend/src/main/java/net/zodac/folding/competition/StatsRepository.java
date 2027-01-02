@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean;
+package net.zodac.folding.competition;
 
 import java.time.Month;
 import java.time.Year;
@@ -23,10 +23,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import net.zodac.folding.api.state.SystemState;
-import net.zodac.folding.api.tc.stats.OffsetTcStats;
-import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
-import net.zodac.folding.api.tc.stats.UserTcStats;
+import net.zodac.folding.bean.Storage;
 import net.zodac.folding.history.HistoricStats;
 import net.zodac.folding.rest.exception.NotFoundException;
 import net.zodac.folding.results.MonthlyResult;

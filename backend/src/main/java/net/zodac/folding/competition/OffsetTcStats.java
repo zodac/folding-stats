@@ -15,9 +15,8 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.tc.stats;
+package net.zodac.folding.competition;
 
-import net.zodac.folding.rest.api.tc.request.OffsetTcStatsRequest;
 import net.zodac.folding.user.User;
 
 /**
