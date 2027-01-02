@@ -15,13 +15,12 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller.api;
+package net.zodac.folding.history;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Month;
 import java.time.Year;
 import java.util.Collection;
-import net.zodac.folding.rest.api.tc.historic.HistoricStats;
 import net.zodac.folding.rest.response.Responses;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.User;

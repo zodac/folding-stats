@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.api.tc.historic;
+package net.zodac.folding.history;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

@@ -23,7 +23,7 @@ import java.time.Year;
 import java.util.Collection;
 import java.util.List;
 import net.zodac.folding.client.java.request.HistoricStatsRequestSender;
-import net.zodac.folding.rest.api.tc.historic.HistoricStats;
+import net.zodac.folding.history.HistoricStats;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
 import tools.jackson.core.type.TypeReference;
 

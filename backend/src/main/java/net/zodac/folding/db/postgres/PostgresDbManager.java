@@ -42,7 +42,7 @@ import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.api.util.DecodedLoginCredentials;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.hardware.Hardware;
-import net.zodac.folding.rest.api.tc.historic.HistoricStats;
+import net.zodac.folding.history.HistoricStats;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.User;
 import net.zodac.folding.user.change.UserChange;

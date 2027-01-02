@@ -43,7 +43,7 @@ import net.zodac.folding.db.postgres.gen.tables.records.UsersRecord;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
-import net.zodac.folding.rest.api.tc.historic.HistoricStats;
+import net.zodac.folding.history.HistoricStats;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.Category;

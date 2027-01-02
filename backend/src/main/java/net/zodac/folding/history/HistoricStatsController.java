@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller;
+package net.zodac.folding.history;
 
 import static net.zodac.folding.rest.response.Responses.cachedOk;
 
@@ -27,8 +27,6 @@ import java.util.concurrent.TimeUnit;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.rest.api.tc.historic.HistoricStats;
-import net.zodac.folding.rest.controller.api.HistoricStatsEndpoint;
 import net.zodac.folding.rest.util.ReadRequired;
 import net.zodac.folding.rest.util.date.DateDetails;
 import net.zodac.folding.rest.util.date.DateParser;
