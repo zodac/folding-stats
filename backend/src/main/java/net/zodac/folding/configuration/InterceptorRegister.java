@@ -17,8 +17,8 @@
 
 package net.zodac.folding.configuration;
 
-import net.zodac.folding.rest.interceptor.SecurityInterceptor;
 import net.zodac.folding.rest.interceptor.StateInterceptor;
+import net.zodac.folding.security.SecurityInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.HandlerInterceptor;

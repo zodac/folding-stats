@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.configuration;
+package net.zodac.folding.security;
 
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;

@@ -15,21 +15,13 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller;
+package net.zodac.folding.security;
 
 import static net.zodac.folding.rest.response.Responses.ok;
 
 import jakarta.annotation.security.PermitAll;
-import net.zodac.folding.api.UserAuthenticationResult;
-import net.zodac.folding.api.util.DecodedLoginCredentials;
-import net.zodac.folding.api.util.EncodingUtils;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.rest.api.LoginCredentials;
-import net.zodac.folding.rest.controller.api.LoginEndpoint;
-import net.zodac.folding.rest.exception.ForbiddenException;
-import net.zodac.folding.rest.exception.InvalidLoginCredentialsException;
-import net.zodac.folding.rest.exception.UnauthorizedException;
 import net.zodac.folding.rest.util.ReadRequired;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

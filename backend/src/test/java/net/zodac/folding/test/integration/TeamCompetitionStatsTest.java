@@ -17,8 +17,8 @@
 
 package net.zodac.folding.test.integration;
 
-import static net.zodac.folding.api.util.EncodingUtils.encodeBasicAuthentication;
 import static net.zodac.folding.rest.api.util.RestUtilConstants.HTTP_CLIENT;
+import static net.zodac.folding.security.EncodingUtils.encodeBasicAuthentication;
 import static net.zodac.folding.test.integration.util.DummyAuthenticationData.ADMIN_USER;
 import static net.zodac.folding.test.integration.util.DummyDataGenerator.generateHardware;
 import static net.zodac.folding.test.integration.util.DummyDataGenerator.generateHardwareWithMultiplier;

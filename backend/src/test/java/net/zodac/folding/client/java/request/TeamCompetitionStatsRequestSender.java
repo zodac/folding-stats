@@ -17,7 +17,7 @@
 
 package net.zodac.folding.client.java.request;
 
-import static net.zodac.folding.api.util.EncodingUtils.encodeBasicAuthentication;
+import static net.zodac.folding.security.EncodingUtils.encodeBasicAuthentication;
 
 import java.io.IOException;
 import java.net.http.HttpRequest;

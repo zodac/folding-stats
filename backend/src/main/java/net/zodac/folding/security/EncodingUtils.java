@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.util;
+package net.zodac.folding.security;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;

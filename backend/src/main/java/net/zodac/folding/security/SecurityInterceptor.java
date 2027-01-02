@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.interceptor;
+package net.zodac.folding.security;
 
 import static java.util.stream.Collectors.toSet;
 
@@ -28,15 +28,10 @@ import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
-import net.zodac.folding.api.UserAuthenticationResult;
 import net.zodac.folding.api.util.CollectionUtils;
-import net.zodac.folding.api.util.DecodedLoginCredentials;
-import net.zodac.folding.api.util.EncodingUtils;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.rest.api.header.RestHeader;
-import net.zodac.folding.rest.exception.ForbiddenException;
-import net.zodac.folding.rest.exception.UnauthorizedException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

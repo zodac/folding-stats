@@ -17,7 +17,7 @@
 
 package net.zodac.folding.test.integration.util.rest.request;
 
-import static net.zodac.folding.api.util.EncodingUtils.encodeBasicAuthentication;
+import static net.zodac.folding.security.EncodingUtils.encodeBasicAuthentication;
 import static net.zodac.folding.test.integration.util.DummyAuthenticationData.ADMIN_USER;
 
 import java.io.IOException;

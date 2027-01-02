@@ -47,7 +47,7 @@ Then the packages by feature, one at a time:
 - [x] 2.15 Split `TeamCompetitionStatsController`: the admin endpoints that change points go to `competition`
 - [x] 2.16 `competition`
 - [x] 2.17 `foldingathome`
-- [ ] 2.18 `security`
+- [x] 2.18 `security`
 - [ ] 2.19 `common`
 
 ### 3. Performance tests

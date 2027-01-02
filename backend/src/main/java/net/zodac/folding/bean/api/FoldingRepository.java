@@ -18,8 +18,6 @@
 package net.zodac.folding.bean.api;
 
 import java.util.Collection;
-import net.zodac.folding.api.UserAuthenticationResult;
-import net.zodac.folding.api.util.DecodedLoginCredentials;
 import net.zodac.folding.competition.ParsingState;
 import net.zodac.folding.competition.ParsingStateManager;
 import net.zodac.folding.competition.RetiredUserTcStats;
@@ -28,6 +26,8 @@ import net.zodac.folding.competition.UserTcStats;
 import net.zodac.folding.foldingathome.UserStats;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.rest.exception.NotFoundException;
+import net.zodac.folding.security.DecodedLoginCredentials;
+import net.zodac.folding.security.UserAuthenticationResult;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.User;
 import net.zodac.folding.user.change.UserChange;

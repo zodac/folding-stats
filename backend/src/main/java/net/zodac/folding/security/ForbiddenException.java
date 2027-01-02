@@ -15,14 +15,23 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.util;
+package net.zodac.folding.security;
+
+import java.io.Serial;
+import org.springframework.http.HttpStatus;
 
 /**
- * Simple POJO containing the credentials for a login request.
- *
- * @param username the username
- * @param password the password
+ * {@link Exception} thrown when a {@link HttpStatus#FORBIDDEN} request has been made.
  */
-public record DecodedLoginCredentials(String username, String password) {
+public class ForbiddenException extends RuntimeException {
 
+    @Serial
+    private static final long serialVersionUID = -7931149448794408010L;
+
+    /**
+     * Basic constructor.
+     */
+    public ForbiddenException() {
+        super("Forbidden access");
+    }
 }
