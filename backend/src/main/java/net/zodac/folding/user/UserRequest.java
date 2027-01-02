@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.api.tc.request;
+package net.zodac.folding.user;
 
 import static net.zodac.folding.api.util.StringUtils.isBlank;
 import static net.zodac.folding.api.util.StringUtils.isBlankOrValidUrl;
@@ -26,8 +26,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import net.zodac.folding.api.RequestPojo;
 import net.zodac.folding.api.exception.ValidationException;
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.hardware.HardwareMake;
 import org.jspecify.annotations.Nullable;
 

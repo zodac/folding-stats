@@ -18,11 +18,11 @@
 package net.zodac.folding.bean.tc.user;
 
 import java.util.Collection;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
 import net.zodac.folding.state.StatsLock;
+import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

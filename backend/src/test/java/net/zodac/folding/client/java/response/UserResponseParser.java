@@ -20,10 +20,10 @@ package net.zodac.folding.client.java.response;
 import java.net.http.HttpResponse;
 import java.util.Collection;
 import java.util.List;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.client.java.request.UserRequestSender;
-import net.zodac.folding.rest.api.tc.request.UserRequest;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.user.User;
+import net.zodac.folding.user.UserRequest;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.core.type.TypeReference;
 

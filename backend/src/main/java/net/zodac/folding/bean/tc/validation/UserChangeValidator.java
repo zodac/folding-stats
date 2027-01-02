@@ -26,7 +26,6 @@ import net.zodac.folding.api.exception.ExternalConnectionException;
 import net.zodac.folding.api.exception.ValidationException;
 import net.zodac.folding.api.stats.FoldingStatsDetails;
 import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
 import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.api.tc.stats.Stats;
@@ -34,6 +33,7 @@ import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.rest.api.tc.request.UserChangeRequest;
 import net.zodac.folding.rest.exception.NotFoundException;
+import net.zodac.folding.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

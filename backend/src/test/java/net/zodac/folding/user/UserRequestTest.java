@@ -15,13 +15,12 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.api.tc.request;
+package net.zodac.folding.user;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import net.zodac.folding.api.exception.ValidationException;
-import net.zodac.folding.api.tc.Category;
 import org.junit.jupiter.api.Test;
 
 /**

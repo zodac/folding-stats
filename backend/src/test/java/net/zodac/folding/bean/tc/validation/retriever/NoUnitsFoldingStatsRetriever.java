@@ -19,9 +19,9 @@ package net.zodac.folding.bean.tc.validation.retriever;
 
 import net.zodac.folding.api.stats.FoldingStatsDetails;
 import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.stats.Stats;
 import net.zodac.folding.api.tc.stats.UserStats;
+import net.zodac.folding.user.User;
 
 /**
  * A test implementation of {@link FoldingStatsRetriever} that simulates a response returning 0 Work Units.

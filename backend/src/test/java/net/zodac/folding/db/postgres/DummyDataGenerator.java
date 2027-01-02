@@ -17,9 +17,9 @@
 
 package net.zodac.folding.db.postgres;
 
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.team.Team;
+import net.zodac.folding.user.User;
 
 /**
  * Utility class to generate IDs/names for tests.

@@ -15,12 +15,10 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller.api;
+package net.zodac.folding.user;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
-import net.zodac.folding.api.tc.User;
-import net.zodac.folding.rest.api.tc.request.UserRequest;
 import net.zodac.folding.rest.response.Responses;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;

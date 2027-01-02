@@ -19,18 +19,18 @@ package net.zodac.folding.test.integration.util;
 
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareRequest;
 import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.rest.api.exception.FoldingRestException;
-import net.zodac.folding.rest.api.tc.request.UserRequest;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.team.TeamRequest;
 import net.zodac.folding.test.integration.util.rest.request.HardwareUtils;
 import net.zodac.folding.test.integration.util.rest.request.TeamUtils;
+import net.zodac.folding.user.Category;
+import net.zodac.folding.user.User;
+import net.zodac.folding.user.UserRequest;
 import org.jspecify.annotations.Nullable;
 
 /**

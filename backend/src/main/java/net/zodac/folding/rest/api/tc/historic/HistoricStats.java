@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
-import net.zodac.folding.api.tc.User;
+import net.zodac.folding.user.User;
 
 /**
  * POJO defining historic {@code Team Competition} stats (hourly, daily, monthly, etc.) for a {@link User}.

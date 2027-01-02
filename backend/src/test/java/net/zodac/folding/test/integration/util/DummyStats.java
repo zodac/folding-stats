@@ -17,7 +17,7 @@
 
 package net.zodac.folding.test.integration.util;
 
-import net.zodac.folding.api.tc.User;
+import net.zodac.folding.user.User;
 
 /**
  * Simple POJO defining the stats for a user to be persisted in a test DB for stats-based tests.

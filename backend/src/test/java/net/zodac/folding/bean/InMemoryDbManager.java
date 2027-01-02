@@ -25,12 +25,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.zodac.folding.api.db.DbManager;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
 import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.team.Team;
+import net.zodac.folding.user.User;
 
 /**
  * A {@link DbManager} for tests, which keeps everything in memory. A {@link Method} that is not supported throws an {@link Exception}.

@@ -28,7 +28,6 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.Optional;
 import javax.sql.DataSource;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
@@ -36,6 +35,7 @@ import net.zodac.folding.api.tc.stats.UserTcStats;
 import net.zodac.folding.api.util.DateTimeConverterUtils;
 import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.api.util.LoggerName;
+import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

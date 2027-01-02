@@ -26,9 +26,9 @@ import lombok.Getter;
 import lombok.ToString;
 import lombok.experimental.Accessors;
 import net.zodac.folding.api.ResponsePojo;
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.util.StringUtils;
+import net.zodac.folding.user.Category;
+import net.zodac.folding.user.User;
 import org.jspecify.annotations.Nullable;
 
 /**

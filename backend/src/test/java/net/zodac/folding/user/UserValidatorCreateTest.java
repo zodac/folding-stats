@@ -15,25 +15,23 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.validation;
+package net.zodac.folding.user;
 
-import static net.zodac.folding.bean.tc.validation.UserValidatorTestData.DUMMY_PASSKEY;
-import static net.zodac.folding.bean.tc.validation.UserValidatorTestData.VALID_LIVE_STATS_LINK;
-import static net.zodac.folding.bean.tc.validation.UserValidatorTestData.VALID_PROFILE_LINK;
-import static net.zodac.folding.bean.tc.validation.UserValidatorTestData.generateHardware;
-import static net.zodac.folding.bean.tc.validation.UserValidatorTestData.generateTeam;
-import static net.zodac.folding.bean.tc.validation.UserValidatorTestData.generateUserRequest;
-import static net.zodac.folding.bean.tc.validation.UserValidatorTestData.nextHardwareId;
-import static net.zodac.folding.bean.tc.validation.UserValidatorTestData.nextUserId;
+import static net.zodac.folding.user.UserValidatorTestData.DUMMY_PASSKEY;
+import static net.zodac.folding.user.UserValidatorTestData.VALID_LIVE_STATS_LINK;
+import static net.zodac.folding.user.UserValidatorTestData.VALID_PROFILE_LINK;
+import static net.zodac.folding.user.UserValidatorTestData.generateHardware;
+import static net.zodac.folding.user.UserValidatorTestData.generateTeam;
+import static net.zodac.folding.user.UserValidatorTestData.generateUserRequest;
+import static net.zodac.folding.user.UserValidatorTestData.nextHardwareId;
+import static net.zodac.folding.user.UserValidatorTestData.nextUserId;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import net.zodac.folding.api.exception.ConflictException;
 import net.zodac.folding.api.exception.ValidationException;
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.Role;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.bean.tc.validation.MockFoldingRepository;
 import net.zodac.folding.bean.tc.validation.retriever.ExternalConnectionFoldingStatsRetriever;
 import net.zodac.folding.bean.tc.validation.retriever.NoUnitsFoldingStatsRetriever;
 import net.zodac.folding.bean.tc.validation.retriever.UnexpectedExceptionFoldingStatsRetriever;
@@ -41,7 +39,6 @@ import net.zodac.folding.bean.tc.validation.retriever.ValidFoldingStatsRetriever
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
-import net.zodac.folding.rest.api.tc.request.UserRequest;
 import net.zodac.folding.team.Team;
 import org.junit.jupiter.api.Test;
 

@@ -22,9 +22,6 @@ import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import net.zodac.folding.api.exception.ConflictException;
 import net.zodac.folding.api.exception.ValidationException;
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.Role;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
 import net.zodac.folding.api.tc.change.UserChangeState;
 import net.zodac.folding.bean.api.FoldingRepository;
@@ -37,6 +34,9 @@ import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.rest.api.tc.request.UserChangeRequest;
 import net.zodac.folding.team.Team;
+import net.zodac.folding.user.Category;
+import net.zodac.folding.user.Role;
+import net.zodac.folding.user.User;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.jupiter.api.Test;
 

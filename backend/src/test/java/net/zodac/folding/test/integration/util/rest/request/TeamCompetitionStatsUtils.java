@@ -22,7 +22,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.net.HttpURLConnection;
 import java.net.http.HttpResponse;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.client.java.request.TeamCompetitionStatsRequestSender;
 import net.zodac.folding.client.java.response.TeamCompetitionStatsResponseParser;
 import net.zodac.folding.rest.api.exception.FoldingRestException;
@@ -31,6 +30,7 @@ import net.zodac.folding.rest.api.tc.RetiredUserSummary;
 import net.zodac.folding.rest.api.tc.TeamSummary;
 import net.zodac.folding.rest.api.tc.UserSummary;
 import net.zodac.folding.test.integration.util.TestConstants;
+import net.zodac.folding.user.User;
 
 /**
  * Utility class for TC stats-based tests.

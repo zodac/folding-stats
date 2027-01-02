@@ -18,8 +18,8 @@
 package net.zodac.folding.rest.api.tc;
 
 import java.util.Collection;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.team.Team;
+import net.zodac.folding.user.User;
 
 /**
  * Summary of the stats of all {@link Team}s and their {@link User}s in

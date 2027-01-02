@@ -19,8 +19,8 @@ package net.zodac.folding.api.tc.change;
 
 import java.time.LocalDateTime;
 import net.zodac.folding.api.ResponsePojo;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.util.DateTimeUtils;
+import net.zodac.folding.user.User;
 
 /**
  * POJO defining a {@link UserChange} to request a change for a {@code Team Competition} {@link User} that must be approved/rejected by an admin.

@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.validation;
+package net.zodac.folding.user;
 
 import static net.zodac.folding.api.util.StringUtils.isBlank;
 
@@ -27,14 +27,11 @@ import net.zodac.folding.api.exception.ExternalConnectionException;
 import net.zodac.folding.api.exception.ValidationException;
 import net.zodac.folding.api.stats.FoldingStatsDetails;
 import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.stats.Stats;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
-import net.zodac.folding.rest.api.tc.request.UserRequest;
 import net.zodac.folding.rest.exception.NotFoundException;
 import net.zodac.folding.team.Team;
 import org.springframework.beans.factory.annotation.Autowired;

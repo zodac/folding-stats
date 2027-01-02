@@ -297,7 +297,7 @@ Based on these limitations, the current maximum number of users for any team is 
 The number of users per category is configurable though [docker variables](#configuration).
 
 However, adding new categories (like CPU-based categories, or more specific GPU categories) requires updating
-the [Category.java](./backend/src/main/java/net/zodac/folding/api/tc/Category.java) class within the source code. Please read
+the [Category.java](./backend/src/main/java/net/zodac/folding/user/Category.java) class within the source code. Please read
 the [Contributing](#contributing) section for more information on how to do this.
 
 ### Adjustments During The Competition

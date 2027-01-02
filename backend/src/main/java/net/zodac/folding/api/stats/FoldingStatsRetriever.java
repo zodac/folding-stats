@@ -18,9 +18,9 @@
 package net.zodac.folding.api.stats;
 
 import net.zodac.folding.api.exception.ExternalConnectionException;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.stats.Stats;
 import net.zodac.folding.api.tc.stats.UserStats;
+import net.zodac.folding.user.User;
 
 /**
  * Interface defining a class that can retrieve Folding@Home stats.

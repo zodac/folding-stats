@@ -23,8 +23,8 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
 import lombok.experimental.Accessors;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.util.DateTimeUtils;
+import net.zodac.folding.user.User;
 
 /**
  * POJO that extends {@link Stats} adding a {@link User} ID and a {@link Timestamp}.

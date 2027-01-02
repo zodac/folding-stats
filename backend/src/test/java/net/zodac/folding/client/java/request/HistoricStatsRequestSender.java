@@ -22,7 +22,6 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Month;
 import java.time.Year;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.util.StringUtils;
 import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.rest.api.header.ContentType;
@@ -30,6 +29,7 @@ import net.zodac.folding.rest.api.header.RestHeader;
 import net.zodac.folding.rest.api.tc.historic.HistoricStats;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
 import net.zodac.folding.team.Team;
+import net.zodac.folding.user.User;
 import org.jspecify.annotations.Nullable;
 
 /**

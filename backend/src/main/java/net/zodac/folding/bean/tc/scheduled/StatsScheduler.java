@@ -19,10 +19,10 @@ package net.zodac.folding.bean.tc.scheduled;
 
 import java.util.Collection;
 import net.zodac.folding.api.state.ParsingState;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.bean.tc.user.UserStatsParser;
 import net.zodac.folding.state.ParsingStateManager;
+import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

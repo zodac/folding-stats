@@ -23,7 +23,7 @@ import static net.zodac.folding.api.state.OperationType.WRITE;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
-import net.zodac.folding.api.tc.User;
+import net.zodac.folding.user.User;
 
 /**
  * The various states that the system can be in at a given time.

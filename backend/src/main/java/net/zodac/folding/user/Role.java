@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.tc;
+package net.zodac.folding.user;
 
 import java.util.Collection;
 import java.util.List;

@@ -25,12 +25,12 @@ import java.net.http.HttpResponse;
 import net.zodac.folding.api.exception.ExternalConnectionException;
 import net.zodac.folding.api.stats.FoldingStatsDetails;
 import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.stats.Stats;
 import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.stats.http.request.PointsUrlBuilder;
 import net.zodac.folding.stats.http.request.StatsRequestUrl;
 import net.zodac.folding.stats.http.request.UnitsUrlBuilder;
+import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

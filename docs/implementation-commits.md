@@ -39,7 +39,7 @@ Then the packages by feature, one at a time:
 
 - [x] 2.8 `hardware`
 - [x] 2.9 `team`
-- [ ] 2.10 `user`
+- [x] 2.10 `user`
 - [ ] 2.11 `userchange`
 - [ ] 2.12 `history`
 - [ ] 2.13 `results`

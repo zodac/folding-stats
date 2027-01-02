@@ -17,9 +17,9 @@
 
 package net.zodac.folding.rest.api.tc.leaderboard;
 
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.rest.api.tc.UserSummary;
+import net.zodac.folding.user.Category;
+import net.zodac.folding.user.User;
 
 /**
  * POJO for the {@link User} {@link Category} leaderboard, summarising the stats for a {@link User} in a {@link Category}.

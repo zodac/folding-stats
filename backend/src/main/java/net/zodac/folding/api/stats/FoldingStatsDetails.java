@@ -17,7 +17,7 @@
 
 package net.zodac.folding.api.stats;
 
-import net.zodac.folding.api.tc.User;
+import net.zodac.folding.user.User;
 
 /**
  * Simple POJO encapsulating the username and passkey for a Folding@Home user.

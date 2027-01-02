@@ -17,8 +17,8 @@
 
 package net.zodac.folding.api.tc.stats;
 
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.rest.api.tc.request.OffsetTcStatsRequest;
+import net.zodac.folding.user.User;
 
 /**
  * POJO defining a stats offset for a {@link User} within the {@code Team Competition}. For a manual change of points/units being required for a

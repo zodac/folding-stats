@@ -18,13 +18,13 @@
 package net.zodac.folding.configuration;
 
 import java.util.Collection;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.team.Team;
+import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

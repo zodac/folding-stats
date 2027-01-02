@@ -23,8 +23,8 @@ import java.util.Optional;
 import net.zodac.folding.api.exception.ConflictException;
 import net.zodac.folding.api.exception.UsedByException;
 import net.zodac.folding.api.exception.ValidationException;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.user.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

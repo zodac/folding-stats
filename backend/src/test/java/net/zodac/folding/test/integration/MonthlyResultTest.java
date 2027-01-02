@@ -31,8 +31,6 @@ import java.time.Month;
 import java.time.Year;
 import java.util.List;
 import java.util.Map;
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.result.MonthlyResult;
 import net.zodac.folding.client.java.request.MonthlyResultRequestSender;
 import net.zodac.folding.client.java.response.MonthlyResultResponseParser;
@@ -48,6 +46,8 @@ import net.zodac.folding.test.integration.util.rest.request.StubbedFoldingEndpoi
 import net.zodac.folding.test.integration.util.rest.request.TeamCompetitionStatsUtils;
 import net.zodac.folding.test.integration.util.rest.request.TeamUtils;
 import net.zodac.folding.test.integration.util.rest.request.UserUtils;
+import net.zodac.folding.user.Category;
+import net.zodac.folding.user.User;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

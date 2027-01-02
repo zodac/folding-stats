@@ -30,8 +30,8 @@ import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.rest.api.header.ContentType;
 import net.zodac.folding.rest.api.header.RestHeader;
 import net.zodac.folding.rest.api.tc.request.UserChangeRequest;
-import net.zodac.folding.rest.api.tc.request.UserRequest;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.user.UserRequest;
 
 /**
  * Convenience class to send HTTP requests to the {@link UserChange} REST endpoint.

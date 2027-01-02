@@ -20,10 +20,10 @@ package net.zodac.folding.bean.stats;
 import net.zodac.folding.api.exception.ExternalConnectionException;
 import net.zodac.folding.api.stats.FoldingStatsDetails;
 import net.zodac.folding.api.stats.FoldingStatsRetriever;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.stats.Stats;
 import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.stats.HttpFoldingStatsRetriever;
+import net.zodac.folding.user.User;
 import org.springframework.stereotype.Component;
 
 /**

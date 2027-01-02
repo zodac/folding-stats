@@ -21,13 +21,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.Collection;
 import java.util.List;
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.Role;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.team.Team;
+import net.zodac.folding.user.Category;
+import net.zodac.folding.user.Role;
+import net.zodac.folding.user.User;
 import org.junit.jupiter.api.Test;
 
 /**

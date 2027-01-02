@@ -30,8 +30,6 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.util.Objects;
-import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.User;
 import net.zodac.folding.client.java.request.HardwareRequestSender;
 import net.zodac.folding.client.java.request.TeamRequestSender;
 import net.zodac.folding.client.java.request.UserChangeRequestSender;
@@ -47,10 +45,12 @@ import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.rest.api.header.ContentType;
 import net.zodac.folding.rest.api.header.RestHeader;
 import net.zodac.folding.rest.api.tc.request.UserChangeRequest;
-import net.zodac.folding.rest.api.tc.request.UserRequest;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.team.TeamRequest;
+import net.zodac.folding.user.Category;
+import net.zodac.folding.user.User;
+import net.zodac.folding.user.UserRequest;
 
 /**
  * A {@link User} in a {@link Team}, for the tests of pages which need some data to show.
