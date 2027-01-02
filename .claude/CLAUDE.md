@@ -48,7 +48,7 @@ specification, `docs/implementation-plan.md` has the steps, and `docs/implementa
 
 Modernise the project, then only maintain it. The new UI comes first. The rest is in no agreed order:
 
-1. **New UI.** The current one is a poor implementation, to be replaced rather than extended. `NewUiTest` is a disabled reference for it.
+1. **New UI.** The current one is a poor implementation, to be replaced rather than extended.
 2. **Security, performance and best practices.** This includes:
     - OIDC login with roles for day-to-day administration, and one local superuser for "break glass" access. Today there are two local accounts, only
       created with a new database, and the UI keeps the Basic credentials in the browser's session storage.
