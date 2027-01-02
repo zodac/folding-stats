@@ -10,5 +10,12 @@
         <root level="INFO">
             <Appender-ref ref="CONSOLE"/>
         </root>
+
+        <!-- Suppress logging for unwanted packages -->
+
+        <!-- Not interested in the Selenium messages -->
+        <Logger name="org.openqa.selenium" level="WARN">
+            <Appender-ref ref="CONSOLE"/>
+        </Logger>
     </Loggers>
 </Configuration>

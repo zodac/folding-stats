@@ -28,7 +28,7 @@ The lists of part 1 come from the current code. Those of part 2 are checked agai
 Only moves, with the changes to `pom.xml`, the Dockerfile and the gate that each needs. The tests go first, as they depend on the other modules.
 
 - [x] 2.1 Move `testsuite-integration` into the tests of `folding-stats-rest`
-- [ ] 2.2 Move `testsuite-ui` into them
+- [x] 2.2 Move `testsuite-ui` into them
 - [ ] 2.3 Move `testsuite-performance` into them
 - [ ] 2.4 Move `folding-stats-client-library-java` into them, so that it is no longer an artifact
 - [ ] 2.5 Move `folding-stats-jar` into `folding-stats-rest`

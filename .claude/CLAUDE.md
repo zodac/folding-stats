@@ -73,15 +73,23 @@ Modernise the project, then only maintain it. The new UI comes first. The rest i
 Run the gate before handing work back. The integration and UI tests need the development containers, so a plain `mvn clean install -Dall` fails
 without them.
 
+Each suite can also run alone, with the development containers started first. They share a database, so never run both at the same time:
+
+```bash
+docker compose --file docker-compose-dev.yml up --build --detach --wait
+mvn test --projects folding-stats-rest --also-make -Dmaven.test.skip=false -Dskip-ui-tests=false            # Only the UI tests
+mvn test --projects folding-stats-rest --also-make -Dmaven.test.skip=false -Dskip-integration-tests=false   # Only the integration tests
+```
+
 ## Layout
 
 | Path | Contents |
 | ---- | -------- |
 | `folding-stats-api/` | The API module, which the other modules build on |
 | `folding-stats-jar/` | The business logic, database access, and stats and LARS retrieval |
-| `folding-stats-rest/` | The Spring Boot REST application, and the integration tests, which run against the running containers |
+| `folding-stats-rest/` | The Spring Boot REST application, and the integration and UI tests, which run against the running containers |
 | `folding-stats-client-library-java/` | A Java client for the REST endpoints |
-| `testsuite-performance/`, `testsuite-ui/` | Tests against the running containers |
+| `testsuite-performance/` | Performance tests against the running containers |
 | `docker/` | The images of the backend, database and frontend. The frontend's source is here too |
 | `ai-sandbox/`, `code-quality-config/` | Submodules pinned to a release: never edit them here |
 

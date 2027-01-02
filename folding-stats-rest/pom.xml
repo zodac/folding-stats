@@ -127,6 +127,16 @@
             <artifactId>junit-jupiter-engine</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -220,6 +230,7 @@
                         <configuration>
                             <excludes>
                                 <exclude>net/zodac/folding/test/integration/**</exclude>
+                                <exclude>net/zodac/folding/test/ui/**</exclude>
                             </excludes>
                         </configuration>
                     </execution>
@@ -233,6 +244,19 @@
                             <skipTests>${skip-integration-tests}</skipTests>
                             <includes>
                                 <include>net/zodac/folding/test/integration/**/*Test.java</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                    <!-- UI tests, which need the development containers -->
+                    <execution>
+                        <id>ui-tests</id>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <configuration>
+                            <skipTests>${skip-ui-tests}</skipTests>
+                            <includes>
+                                <include>net/zodac/folding/test/ui/**/*Test.java</include>
                             </includes>
                         </configuration>
                     </execution>
