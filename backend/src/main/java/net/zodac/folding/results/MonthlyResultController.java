@@ -15,18 +15,16 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller;
+package net.zodac.folding.results;
 
 import static net.zodac.folding.rest.response.Responses.ok;
 
 import jakarta.annotation.security.PermitAll;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.servlet.http.HttpServletRequest;
-import net.zodac.folding.api.tc.result.MonthlyResult;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.tc.user.UserStatsStorer;
-import net.zodac.folding.rest.controller.api.MonthlyResultEndpoint;
 import net.zodac.folding.rest.util.ReadRequired;
 import net.zodac.folding.rest.util.WriteRequired;
 import net.zodac.folding.rest.util.date.DateParser;

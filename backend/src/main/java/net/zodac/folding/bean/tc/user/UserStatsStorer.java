@@ -18,10 +18,10 @@
 package net.zodac.folding.bean.tc.user;
 
 import java.time.LocalDateTime;
-import net.zodac.folding.api.tc.result.MonthlyResult;
 import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.tc.LeaderboardStatsGenerator;
+import net.zodac.folding.results.MonthlyResult;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

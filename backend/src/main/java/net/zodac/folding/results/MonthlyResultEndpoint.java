@@ -15,12 +15,11 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller.api;
+package net.zodac.folding.results;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Month;
 import java.time.Year;
-import net.zodac.folding.api.tc.result.MonthlyResult;
 import net.zodac.folding.rest.response.Responses;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;

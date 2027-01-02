@@ -20,9 +20,9 @@ package net.zodac.folding.client.java.response;
 import java.net.http.HttpResponse;
 import java.time.Month;
 import java.time.Year;
-import net.zodac.folding.api.tc.result.MonthlyResult;
 import net.zodac.folding.client.java.request.MonthlyResultRequestSender;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.results.MonthlyResult;
 
 /**
  * Utility class used to parse a {@link HttpResponse} returned from {@link MonthlyResultRequestSender}.

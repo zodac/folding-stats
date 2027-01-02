@@ -27,9 +27,9 @@ import java.time.Month;
 import java.time.Year;
 import java.util.Optional;
 import javax.sql.DataSource;
-import net.zodac.folding.api.tc.result.MonthlyResult;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.results.MonthlyResult;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

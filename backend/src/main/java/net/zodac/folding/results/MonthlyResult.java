@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.tc.result;
+package net.zodac.folding.results;
 
 import java.time.LocalDateTime;
 import java.util.EnumMap;
