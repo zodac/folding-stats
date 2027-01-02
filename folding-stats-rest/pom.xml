@@ -199,6 +199,20 @@
                 <artifactId>jacoco-maven-plugin</artifactId>
             </plugin>
 
+            <!-- Execute performance tests, which need the development containers -->
+            <plugin>
+                <groupId>com.lazerycode.jmeter</groupId>
+                <artifactId>jmeter-maven-plugin</artifactId>
+                <configuration>
+                    <skipTests>${skip-performance-tests}</skipTests>
+
+                    <!-- List of JMeter test files to be executed -->
+                    <testFilesIncluded>
+                        <jMeterTestFile>Hardware.jmx</jMeterTestFile>
+                    </testFilesIncluded>
+                </configuration>
+            </plugin>
+
             <!-- Execute linters -->
             <plugin>
                 <groupId>com.mycila</groupId>

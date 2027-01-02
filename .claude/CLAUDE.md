@@ -87,9 +87,8 @@ mvn test --projects folding-stats-rest --also-make -Dmaven.test.skip=false -Dski
 | ---- | -------- |
 | `folding-stats-api/` | The API module, which the other modules build on |
 | `folding-stats-jar/` | The business logic, database access, and stats and LARS retrieval |
-| `folding-stats-rest/` | The Spring Boot REST application, and the integration and UI tests, which run against the running containers |
+| `folding-stats-rest/` | The Spring Boot REST application, and the integration, UI and performance tests, which run against the running containers |
 | `folding-stats-client-library-java/` | A Java client for the REST endpoints |
-| `testsuite-performance/` | Performance tests against the running containers |
 | `docker/` | The images of the backend, database and frontend. The frontend's source is here too |
 | `ai-sandbox/`, `code-quality-config/` | Submodules pinned to a release: never edit them here |
 

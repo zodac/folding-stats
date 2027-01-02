@@ -19,7 +19,6 @@
         <module>folding-stats-client-library-java</module>
         <module>folding-stats-jar</module>
         <module>folding-stats-rest</module>
-        <module>testsuite-performance</module>
     </modules>
 
     <properties>
