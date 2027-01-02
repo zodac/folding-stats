@@ -26,9 +26,9 @@ import static net.zodac.folding.user.UserValidatorTestData.nextUserId;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
-import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.bean.tc.validation.MockFoldingRepository;
 import net.zodac.folding.common.exception.ValidationException;
+import net.zodac.folding.db.FoldingRepository;
+import net.zodac.folding.db.MockFoldingRepository;
 import net.zodac.folding.foldingathome.ValidFoldingStatsRetriever;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.team.Team;

@@ -112,7 +112,7 @@ mvn test --projects backend -Dmaven.test.skip=false -Dskip-integration-tests=fal
   clock: take it as a parameter where a test needs to control the time, as `PostgresDbManager.create` does.
 - **REST endpoints** declare their access with `@RolesAllowed` or `@PermitAll`, and `@ReadRequired` or `@WriteRequired` to be refused while the system
   is busy. Passkeys are secret: return users and user changes with `hidePasskey()`, unless the endpoint is for admins and needs them.
-- **Test deployments** (`DEPLOYMENT_TYPE: test`) replace Folding@Home and LARS with the stubs in `backend/.../rest/stub/`, so passing tests
+- **Test deployments** (`DEPLOYMENT_TYPE: test`) replace Folding@Home and LARS with the stubs in `backend/.../common/rest/`, so passing tests
   say nothing about the real services.
 - **Generated code**: `backend/.../db/postgres/gen/` is made by jOOQ from the schema. Never edit it by hand.
 

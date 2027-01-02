@@ -18,9 +18,9 @@
 package net.zodac.folding.common.configuration;
 
 import java.util.Collection;
-import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.competition.OffsetTcStats;
 import net.zodac.folding.competition.StatsRepository;
+import net.zodac.folding.db.FoldingRepository;
 import net.zodac.folding.foldingathome.UserStats;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.team.Team;

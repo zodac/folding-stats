@@ -15,14 +15,13 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.validation;
+package net.zodac.folding.db;
 
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.common.exception.NotFoundException;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.security.DecodedLoginCredentials;

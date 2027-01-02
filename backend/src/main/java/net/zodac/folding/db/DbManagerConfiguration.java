@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.configuration;
+package net.zodac.folding.db;
 
 import io.github.resilience4j.core.IntervalFunction;
 import io.github.resilience4j.retry.Retry;
@@ -23,8 +23,6 @@ import io.github.resilience4j.retry.RetryConfig;
 import java.time.Duration;
 import java.util.function.Supplier;
 import javax.sql.DataSource;
-import net.zodac.folding.api.db.DbManager;
-import net.zodac.folding.db.DatabaseType;
 import net.zodac.folding.db.postgres.PostgresDataSource;
 import net.zodac.folding.db.postgres.PostgresDbManager;
 import org.apache.logging.log4j.LogManager;

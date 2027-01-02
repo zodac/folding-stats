@@ -15,13 +15,12 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean;
+package net.zodac.folding.db;
 
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
-import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.common.exception.ExternalConnectionException;
 import net.zodac.folding.common.exception.NotFoundException;
 import net.zodac.folding.competition.OffsetTcStats;

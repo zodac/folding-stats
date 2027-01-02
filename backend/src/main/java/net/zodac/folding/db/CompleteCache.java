@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean;
+package net.zodac.folding.db;
 
 import java.util.Collection;
 import java.util.List;

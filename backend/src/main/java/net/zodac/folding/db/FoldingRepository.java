@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.api;
+package net.zodac.folding.db;
 
 import java.util.Collection;
 import net.zodac.folding.common.exception.NotFoundException;

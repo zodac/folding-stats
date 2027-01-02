@@ -20,8 +20,8 @@ package net.zodac.folding.common.rest;
 import static net.zodac.folding.common.rest.Responses.ok;
 
 import jakarta.annotation.security.RolesAllowed;
-import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.common.util.LoggerName;
+import net.zodac.folding.db.FoldingRepository;
 import net.zodac.folding.hardware.ppd.LarsHardwareUpdater;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

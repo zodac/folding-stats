@@ -18,7 +18,7 @@
 package net.zodac.folding.competition;
 
 import java.util.Collection;
-import net.zodac.folding.bean.api.FoldingRepository;
+import net.zodac.folding.db.FoldingRepository;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
 import net.zodac.folding.user.User;
 import org.apache.logging.log4j.LogManager;

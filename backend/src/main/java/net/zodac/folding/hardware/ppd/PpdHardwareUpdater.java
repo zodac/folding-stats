@@ -21,8 +21,8 @@ import static net.zodac.folding.common.util.NumberUtils.formatWithCommas;
 
 import java.util.Collection;
 import java.util.Map;
-import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.common.util.LoggerName;
+import net.zodac.folding.db.FoldingRepository;
 import net.zodac.folding.db.postgres.DatabaseConnectionException;
 import net.zodac.folding.hardware.Hardware;
 import org.apache.logging.log4j.LogManager;

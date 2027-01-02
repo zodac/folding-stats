@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean;
+package net.zodac.folding.db;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
@@ -26,7 +26,6 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.function.Function;
-import net.zodac.folding.api.db.DbManager;
 import net.zodac.folding.competition.OffsetTcStats;
 import net.zodac.folding.competition.RetiredUserTcStats;
 import net.zodac.folding.competition.UserTcStats;

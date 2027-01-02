@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean;
+package net.zodac.folding.db;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
@@ -24,7 +24,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import net.zodac.folding.api.db.DbManager;
 import net.zodac.folding.competition.RetiredUserTcStats;
 import net.zodac.folding.foldingathome.UserStats;
 import net.zodac.folding.hardware.Hardware;

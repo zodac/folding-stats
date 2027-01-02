@@ -21,11 +21,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import java.util.List;
-import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.bean.tc.validation.MockFoldingRepository;
 import net.zodac.folding.common.exception.ConflictException;
 import net.zodac.folding.common.exception.UsedByException;
 import net.zodac.folding.common.exception.ValidationException;
+import net.zodac.folding.db.FoldingRepository;
+import net.zodac.folding.db.MockFoldingRepository;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.Role;

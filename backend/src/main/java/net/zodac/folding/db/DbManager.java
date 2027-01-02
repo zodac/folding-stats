@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.db;
+package net.zodac.folding.db;
 
 import java.time.Month;
 import java.time.Year;
