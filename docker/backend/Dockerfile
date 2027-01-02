@@ -34,13 +34,6 @@ COPY ./folding-stats-jar/src/main ./folding-stats-jar/src/main
 WORKDIR /folding-stats-spring-boot/folding-stats-jar
 RUN --mount=type=cache,target=/root/.m2 mvn install
 
-# Client library, which the tests of the REST module use
-WORKDIR /folding-stats-spring-boot
-COPY ./folding-stats-client-library-java/pom.xml ./folding-stats-client-library-java/
-COPY ./folding-stats-client-library-java/src/main ./folding-stats-client-library-java/src/main
-WORKDIR /folding-stats-spring-boot/folding-stats-client-library-java
-RUN --mount=type=cache,target=/root/.m2 mvn install
-
 # REST module
 WORKDIR /folding-stats-spring-boot
 COPY ./folding-stats-rest/pom.xml ./folding-stats-rest/pom.xml

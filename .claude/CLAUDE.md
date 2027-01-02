@@ -14,7 +14,7 @@ As of January 2027. Update this section when something here changes.
 - **No competition is running.** The README still calls `etf.axihub.ca` live, but it isn't. The next launch will be on the current, Caddy-based setup.
 - **The points of the old competition must be kept**, but not its users: a redeployment starts with new users and passkeys. The owner has the data as
   a `backup.zip` export, which isn't in this repo: ask for it when it is needed, and never commit it, as it has users' passkeys.
-- **The REST API and Java client may change incompatibly.** Only the UI and this repo's tests use them.
+- **The REST API may change incompatibly.** Only the UI and this repo's tests use them.
 - The owner develops, deploys and administers it, on a server that someone else manages.
 - Recently done: Caddy replaced Nginx, the shared gate and updater were adopted, and the historic stats pages were fixed.
 
@@ -88,7 +88,6 @@ mvn test --projects folding-stats-rest --also-make -Dmaven.test.skip=false -Dski
 | `folding-stats-api/` | The API module, which the other modules build on |
 | `folding-stats-jar/` | The business logic, database access, and stats and LARS retrieval |
 | `folding-stats-rest/` | The Spring Boot REST application, and the integration, UI and performance tests, which run against the running containers |
-| `folding-stats-client-library-java/` | A Java client for the REST endpoints |
 | `docker/` | The images of the backend, database and frontend. The frontend's source is here too |
 | `ai-sandbox/`, `code-quality-config/` | Submodules pinned to a release: never edit them here |
 

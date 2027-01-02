@@ -16,7 +16,6 @@
 
     <modules>
         <module>folding-stats-api</module>
-        <module>folding-stats-client-library-java</module>
         <module>folding-stats-jar</module>
         <module>folding-stats-rest</module>
     </modules>
@@ -101,11 +100,6 @@
             <dependency>
                 <groupId>net.zodac</groupId>
                 <artifactId>folding-stats-api</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>net.zodac</groupId>
-                <artifactId>folding-stats-client-library-java</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

@@ -30,7 +30,7 @@ Only moves, with the changes to `pom.xml`, the Dockerfile and the gate that each
 - [x] 2.1 Move `testsuite-integration` into the tests of `folding-stats-rest`
 - [x] 2.2 Move `testsuite-ui` into them
 - [x] 2.3 Move `testsuite-performance` into them
-- [ ] 2.4 Move `folding-stats-client-library-java` into them, so that it is no longer an artifact
+- [x] 2.4 Move `folding-stats-client-library-java` into them, so that it is no longer an artifact
 - [ ] 2.5 Move `folding-stats-jar` into `folding-stats-rest`
 - [ ] 2.6 Move `folding-stats-api` into `folding-stats-rest`
 - [ ] 2.7 Move the one module that is left to the root of the repo
