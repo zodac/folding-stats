@@ -19,7 +19,6 @@
         <module>folding-stats-client-library-java</module>
         <module>folding-stats-jar</module>
         <module>folding-stats-rest</module>
-        <module>testsuite-integration</module>
         <module>testsuite-performance</module>
         <module>testsuite-ui</module>
     </modules>
@@ -357,6 +356,8 @@
                         <excludedTestClasses>
                             <param>*PostgresDbManagerTest</param>
                             <param>*UserPointsTest</param>
+                            <!-- Needs the development containers, and doesn't run the project's own code -->
+                            <param>net.zodac.folding.test.integration.*</param>
                         </excludedTestClasses>
                     </configuration>
                 </plugin>
