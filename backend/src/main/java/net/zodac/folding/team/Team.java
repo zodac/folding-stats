@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.tc;
+package net.zodac.folding.team;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import java.util.Objects;
@@ -26,8 +26,9 @@ import lombok.Getter;
 import lombok.ToString;
 import lombok.experimental.Accessors;
 import net.zodac.folding.api.ResponsePojo;
+import net.zodac.folding.api.tc.Category;
+import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.util.StringUtils;
-import net.zodac.folding.rest.api.tc.request.TeamRequest;
 import org.jspecify.annotations.Nullable;
 
 /**

@@ -26,7 +26,6 @@ import java.util.Set;
 import net.zodac.folding.api.UserAuthenticationResult;
 import net.zodac.folding.api.tc.Category;
 import net.zodac.folding.api.tc.Role;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
 import net.zodac.folding.api.tc.change.UserChangeState;
@@ -51,6 +50,7 @@ import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.rest.api.tc.historic.HistoricStats;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.team.Team;
 import org.jooq.Record;
 
 /**

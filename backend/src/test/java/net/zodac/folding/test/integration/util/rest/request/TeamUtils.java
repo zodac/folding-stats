@@ -23,11 +23,11 @@ import static net.zodac.folding.test.integration.util.rest.response.HttpResponse
 import java.net.HttpURLConnection;
 import java.net.http.HttpResponse;
 import java.util.Collection;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.client.java.request.TeamRequestSender;
 import net.zodac.folding.client.java.response.TeamResponseParser;
 import net.zodac.folding.rest.api.exception.FoldingRestException;
-import net.zodac.folding.rest.api.tc.request.TeamRequest;
+import net.zodac.folding.team.Team;
+import net.zodac.folding.team.TeamRequest;
 import net.zodac.folding.test.integration.util.TestConstants;
 import org.jspecify.annotations.Nullable;
 

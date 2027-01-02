@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller;
+package net.zodac.folding.team;
 
 import static net.zodac.folding.rest.response.Responses.cachedOk;
 import static net.zodac.folding.rest.response.Responses.created;
@@ -27,12 +27,8 @@ import jakarta.annotation.security.RolesAllowed;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import net.zodac.folding.api.state.SystemState;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.bean.tc.validation.TeamValidator;
-import net.zodac.folding.rest.api.tc.request.TeamRequest;
-import net.zodac.folding.rest.controller.api.TeamEndpoint;
 import net.zodac.folding.rest.exception.NotFoundException;
 import net.zodac.folding.rest.util.ReadRequired;
 import net.zodac.folding.rest.util.WriteRequired;

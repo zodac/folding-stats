@@ -17,8 +17,8 @@
 
 package net.zodac.folding.rest.api.tc;
 
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
+import net.zodac.folding.team.Team;
 
 /**
  * Summary of the stats of an active {@link User} in the {@code Team Competition}.

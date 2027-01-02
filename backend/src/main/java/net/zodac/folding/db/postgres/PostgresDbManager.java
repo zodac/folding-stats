@@ -33,7 +33,6 @@ import java.util.Optional;
 import javax.sql.DataSource;
 import net.zodac.folding.api.UserAuthenticationResult;
 import net.zodac.folding.api.db.DbManager;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
 import net.zodac.folding.api.tc.change.UserChangeState;
@@ -47,6 +46,7 @@ import net.zodac.folding.api.util.DecodedLoginCredentials;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.rest.api.tc.historic.HistoricStats;
+import net.zodac.folding.team.Team;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 

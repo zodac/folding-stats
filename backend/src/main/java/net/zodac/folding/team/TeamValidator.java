@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc.validation;
+package net.zodac.folding.team;
 
 import java.util.Collection;
 import java.util.List;
@@ -23,11 +23,9 @@ import java.util.Optional;
 import net.zodac.folding.api.exception.ConflictException;
 import net.zodac.folding.api.exception.UsedByException;
 import net.zodac.folding.api.exception.ValidationException;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.hardware.Hardware;
-import net.zodac.folding.rest.api.tc.request.TeamRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 

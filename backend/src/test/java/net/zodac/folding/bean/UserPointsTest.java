@@ -30,7 +30,6 @@ import net.zodac.folding.api.stats.FoldingStatsDetails;
 import net.zodac.folding.api.stats.FoldingStatsRetriever;
 import net.zodac.folding.api.tc.Category;
 import net.zodac.folding.api.tc.Role;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
 import net.zodac.folding.api.tc.change.UserChangeState;
@@ -53,6 +52,7 @@ import net.zodac.folding.hardware.ppd.PpdData;
 import net.zodac.folding.hardware.ppd.PpdHardwareUpdater;
 import net.zodac.folding.state.ParsingStateManager;
 import net.zodac.folding.state.SystemStateManager;
+import net.zodac.folding.team.Team;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

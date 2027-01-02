@@ -20,7 +20,6 @@ package net.zodac.folding.bean.api;
 import java.util.Collection;
 import net.zodac.folding.api.UserAuthenticationResult;
 import net.zodac.folding.api.state.ParsingState;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
 import net.zodac.folding.api.tc.change.UserChangeState;
@@ -32,6 +31,7 @@ import net.zodac.folding.bean.tc.user.UserStatsParser;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.rest.exception.NotFoundException;
 import net.zodac.folding.state.ParsingStateManager;
+import net.zodac.folding.team.Team;
 
 /**
  * Interface used for CRUD operations for {@code folding-stats} classes.

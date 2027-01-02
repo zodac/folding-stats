@@ -23,13 +23,13 @@ import java.util.Collection;
 import java.util.List;
 import net.zodac.folding.api.tc.Category;
 import net.zodac.folding.api.tc.Role;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserTcStats;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
+import net.zodac.folding.team.Team;
 import org.junit.jupiter.api.Test;
 
 /**

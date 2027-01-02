@@ -22,9 +22,9 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
 import lombok.experimental.Accessors;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.util.StringUtils;
+import net.zodac.folding.team.Team;
 
 /**
  * POJO that extends {@link UserTcStats} adding a retired user ID, team ID and a display name. When a {@link User} is deleted, their stats are stored

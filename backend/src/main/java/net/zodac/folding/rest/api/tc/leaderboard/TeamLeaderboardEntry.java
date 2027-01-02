@@ -17,8 +17,8 @@
 
 package net.zodac.folding.rest.api.tc.leaderboard;
 
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.rest.api.tc.TeamSummary;
+import net.zodac.folding.team.Team;
 
 /**
  * POJO for the {@link Team} leaderboard, summarising the stats for a {@link Team}.

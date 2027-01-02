@@ -26,6 +26,7 @@ import net.zodac.folding.api.util.EnvironmentVariableUtils;
 import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
+import net.zodac.folding.team.Team;
 
 /**
  * Lists the possible {@link Team} categories for a {@link User} taking part in the {@code Team Competition}.

@@ -22,11 +22,11 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.util.DateTimeUtils;
 import net.zodac.folding.rest.api.tc.leaderboard.TeamLeaderboardEntry;
 import net.zodac.folding.rest.api.tc.leaderboard.UserCategoryLeaderboardEntry;
+import net.zodac.folding.team.Team;
 
 /**
  * POJO containing the result for all {@link User}s and {@link Team}s for a single month of the

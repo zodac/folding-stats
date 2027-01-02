@@ -23,6 +23,7 @@ import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.rest.api.tc.request.UserRequest;
+import net.zodac.folding.team.Team;
 import org.junit.jupiter.api.Test;
 
 /**

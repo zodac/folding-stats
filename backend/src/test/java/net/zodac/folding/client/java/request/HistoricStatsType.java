@@ -17,8 +17,8 @@
 
 package net.zodac.folding.client.java.request;
 
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
+import net.zodac.folding.team.Team;
 
 /**
  * Defines the type of historic stats we want to retrieve.

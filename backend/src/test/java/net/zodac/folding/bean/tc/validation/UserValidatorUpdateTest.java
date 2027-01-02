@@ -32,7 +32,6 @@ import net.zodac.folding.api.exception.ConflictException;
 import net.zodac.folding.api.exception.ValidationException;
 import net.zodac.folding.api.tc.Category;
 import net.zodac.folding.api.tc.Role;
-import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.bean.api.FoldingRepository;
 import net.zodac.folding.bean.tc.validation.retriever.ExternalConnectionFoldingStatsRetriever;
@@ -43,6 +42,7 @@ import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.hardware.HardwareMake;
 import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.rest.api.tc.request.UserRequest;
+import net.zodac.folding.team.Team;
 import org.junit.jupiter.api.Test;
 
 /**

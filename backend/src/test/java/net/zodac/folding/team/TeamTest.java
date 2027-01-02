@@ -15,11 +15,10 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.api.tc;
+package net.zodac.folding.team;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import net.zodac.folding.rest.api.tc.request.TeamRequest;
 import org.junit.jupiter.api.Test;
 
 /**

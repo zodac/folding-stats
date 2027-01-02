@@ -19,6 +19,7 @@ package net.zodac.folding.api.tc;
 
 import java.util.Collection;
 import java.util.List;
+import net.zodac.folding.team.Team;
 
 /**
  * Defines the possible roles for a {@link User} within a {@link Team}.
