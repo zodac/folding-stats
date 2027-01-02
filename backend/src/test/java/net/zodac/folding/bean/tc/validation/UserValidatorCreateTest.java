@@ -31,9 +31,6 @@ import static org.assertj.core.api.Assertions.catchThrowableOfType;
 import net.zodac.folding.api.exception.ConflictException;
 import net.zodac.folding.api.exception.ValidationException;
 import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.Hardware;
-import net.zodac.folding.api.tc.HardwareMake;
-import net.zodac.folding.api.tc.HardwareType;
 import net.zodac.folding.api.tc.Role;
 import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
@@ -42,6 +39,9 @@ import net.zodac.folding.bean.tc.validation.retriever.ExternalConnectionFoldingS
 import net.zodac.folding.bean.tc.validation.retriever.NoUnitsFoldingStatsRetriever;
 import net.zodac.folding.bean.tc.validation.retriever.UnexpectedExceptionFoldingStatsRetriever;
 import net.zodac.folding.bean.tc.validation.retriever.ValidFoldingStatsRetriever;
+import net.zodac.folding.hardware.Hardware;
+import net.zodac.folding.hardware.HardwareMake;
+import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.rest.api.tc.request.UserRequest;
 import org.junit.jupiter.api.Test;
 

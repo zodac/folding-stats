@@ -18,10 +18,10 @@
 package net.zodac.folding.bean.tc.validation;
 
 import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.Hardware;
-import net.zodac.folding.api.tc.HardwareMake;
-import net.zodac.folding.api.tc.HardwareType;
 import net.zodac.folding.api.tc.Team;
+import net.zodac.folding.hardware.Hardware;
+import net.zodac.folding.hardware.HardwareMake;
+import net.zodac.folding.hardware.HardwareType;
 import net.zodac.folding.rest.api.tc.request.UserRequest;
 import org.checkerframework.checker.nullness.qual.Nullable;
 

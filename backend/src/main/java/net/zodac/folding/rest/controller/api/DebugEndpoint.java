@@ -23,7 +23,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.bean.tc.lars.LarsHardwareUpdater;
+import net.zodac.folding.hardware.ppd.LarsHardwareUpdater;
 import net.zodac.folding.rest.response.Responses;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

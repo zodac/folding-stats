@@ -19,7 +19,7 @@ package net.zodac.folding.api.tc.change;
 
 import java.util.Collection;
 import java.util.List;
-import net.zodac.folding.api.tc.HardwareType;
+import net.zodac.folding.hardware.HardwareType;
 
 /**
  * Specifies the valid states for a {@link UserChange}.

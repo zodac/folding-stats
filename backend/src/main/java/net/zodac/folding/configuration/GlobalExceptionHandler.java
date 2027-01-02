@@ -18,10 +18,10 @@
 package net.zodac.folding.configuration;
 
 import net.zodac.folding.api.exception.ConflictException;
-import net.zodac.folding.api.exception.InvalidPpdDataException;
 import net.zodac.folding.api.exception.UsedByException;
 import net.zodac.folding.api.exception.ValidationException;
 import net.zodac.folding.api.tc.change.UserChangeState;
+import net.zodac.folding.hardware.ppd.InvalidPpdDataException;
 import net.zodac.folding.rest.api.LoginCredentials;
 import net.zodac.folding.rest.api.header.RestHeader;
 import net.zodac.folding.rest.api.util.RestUtilConstants;

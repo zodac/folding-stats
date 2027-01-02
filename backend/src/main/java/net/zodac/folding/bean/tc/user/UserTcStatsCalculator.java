@@ -19,7 +19,6 @@ package net.zodac.folding.bean.tc.user;
 
 import static net.zodac.folding.api.util.NumberUtils.formatWithCommas;
 
-import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.tc.stats.Stats;
@@ -27,6 +26,7 @@ import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.api.tc.stats.UserTcStats;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.StatsRepository;
+import net.zodac.folding.hardware.Hardware;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;

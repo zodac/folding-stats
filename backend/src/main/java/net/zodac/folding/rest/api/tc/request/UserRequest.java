@@ -27,8 +27,8 @@ import java.util.stream.Stream;
 import net.zodac.folding.api.RequestPojo;
 import net.zodac.folding.api.exception.ValidationException;
 import net.zodac.folding.api.tc.Category;
-import net.zodac.folding.api.tc.HardwareMake;
 import net.zodac.folding.api.tc.User;
+import net.zodac.folding.hardware.HardwareMake;
 import org.jspecify.annotations.Nullable;
 
 /**

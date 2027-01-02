@@ -19,6 +19,8 @@ package net.zodac.folding.api.tc;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import net.zodac.folding.hardware.HardwareMake;
+import net.zodac.folding.hardware.HardwareType;
 import org.junit.jupiter.api.Test;
 
 /**

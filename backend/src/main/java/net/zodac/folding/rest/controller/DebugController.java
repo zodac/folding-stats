@@ -22,7 +22,7 @@ import static net.zodac.folding.rest.response.Responses.ok;
 import jakarta.annotation.security.RolesAllowed;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.bean.tc.lars.LarsHardwareUpdater;
+import net.zodac.folding.hardware.ppd.LarsHardwareUpdater;
 import net.zodac.folding.rest.controller.api.DebugEndpoint;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

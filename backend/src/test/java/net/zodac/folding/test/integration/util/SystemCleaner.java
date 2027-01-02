@@ -22,10 +22,10 @@ import static net.zodac.folding.test.integration.util.rest.request.HardwareUtils
 import static net.zodac.folding.test.integration.util.rest.request.TeamUtils.TEAM_REQUEST_SENDER;
 import static net.zodac.folding.test.integration.util.rest.request.UserUtils.USER_REQUEST_SENDER;
 
-import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.Role;
 import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
+import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.rest.api.tc.request.UserRequest;
 import net.zodac.folding.test.integration.util.db.DatabaseUtils;

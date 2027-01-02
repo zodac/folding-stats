@@ -22,12 +22,12 @@ import static net.zodac.folding.api.util.EncodingUtils.encodeBasicAuthentication
 import java.io.IOException;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.util.StringUtils;
+import net.zodac.folding.hardware.Hardware;
+import net.zodac.folding.hardware.HardwareRequest;
 import net.zodac.folding.rest.api.exception.FoldingRestException;
 import net.zodac.folding.rest.api.header.ContentType;
 import net.zodac.folding.rest.api.header.RestHeader;
-import net.zodac.folding.rest.api.tc.request.HardwareRequest;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
 import org.jspecify.annotations.Nullable;
 

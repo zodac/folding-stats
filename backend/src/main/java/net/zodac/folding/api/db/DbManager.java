@@ -22,7 +22,6 @@ import java.time.Year;
 import java.util.Collection;
 import java.util.Optional;
 import net.zodac.folding.api.UserAuthenticationResult;
-import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
@@ -33,6 +32,7 @@ import net.zodac.folding.api.tc.stats.RetiredUserTcStats;
 import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.api.tc.stats.UserTcStats;
 import net.zodac.folding.api.util.DecodedLoginCredentials;
+import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.rest.api.tc.historic.HistoricStats;
 
 /**

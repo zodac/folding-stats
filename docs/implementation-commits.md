@@ -37,7 +37,7 @@ Only moves, with the changes to `pom.xml`, the Dockerfile and the gate that each
 
 Then the packages by feature, one at a time:
 
-- [ ] 2.8 `hardware`
+- [x] 2.8 `hardware`
 - [ ] 2.9 `team`
 - [ ] 2.10 `user`
 - [ ] 2.11 `userchange`

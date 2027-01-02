@@ -20,7 +20,6 @@ package net.zodac.folding.bean.api;
 import java.util.Collection;
 import net.zodac.folding.api.UserAuthenticationResult;
 import net.zodac.folding.api.state.ParsingState;
-import net.zodac.folding.api.tc.Hardware;
 import net.zodac.folding.api.tc.Team;
 import net.zodac.folding.api.tc.User;
 import net.zodac.folding.api.tc.change.UserChange;
@@ -30,6 +29,7 @@ import net.zodac.folding.api.tc.stats.UserStats;
 import net.zodac.folding.api.tc.stats.UserTcStats;
 import net.zodac.folding.api.util.DecodedLoginCredentials;
 import net.zodac.folding.bean.tc.user.UserStatsParser;
+import net.zodac.folding.hardware.Hardware;
 import net.zodac.folding.rest.exception.NotFoundException;
 import net.zodac.folding.state.ParsingStateManager;
 
