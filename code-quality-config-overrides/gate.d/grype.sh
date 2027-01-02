@@ -1,7 +1,7 @@
 # shellcheck shell=bash
 
 add_step docker:grype "Known vulnerabilities in the production images" 'docker/*' .dockerignore '*pom.xml'
-also_runs_for docker:grype 'folding-stats-*/src/main/*'
+also_runs_for docker:grype 'backend/src/main/*'
 # Both build the images, so the second one finds every layer in Docker's cache
 runs_after docker:grype java
 

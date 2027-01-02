@@ -15,7 +15,7 @@
     <name>[${project.artifactId}] project</name>
 
     <modules>
-        <module>folding-stats-rest</module>
+        <module>backend</module>
     </modules>
 
     <properties>

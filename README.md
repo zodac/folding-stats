@@ -297,7 +297,7 @@ Based on these limitations, the current maximum number of users for any team is 
 The number of users per category is configurable though [docker variables](#configuration).
 
 However, adding new categories (like CPU-based categories, or more specific GPU categories) requires updating
-the [Category.java](./folding-stats-rest/src/main/java/net/zodac/folding/api/tc/Category.java) class within the source code. Please read
+the [Category.java](./backend/src/main/java/net/zodac/folding/api/tc/Category.java) class within the source code. Please read
 the [Contributing](#contributing) section for more information on how to do this.
 
 ### Adjustments During The Competition
@@ -422,7 +422,7 @@ The system currently has multiple logs available:
 |----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|---------------------|
 | *audit.log*    | This log is for REST requests on the system. Input payloads will be logged here.                                                                                                                                                    | INFO      | No                  |
 | *lars.log*     | Used to log monthly updates to hardware based on the LARS PPD DB                                                                                                                                                                    | DEBUG     | No                  |
-| *security.log* | This is where all logging for [SecurityInterceptor.java](./folding-stats-rest/src/main/java/net/zodac/folding/rest/interceptor/SecurityInterceptor.java) is written. Details login attempts or access requests to WRITE operations. | DEBUG     | No                  |
+| *security.log* | This is where all logging for [SecurityInterceptor.java](./backend/src/main/java/net/zodac/folding/rest/interceptor/SecurityInterceptor.java) is written. Details login attempts or access requests to WRITE operations.            | DEBUG     | No                  |
 | *server.log*   | This is the general application log, where most logging will be written to.                                                                                                                                                         | INFO      | Yes                 |
 | *sql.log*      | This is used to log all SQL queries made to the DB.                                                                                                                                                                                 | INFO      | No                  |
 | *stats.log*    | This is used to log user stats retrieval.                                                                                                                                                                                           | DEBUG     | No                  |

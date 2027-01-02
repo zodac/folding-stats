@@ -21,12 +21,12 @@ COPY ./pom.xml ./pom.xml
 # Only the root, as the module hasn't been copied yet
 RUN --mount=type=cache,target=/root/.m2 mvn install --non-recursive
 
-# REST module
-COPY ./folding-stats-rest/pom.xml ./folding-stats-rest/pom.xml
-COPY ./folding-stats-rest/src/main ./folding-stats-rest/src/main
-WORKDIR /folding-stats-spring-boot/folding-stats-rest
+# Backend module
+COPY ./backend/pom.xml ./backend/pom.xml
+COPY ./backend/src/main ./backend/src/main
+WORKDIR /folding-stats-spring-boot/backend
 RUN --mount=type=cache,target=/root/.m2 mvn verify -Dlogging-config-location="/var/backend/log4j2.xml" && \
-    mv ./target/folding-stats-rest*.jar /folding-stats.jar
+    mv ./target/backend*.jar /folding-stats.jar
 
 ############################
 # Stage 3: Custom JDK via jlink

@@ -33,7 +33,7 @@ Only moves, with the changes to `pom.xml`, the Dockerfile and the gate that each
 - [x] 2.4 Move `folding-stats-client-library-java` into them, so that it is no longer an artifact
 - [x] 2.5 Move `folding-stats-jar` into `folding-stats-rest`
 - [x] 2.6 Move `folding-stats-api` into `folding-stats-rest`
-- [ ] 2.7 Move the one module that is left to the root of the repo
+- [x] 2.7 Rename the one module that is left to `backend`, as it has more than the REST endpoints. The new UI goes next to it
 
 Then the packages by feature, one at a time:
 

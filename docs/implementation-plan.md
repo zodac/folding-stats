@@ -41,7 +41,7 @@ These are rules of the competition, for which there is no library:
 
 ## One module
 
-`api`, `jar` and `rest` become one module. The split has no use today:
+`api`, `jar` and `rest` become one module, `backend`, next to the new UI's own folder. The split has no use today:
 
 - `api` was meant to be shared, but only this repo uses it.
 - `jar` was meant to be independent of the framework. But the business logic is mostly in `rest`, and `jar` holds the database access and HTTP

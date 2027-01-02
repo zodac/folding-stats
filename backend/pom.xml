@@ -9,8 +9,8 @@
         <version>2.0.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>folding-stats-rest</artifactId>
-    <name>[${project.parent.artifactId}] REST module</name>
+    <artifactId>backend</artifactId>
+    <name>[${project.parent.artifactId}] Backend module</name>
 
     <properties>
         <!-- Spring Configuration -->

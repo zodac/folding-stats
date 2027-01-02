@@ -77,15 +77,15 @@ Each suite can also run alone, with the development containers started first. Th
 
 ```bash
 docker compose --file docker-compose-dev.yml up --build --detach --wait
-mvn test --projects folding-stats-rest -Dmaven.test.skip=false -Dskip-ui-tests=false            # Only the UI tests
-mvn test --projects folding-stats-rest -Dmaven.test.skip=false -Dskip-integration-tests=false   # Only the integration tests
+mvn test --projects backend -Dmaven.test.skip=false -Dskip-ui-tests=false            # Only the UI tests
+mvn test --projects backend -Dmaven.test.skip=false -Dskip-integration-tests=false   # Only the integration tests
 ```
 
 ## Layout
 
 | Path | Contents |
 | ---- | -------- |
-| `folding-stats-rest/` | The Spring Boot REST application: REST endpoints, business logic, database access, and stats and LARS retrieval. Also the integration, UI and performance tests, which run against the running containers |
+| `backend/` | The Spring Boot application: REST endpoints, business logic, database access, and stats and LARS retrieval. Also the integration, UI and performance tests, which run against the running containers |
 | `docker/` | The images of the backend, database and frontend. The frontend's source is here too |
 | `ai-sandbox/`, `code-quality-config/` | Submodules pinned to a release: never edit them here |
 
@@ -112,9 +112,9 @@ mvn test --projects folding-stats-rest -Dmaven.test.skip=false -Dskip-integratio
   clock: take it as a parameter where a test needs to control the time, as `PostgresDbManager.create` does.
 - **REST endpoints** declare their access with `@RolesAllowed` or `@PermitAll`, and `@ReadRequired` or `@WriteRequired` to be refused while the system
   is busy. Passkeys are secret: return users and user changes with `hidePasskey()`, unless the endpoint is for admins and needs them.
-- **Test deployments** (`DEPLOYMENT_TYPE: test`) replace Folding@Home and LARS with the stubs in `folding-stats-rest/.../rest/stub/`, so passing tests
+- **Test deployments** (`DEPLOYMENT_TYPE: test`) replace Folding@Home and LARS with the stubs in `backend/.../rest/stub/`, so passing tests
   say nothing about the real services.
-- **Generated code**: `folding-stats-rest/.../db/postgres/gen/` is made by jOOQ from the schema. Never edit it by hand.
+- **Generated code**: `backend/.../db/postgres/gen/` is made by jOOQ from the schema. Never edit it by hand.
 
 ## Conventions
 
