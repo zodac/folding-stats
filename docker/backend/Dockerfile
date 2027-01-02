@@ -27,13 +27,6 @@ COPY ./folding-stats-api/src/main ./folding-stats-api/src/main
 WORKDIR /folding-stats-spring-boot/folding-stats-api
 RUN --mount=type=cache,target=/root/.m2 mvn install
 
-# JAR module
-WORKDIR /folding-stats-spring-boot
-COPY ./folding-stats-jar/pom.xml ./folding-stats-jar/
-COPY ./folding-stats-jar/src/main ./folding-stats-jar/src/main
-WORKDIR /folding-stats-spring-boot/folding-stats-jar
-RUN --mount=type=cache,target=/root/.m2 mvn install
-
 # REST module
 WORKDIR /folding-stats-spring-boot
 COPY ./folding-stats-rest/pom.xml ./folding-stats-rest/pom.xml

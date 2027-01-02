@@ -86,8 +86,7 @@ mvn test --projects folding-stats-rest --also-make -Dmaven.test.skip=false -Dski
 | Path | Contents |
 | ---- | -------- |
 | `folding-stats-api/` | The API module, which the other modules build on |
-| `folding-stats-jar/` | The business logic, database access, and stats and LARS retrieval |
-| `folding-stats-rest/` | The Spring Boot REST application, and the integration, UI and performance tests, which run against the running containers |
+| `folding-stats-rest/` | The Spring Boot REST application: REST endpoints, business logic, database access, and stats and LARS retrieval. Also the integration, UI and performance tests, which run against the running containers |
 | `docker/` | The images of the backend, database and frontend. The frontend's source is here too |
 | `ai-sandbox/`, `code-quality-config/` | Submodules pinned to a release: never edit them here |
 
@@ -116,7 +115,7 @@ mvn test --projects folding-stats-rest --also-make -Dmaven.test.skip=false -Dski
   is busy. Passkeys are secret: return users and user changes with `hidePasskey()`, unless the endpoint is for admins and needs them.
 - **Test deployments** (`DEPLOYMENT_TYPE: test`) replace Folding@Home and LARS with the stubs in `folding-stats-rest/.../rest/stub/`, so passing tests
   say nothing about the real services.
-- **Generated code**: `folding-stats-jar/.../db/postgres/gen/` is made by jOOQ from the schema. Never edit it by hand.
+- **Generated code**: `folding-stats-rest/.../db/postgres/gen/` is made by jOOQ from the schema. Never edit it by hand.
 
 ## Conventions
 
