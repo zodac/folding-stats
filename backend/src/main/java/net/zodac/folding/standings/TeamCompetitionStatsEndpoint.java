@@ -15,17 +15,12 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller.api;
+package net.zodac.folding.standings;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
-import net.zodac.folding.rest.api.tc.AllTeamsSummary;
-import net.zodac.folding.rest.api.tc.CompetitionSummary;
-import net.zodac.folding.rest.api.tc.UserSummary;
-import net.zodac.folding.rest.api.tc.leaderboard.TeamLeaderboardEntry;
-import net.zodac.folding.rest.api.tc.leaderboard.UserCategoryLeaderboardEntry;
 import net.zodac.folding.rest.api.tc.request.OffsetTcStatsRequest;
 import net.zodac.folding.rest.response.Responses;
 import net.zodac.folding.user.Category;

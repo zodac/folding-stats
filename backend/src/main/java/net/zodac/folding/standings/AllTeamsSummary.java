@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.api.tc;
+package net.zodac.folding.standings;
 
 import java.util.Collection;
 import net.zodac.folding.team.Team;

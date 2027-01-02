@@ -22,12 +22,12 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import net.zodac.folding.client.java.request.TeamCompetitionStatsRequestSender;
-import net.zodac.folding.rest.api.tc.AllTeamsSummary;
-import net.zodac.folding.rest.api.tc.CompetitionSummary;
-import net.zodac.folding.rest.api.tc.UserSummary;
-import net.zodac.folding.rest.api.tc.leaderboard.TeamLeaderboardEntry;
-import net.zodac.folding.rest.api.tc.leaderboard.UserCategoryLeaderboardEntry;
 import net.zodac.folding.rest.api.util.RestUtilConstants;
+import net.zodac.folding.standings.AllTeamsSummary;
+import net.zodac.folding.standings.CompetitionSummary;
+import net.zodac.folding.standings.TeamLeaderboardEntry;
+import net.zodac.folding.standings.UserCategoryLeaderboardEntry;
+import net.zodac.folding.standings.UserSummary;
 import tools.jackson.core.type.TypeReference;
 
 /**

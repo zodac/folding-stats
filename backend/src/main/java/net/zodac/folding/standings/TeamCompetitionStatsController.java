@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.controller;
+package net.zodac.folding.standings;
 
 import static net.zodac.folding.rest.response.Responses.ok;
 import static net.zodac.folding.rest.util.RequestParameterExtractor.extractParameters;
@@ -31,17 +31,10 @@ import net.zodac.folding.api.tc.stats.OffsetTcStats;
 import net.zodac.folding.api.util.LoggerName;
 import net.zodac.folding.bean.StatsRepository;
 import net.zodac.folding.bean.api.FoldingRepository;
-import net.zodac.folding.bean.tc.LeaderboardStatsGenerator;
 import net.zodac.folding.bean.tc.user.UserStatsParser;
 import net.zodac.folding.bean.tc.user.UserStatsResetter;
 import net.zodac.folding.hardware.Hardware;
-import net.zodac.folding.rest.api.tc.AllTeamsSummary;
-import net.zodac.folding.rest.api.tc.CompetitionSummary;
-import net.zodac.folding.rest.api.tc.UserSummary;
-import net.zodac.folding.rest.api.tc.leaderboard.TeamLeaderboardEntry;
-import net.zodac.folding.rest.api.tc.leaderboard.UserCategoryLeaderboardEntry;
 import net.zodac.folding.rest.api.tc.request.OffsetTcStatsRequest;
-import net.zodac.folding.rest.controller.api.TeamCompetitionStatsEndpoint;
 import net.zodac.folding.rest.exception.NotFoundException;
 import net.zodac.folding.rest.util.ReadRequired;
 import net.zodac.folding.rest.util.WriteRequired;

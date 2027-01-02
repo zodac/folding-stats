@@ -15,7 +15,7 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.bean.tc;
+package net.zodac.folding.standings;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -24,11 +24,6 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import net.zodac.folding.bean.StatsRepository;
-import net.zodac.folding.rest.api.tc.AllTeamsSummary;
-import net.zodac.folding.rest.api.tc.TeamSummary;
-import net.zodac.folding.rest.api.tc.UserSummary;
-import net.zodac.folding.rest.api.tc.leaderboard.TeamLeaderboardEntry;
-import net.zodac.folding.rest.api.tc.leaderboard.UserCategoryLeaderboardEntry;
 import net.zodac.folding.team.Team;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.User;

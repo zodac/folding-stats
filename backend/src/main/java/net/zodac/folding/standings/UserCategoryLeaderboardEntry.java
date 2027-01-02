@@ -15,9 +15,8 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-package net.zodac.folding.rest.api.tc.leaderboard;
+package net.zodac.folding.standings;
 
-import net.zodac.folding.rest.api.tc.UserSummary;
 import net.zodac.folding.user.Category;
 import net.zodac.folding.user.User;
 

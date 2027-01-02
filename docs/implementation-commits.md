@@ -43,7 +43,7 @@ Then the packages by feature, one at a time:
 - [x] 2.11 `user.change`
 - [x] 2.12 `history`
 - [x] 2.13 `results`
-- [ ] 2.14 `standings`
+- [x] 2.14 `standings`
 - [ ] 2.15 `competition`
 - [ ] 2.16 `foldingathome`
 - [ ] 2.17 `security`
